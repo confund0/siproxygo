@@ -1,0 +1,3 @@
+<resources>
+    <integer name="attachment_choices_max_element_wrap">6</integer> 
+</resources>

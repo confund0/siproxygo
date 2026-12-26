@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="?dialogPreferredPadding">
+
+    <LinearLayout
+        android:id="@+id/delete_confirm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/mgmt_account_delete_confirm_text"
+            android:textAppearance="?textAppearanceBodyMedium" />
+
+        <CheckBox
+            android:id="@+id/delete_from_server"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:text="@string/delete_from_server" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/delete_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/delete_status_address"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:textAppearance="?textAppearanceTitleMedium" />
+
+        <include
+            android:id="@+id/delete_status_server"
+            layout="@layout/item_delete_status" />
+
+        <include
+            android:id="@+id/delete_status_phone"
+            layout="@layout/item_delete_status" />
+
+    </LinearLayout>
+
+</LinearLayout>

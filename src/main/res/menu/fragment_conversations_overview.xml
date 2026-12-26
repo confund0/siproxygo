@@ -1,0 +1,72 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search_24dp"
+        android:orderInCategory="5"
+        android:title="@string/search"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_scan_qr_code"
+        android:icon="@drawable/ic_qr_code_scanner_24dp"
+        android:orderInCategory="10"
+        android:title="@string/scan_qr_code"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_show_qr_code"
+        android:icon="@drawable/ic_qr_code_24dp"
+        android:orderInCategory="11"
+        android:title="@string/show_qr_code"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_show_filter"
+        android:orderInCategory="20"
+        android:title="@string/action_show_filter"
+        app:showAsAction="never">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/show_filter_all"
+                    android:title="@string/show_filter_all" />
+                <item
+                    android:id="@+id/show_filter_chats"
+                    android:title="@string/drawer_chats" />
+                <item
+                    android:id="@+id/show_filter_groups"
+                    android:title="@string/show_filter_groups" />
+                <item
+                    android:id="@+id/show_filter_channels"
+                    android:title="@string/show_filter_channels" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_view"
+        android:orderInCategory="21"
+        android:title="@string/action_view"
+        app:showAsAction="never">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/view_classic"
+                    android:title="@string/view_classic" />
+                <item
+                    android:id="@+id/view_group_by_account"
+                    android:title="@string/view_group_by_account" />
+            </group>
+            <item
+                android:id="@+id/view_show_last_message"
+                android:checkable="true"
+                android:title="@string/view_show_last_message" />
+            <item
+                android:id="@+id/view_show_account"
+                android:checkable="true"
+                android:title="@string/view_show_account" />
+        </menu>
+    </item>
+
+</menu>

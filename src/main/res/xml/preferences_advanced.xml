@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <SwitchPreference
+        android:defaultValue="@bool/bisat_debug_logs"
+        android:key="bisat_debug_logs"
+        android:summary="@string/pref_bisat_debug_logs_summary"
+        android:title="@string/pref_bisat_debug_logs" />
+
+    <Preference
+        android:key="bisat_export_logs"
+        android:summary="@string/pref_bisat_export_logs_summary"
+        android:title="@string/pref_bisat_export_logs" />
+
+    <SwitchPreference
+        android:defaultValue="@bool/disco"
+        android:key="disco"
+        android:summary="@string/pref_disco_summary"
+        android:title="@string/pref_disco" />
+
+</PreferenceScreen>

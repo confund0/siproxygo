@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search_24dp"
+        android:title="@string/search"
+        app:actionLayout="@layout/actionview_search"
+        app:showAsAction="collapseActionView|always" />
+    <item
+        android:id="@+id/action_discover_channels"
+        android:icon="@drawable/ic_travel_explore_24dp"
+        android:orderInCategory="80"
+        android:title="@string/discover_channels"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_hide_offline"
+        android:checkable="true"
+        android:checked="false"
+        android:orderInCategory="85"
+        android:title="@string/hide_offline"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_accounts"
+        android:orderInCategory="90"
+        android:title="@string/action_accounts"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_account"
+        android:orderInCategory="90"
+        android:title="@string/action_account"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_view"
+        android:orderInCategory="95"
+        android:title="@string/action_view"
+        app:showAsAction="never">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/view_classic"
+                    android:title="@string/view_classic" />
+                <item
+                    android:id="@+id/view_group_by_account"
+                    android:title="@string/view_group_by_account" />
+            </group>
+            <item
+                android:id="@+id/view_show_account"
+                android:checkable="true"
+                android:title="@string/view_show_account" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_settings"
+        android:orderInCategory="100"
+        android:title="@string/action_settings"
+        app:showAsAction="never" />
+
+</menu>

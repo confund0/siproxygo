@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="is_portrait_mode">true</bool>
+    <bool name="bisat_debug_logs">false</bool>
+    <bool name="disco">false</bool>
+</resources>

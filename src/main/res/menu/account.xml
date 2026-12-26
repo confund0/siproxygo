@@ -1,0 +1,26 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        app:actionLayout="@layout/actionview_search"
+        android:icon="@drawable/ic_search_24dp"
+        app:showAsAction="collapseActionView|always"
+        android:title="@string/search" />
+
+    <item
+        android:id="@+id/action_test_connection"
+        android:title="@string/action_test_connection"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_easy_invite"
+        android:title="@string/server_invite"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_delete_account"
+        android:title="@string/mgmt_account_delete"
+        app:showAsAction="never" />
+
+</menu>

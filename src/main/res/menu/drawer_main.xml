@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/drawer_contacts"
+        android:icon="@drawable/ic_contacts_24dp"
+        android:title="@string/contacts" />
+    <item
+        android:id="@+id/drawer_groups"
+        android:icon="@drawable/ic_group_24dp"
+        android:title="@string/show_filter_groups" />
+    <item
+        android:id="@+id/drawer_channels"
+        android:icon="@drawable/ic_tag_24dp"
+        android:title="@string/show_filter_channels" />
+    <item
+        android:id="@+id/drawer_disco"
+        android:icon="@drawable/ic_manage_search_24dp"
+        android:title="@string/drawer_disco" />
+    <group android:id="@+id/drawer_group_accounts">
+        <item
+            android:id="@+id/drawer_accounts"
+            android:icon="@drawable/ic_account_circle_24dp"
+            android:title="@string/drawer_accounts" />
+    </group>
+    <item
+        android:id="@+id/drawer_settings"
+        android:icon="@drawable/ic_settings_24dp"
+        android:title="@string/action_settings" />
+
+</menu>
