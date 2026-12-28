@@ -118,7 +118,6 @@
     <string name="missing_public_keys">공개 키 선언 누락 </string>
     <string name="openpgp_key_id">OpenPGP 키ID</string>
     <string name="omemo_fingerprint">OMEMO 핑거프린트</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO 핑거프린트</string>
     <string name="trust_omemo_fingerprints">OMEMO 핑거프린트 신뢰</string>
     <string name="fetching_keys">키 가져오는 중...</string>
     <string name="done">완료</string>
@@ -204,9 +203,7 @@
     <string name="perform_action_with">다음으로 동작을 수행 </string>
     <string name="outcast">추방됨 </string>
     <string name="member">멤버 </string>
-    <string name="could_not_change_affiliation">%s 의 관련 여부를 변경할 수 없습니다 </string>
     <string name="ban_now">지금 금지 </string>
-    <string name="could_not_change_role">%s 의 역할을 변경할 수 없습니다 </string>
     <string name="members_only">멤버 전용 (사설)</string>
     <string name="you_are_not_participating">당신은 참여하고 있지 않습니다</string>
     <string name="never">안함 </string>
@@ -255,9 +252,6 @@
     <string name="download_failed_could_not_write_file">다운로드 실패: 파일을 쓸 수 없습니다</string>
     <string name="account_status_bind_failure">바인드 실패</string>
     <string name="server_info_broken">손상됨</string>
-    <string name="pref_show_connection_options">확장 연결 설정</string>
-    <string name="pref_show_connection_options_summary">계정을 설정할 때 호스트 이름과 포트 설정을 표시합니다</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">보관 설정</string>
     <string name="server_side_mam_prefs">서버 사이드의 보관 설정</string>
     <string name="fetching_mam_prefs">보관 설정을 얻고 있습니다. 잠시 기다려주십시오 ...</string>
@@ -265,11 +259,9 @@
     <string name="action_renew_certificate">인증서 갱신</string>
     <string name="error_fetching_omemo_key">OMEMO key를 가져오는 도중 오류가 발생했습니다</string>
     <string name="verified_omemo_key_with_certificate">OMEMO 키와 인증서 검증됨</string>
-    <string name="pref_connection_options">연결</string>
     <string name="account_settings_hostname">호스트 이름</string>
     <string name="account_settings_port">포트</string>
     <string name="not_a_valid_port">올바른 포트 번호가 아닙니다</string>
-    <string name="not_valid_hostname">올바른 호스트 이름이 아닙니다</string>
     <string name="connected_accounts">%2$d 중 %1$d 계정이 연결되었습니다</string>
     <plurals name="x_messages">
         <item quantity="other">%d 메세지</item>
@@ -324,7 +316,6 @@
     <string name="show_error_message">에러 메세지 보이기</string>
     <string name="error_message">에러 메세지</string>
     <string name="data_saver_enabled">데이터 서버 활성화됨</string>
-    <string name="this_device_has_been_verified">해당 장치가 인증되었습니다</string>
     <string name="copy_fingerprint">핑거프린트 복사</string>
     <string name="verified_fingerprints">인증된 핑거프린트</string>
     <string name="share_as_uri">XMPP URI로 공유</string>

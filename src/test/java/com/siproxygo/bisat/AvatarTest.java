@@ -183,18 +183,127 @@ public class AvatarTest {
         }
     }
 
-    private int publish(final Publication callback, final boolean open) throws Exception {
+    private Uri pickImage() throws Exception {
         final File image = new File(rig.app.getCacheDir(), "pick.png");
         final Bitmap bitmap = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
         bitmap.eraseColor(Color.RED);
         try (final var out = new FileOutputStream(image)) {
             assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out));
         }
+        return Uri.fromFile(image);
+    }
+
+    private int publish(final Publication callback, final boolean open) throws Exception {
+        final Uri image = pickImage();
         final int from = rig.glue().calls.size();
-        rig.service.publishAvatar(rig.account, Uri.fromFile(image), open, callback);
+        rig.service.publishAvatar(rig.account, image, open, callback);
         Rig.waitFor(() -> rig.glue().calls.size() > from);
         rig.drain();
         return from;
+    }
+
+    private static final Jid ROOM = Jid.of("room@conference.example.org");
+
+    private Conversation room() throws InterruptedException {
+        final Conversation conversation =
+                rig.service.findOrCreateConversation(rig.account, ROOM, true, false);
+        rig.drain();
+        return conversation;
+    }
+
+    private int publishRoom(final Conversation conversation, final Publication callback)
+            throws Exception {
+        final Uri image = pickImage();
+        final int from = rig.glue().calls.size();
+        rig.service.publishMucAvatar(conversation, image, callback);
+        Rig.waitFor(() -> rig.glue().calls.size() > from);
+        rig.drain();
+        return from;
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void roomPublishSendsThumbnailThenSetsRoomContact() throws Exception {
+        final Conversation conversation = room();
+        final var callback = new Publication();
+        final int from = publishRoom(conversation, callback);
+        final List<String> calls = rig.callsAfter(from);
+        assertEquals(1, calls.size());
+        final String path = calls.get(0).split(" ")[2];
+        assertEquals("setRoomAvatar " + ROOM + " " + path + " image/jpeg", calls.get(0));
+        assertEquals(cache(new File(path).getName()).getAbsolutePath(), path);
+        assertNull(contact(ROOM).getAvatar());
+        assertNull(callback.outcome);
+
+        result(from, "SetRoomAvatar", ",\"value\":{\"hash\":\"" + HASH + "\"}");
+        assertEquals(HASH, contact(ROOM).getAvatar());
+        assertEquals(HASH, conversation.getMucOptions().getAvatar());
+        assertEquals("ok", callback.outcome);
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void roomPublishForbiddenIsOwnerOnly() throws Exception {
+        final Conversation conversation = room();
+        contact(ROOM).setAvatar("old");
+        final var callback = new Publication();
+        final int from = publishRoom(conversation, callback);
+        result(
+                from,
+                "SetRoomAvatar",
+                ",\"error\":{\"code\":\"stanza\",\"condition\":\"forbidden\",\"text\":\"\"}");
+        assertEquals("old", contact(ROOM).getAvatar());
+        assertEquals(
+                "failed " + R.string.only_the_owner_can_change_group_chat_avatar,
+                callback.outcome);
+    }
+
+    @Test
+    public void roomDeleteClearsRoomContact() throws Exception {
+        final Conversation conversation = room();
+        contact(ROOM).setAvatar(HASH);
+        final var callback = new Publication();
+        final int from = rig.glue().calls.size();
+        rig.service.deleteMucAvatar(conversation, callback);
+        rig.drain();
+        assertEquals(List.of("deleteRoomAvatar " + ROOM), rig.callsAfter(from));
+        assertEquals(HASH, contact(ROOM).getAvatar());
+
+        result(from, "DeleteRoomAvatar", ",\"value\":null");
+        assertNull(contact(ROOM).getAvatar());
+        assertEquals("ok", callback.outcome);
+    }
+
+    @Test
+    public void roomDeleteErrorKeepsAvatar() throws Exception {
+        final Conversation conversation = room();
+        contact(ROOM).setAvatar(HASH);
+        final var callback = new Publication();
+        final int from = rig.glue().calls.size();
+        rig.service.deleteMucAvatar(conversation, callback);
+        rig.drain();
+        result(
+                from,
+                "DeleteRoomAvatar",
+                ",\"error\":{\"code\":\"notConnected\",\"condition\":\"\",\"text\":\"\"}");
+        assertEquals(HASH, contact(ROOM).getAvatar());
+        assertEquals("failed " + R.string.error_publish_avatar_server_reject, callback.outcome);
+    }
+
+    @Test
+    public void roomOwnAvatarEventSetsRoomContact() throws Exception {
+        final Conversation conversation = room();
+        final int from = rig.glue().calls.size();
+        rig.emit("avatar", avatar(ROOM, HASH, true));
+        assertEquals(
+                List.of("fetchAvatar " + ROOM + " " + HASH + " " + cache(HASH).getAbsolutePath()),
+                rig.callsAfter(from));
+        ok(from);
+        assertEquals(HASH, contact(ROOM).getAvatar());
+        assertEquals(HASH, conversation.getMucOptions().getAvatar());
+
+        rig.emit("avatar", avatar(ROOM, "", true));
+        assertNull(contact(ROOM).getAvatar());
     }
 
     private void result(final int call, final String op, final String rest)

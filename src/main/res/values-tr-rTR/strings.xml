@@ -183,9 +183,6 @@
     <string name="openpgp_messages_found">Yeni şifrelenmiş OpenPGP mesajları bulundu</string>
     <string name="openpgp_key_id">OpenPGP Anahtar ID</string>
     <string name="omemo_fingerprint">OMEMO parmak izi</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO parmak izi</string>
-    <string name="omemo_fingerprint_selected_message">İletinin OMEMO parmak izi</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\İletinin OMEMO parmak izi</string>
     <string name="trust_omemo_fingerprints">OMEMO parmak izlerine güven</string>
     <string name="fetching_keys">Anahtarları alıyor…</string>
     <string name="done">Tamam</string>
@@ -334,11 +331,7 @@
     <string name="perform_action_with">Kullanarak tamamla</string>
     <string name="outcast">Bağlantısız</string>
     <string name="member">Üye</string>
-    <string name="remove_from_room">Grup konuşmasından çıkar </string>
-    <string name="remove_from_channel">Kanaldan çıkar</string>
-    <string name="could_not_change_affiliation">%s kişisinin ortaklığı değiştirilemedi</string>
     <string name="ban_now">Şimdi men et</string>
-    <string name="could_not_change_role">%s kişisinin rolü değiştirilemedi</string>
     <string name="members_only">Özel, yalnızca üyeler</string>
     <string name="you_are_not_participating">Katılımcı değilsiniz</string>
     <string name="modified_conference_options">Düzenlenmiş grup konuşması seçenekleri!</string>
@@ -406,9 +399,6 @@
     <string name="pref_presence_settings">Mevcudiyet</string>
     <string name="pref_away_when_screen_off">Telefon kilitliyken uzakta</string>
     <string name="pref_away_when_screen_off_summary">Telefon kilitliyken Uzakta göster</string>
-    <string name="pref_show_connection_options">Barındırıcı adı ve Port</string>
-    <string name="pref_show_connection_options_summary">Hesap oluştururken gelişmiş bağlantı ayarlarını göster</string>
-    <string name="hostname_example">xmpp.ornek.com</string>
     <string name="mam_prefs">Arşivleme tercihleri</string>
     <string name="server_side_mam_prefs">Sunucu tarafı arşivleme tercihleri</string>
     <string name="fetching_mam_prefs">Arşivleme tercihleri alınıyor. Lütfen bekleyin…</string>
@@ -419,11 +409,9 @@
     <string name="action_renew_certificate">Sertifikayı yenile</string>
     <string name="error_fetching_omemo_key">OMEMO anahtarı alınırken hata oluştu!</string>
     <string name="verified_omemo_key_with_certificate">Sertifikalı OMEMO anahtarı onaylandı!</string>
-    <string name="pref_connection_options">Bağlantı</string>
     <string name="account_settings_hostname">Sunucu adı</string>
     <string name="account_settings_port">Bağlantı noktası</string>
     <string name="not_a_valid_port">Bu bağlantı noktası geçerli değil</string>
-    <string name="not_valid_hostname">Bu sunucu geçerli değil</string>
     <string name="connected_accounts"> %2$d hesabın %1$d kadarı bağlandı</string>
     <plurals name="x_messages">
         <item quantity="one">%d ileti</item>
@@ -517,7 +505,6 @@
     <string name="data_saver_enabled_explained">İşletim sisteminiz %1$s arka planda çalışırken İnternet erişimini sınırlıyor. Yeni ileti alındığında uyarı gelmesi için %1$s\'a veri tasarrufu etkin durumdayken sınırsız erişim vermeniz gerekiyor.\n%1$s mümkün olan durumlarda veri tasarrufu için çaba harcar.</string>
     <string name="device_does_not_support_data_saver">Cihazınız %1$s için Veri tasarrufunu devre dışı bırakmayı desteklemiyor.</string>
     <string name="error_unable_to_create_temporary_file">Geçici dosya oluşturulamadı</string>
-    <string name="this_device_has_been_verified">Bu aygıt doğrulandı</string>
     <string name="copy_fingerprint">Parmak izini kopyala</string>
     <string name="all_omemo_keys_have_been_verified">Sahip olduğunuz bütün OMEMO anahtarlarını doğruladınız</string>
     <string name="verified_fingerprints">Doğrulanmış parmak izleri</string>
@@ -539,9 +526,6 @@
     <string name="verify_omemo_keys">OMEMO anahtarlarını doğrula</string>
     <string name="show_inactive_devices">Aktif olmayanları göster</string>
     <string name="hide_inactive_devices">Aktif olmayanları sakla</string>
-    <string name="distrust_omemo_key">Güvensiz aygıt</string>
-    <string name="distrust_omemo_key_text">Bu cihazın doğrulamasını kaldırmak istediğinizden emin misiniz\?
-\nBu cihaz ve cihazdan gelen mesajlar güvenilmez olarak işaretlenecektir.</string>
     <plurals name="seconds">
         <item quantity="one">%d saniye</item>
         <item quantity="other">%d saniye</item>
@@ -673,7 +657,6 @@
     <string name="pref_incoming_call_notification_settings">Gelen arama bildirimleri ayarları</string>
     <string name="pref_more_notification_settings_summary">Önem, Ses, Titreş</string>
     <string name="video_compression_channel_name">Video sıkıştırma</string>
-    <string name="view_media">Medyayı görüntüle</string>
     <string name="group_chat_members">Katılımcılar</string>
     <string name="media_browser">Medya tarayıcısı</string>
     <string name="security_violation_not_attaching_file">Dosya güvenlik ihlalinden dolayı dahil edilmedi.</string>
@@ -757,7 +740,6 @@
     <string name="channel_already_exists">Bu kanal zaten var</string>
     <string name="joined_an_existing_channel">Varolan bir kanala katıldınız</string>
     <string name="unable_to_set_channel_configuration">Kanal ayarları kaydedilemedi</string>
-    <string name="manage_permission">İmtiyazları düzenle</string>
     <string name="search_participants">Katılımcı ara</string>
     <string name="file_too_large">Dosya çok büyük</string>
     <string name="attach">Ekle</string>
@@ -873,8 +855,6 @@
     <string name="pref_summary_appearance">Tema, Renkler, Ekran Görüntüleri, Girdi</string>
     <string name="pref_light_dark_mode">Açık/Koyu tema</string>
     <string name="pref_privacy_summary">Yazıyor bildirimi, Son görülme, P2P Aktarıcılar</string>
-    <string name="pref_connection_summary">Barındırıcı adı ve Portu, Tor</string>
-    <string name="pref_connection_summary_w_cd">Barındırıcı adı ve Portu, Tor, Kanal Keşfetme</string>
     <string name="contact_list_integration_not_available">Kişiler entegrasyonu mevcut değil</string>
     <string name="title_activity_share_with">Şununla paylaş…</string>
     <string name="incoming_call_duration_timestamp">Gelen arama (%s) · %s</string>
@@ -1069,12 +1049,6 @@
     <string name="qr_code_contains_link_text">Bu QR kod bir web sitesini işaret ediyor. Lütfen tarayıcınızda açmadan önce aşağıdaki adresi doğrulayınız:</string>
     <string name="open_browser">Tarayıcıyı Aç</string>
     <string name="muc_user_ban_explainer">Bu kullanıcı artık yeni mesajları göremeyecek veya sohbete katılamayacak.</string>
-    <string name="give_membership">Üyelik ver</string>
-    <string name="remove_membership">Üyelikten çıkar</string>
-    <string name="make_admin">Yönetici yap</string>
-    <string name="dismiss_as_admin">Yönetici olarak reddet</string>
-    <string name="make_owner">Sahip yap</string>
-    <string name="dismiss_as_owner">Sahip olarak reddet</string>
     <string name="pref_include_silent_modes">Sessiz modları dahil et</string>
     <plurals name="attachments_saved">
         <item quantity="one">%d medya dosyası kaydedildi</item>

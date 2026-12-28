@@ -776,7 +776,9 @@ public class Conversation extends AbstractEntity
             defaultEncryption = Message.ENCRYPTION_NONE;
         }
         final var encryption = this.attributes.nextEncryption;
-        if (encryption == null || encryption == Message.ENCRYPTION_OTR) {
+        if (encryption == null
+                || encryption == Message.ENCRYPTION_OTR
+                || encryption == Message.ENCRYPTION_PGP) {
             return defaultEncryption;
         } else {
             return encryption;

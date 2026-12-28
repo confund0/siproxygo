@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="?dialogPreferredPadding">
+
+            <TextView
+                android:id="@+id/access_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/muc_access_label"
+                android:textAppearance="?textAppearanceTitleSmall" />
+
+            <RadioGroup
+                android:id="@+id/access_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/access_owner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/owner" />
+
+                <RadioButton
+                    android:id="@+id/access_admin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/admin" />
+
+                <RadioButton
+                    android:id="@+id/access_member"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/member" />
+
+                <RadioButton
+                    android:id="@+id/access_none"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/affiliation_none" />
+
+            </RadioGroup>
+
+            <View
+                android:id="@+id/access_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="12dp"
+                android:background="?android:attr/listDivider" />
+
+            <TextView
+                android:id="@+id/role_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/muc_role_label"
+                android:textAppearance="?textAppearanceTitleSmall" />
+
+            <RadioGroup
+                android:id="@+id/role_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/role_moderator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/moderator" />
+
+                <RadioButton
+                    android:id="@+id/role_participant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/role_participant_desc" />
+
+                <RadioButton
+                    android:id="@+id/role_visitor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/role_visitor_desc" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+    </ScrollView>
+</layout>

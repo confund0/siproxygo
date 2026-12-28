@@ -223,8 +223,6 @@
     <string name="openpgp_messages_found">Leidub uus OpenPGPga krüptitud sõnum</string>
     <string name="openpgp_key_id">OpenPGP võtme tunnus</string>
     <string name="omemo_fingerprint">OMEMO sõrmejälg</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO sõrmejälg</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO sõrmejälg (sõnumi allikas)</string>
     <string name="server_info_push">XEP-0357: Push (tõuketeavitused)</string>
     <string name="fetching_keys">Laadime võtmeid…</string>
     <string name="done">Valmis</string>
@@ -279,7 +277,6 @@
     <string name="current_password">Senine salasõna</string>
     <string name="new_password">Uus salasõna</string>
     <string name="password_should_not_be_empty">Salasõna ei saa tühi olla</string>
-    <string name="remove_from_room">Eemalda vestlusrühmast</string>
     <string name="modified_conference_options">Vestlusrühma seadistused on muudetud!</string>
     <string name="could_not_modify_conference_options">Vestlusrühma seadistuste muutmine ei õnnestunud</string>
     <string name="avatar_has_been_published">Profiilipilt on avaldatud!</string>
@@ -315,7 +312,6 @@
     <string name="joined_an_existing_channel">Sa oled liitunud olemasoleva kanaliga</string>
     <string name="unable_to_set_channel_configuration">Kanali seadistuste salvestamine ei õnnestunud</string>
     <string name="file_too_large">Fail on liiga suur</string>
-    <string name="manage_permission">Halda õigusi</string>
     <string name="search_participants">Otsi osalejaid</string>
     <string name="attach">Lisa manusena</string>
     <string name="discover_channels">Leia kanaleid</string>
@@ -358,7 +354,6 @@
     <string name="pref_accept_invites_from_strangers_summary">Nõustu kutsetega võõrastelt vestlusrühmas osalemiseks</string>
     <string name="could_not_add_reaction">Reaktsiooni lisamine ei õnnestunud</string>
     <string name="add_reaction">Lisa reaktsioon…</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO sõrmejälg (sõnumi allikas)</string>
     <string name="unblock_contact">Eemalda kontakti blokeering</string>
     <string name="unable_to_decrypt_backup">Varukoopia dekrüptimine ei õnnestunud. Kas salasõna on ikka õige?</string>
     <string name="contact_added_you">Vestluspartner lisas sind kontaktide loendisse</string>
@@ -454,9 +449,6 @@
     <string name="no_more_history_on_server">Serveris ei leidu rohkem ajalugu</string>
     <string name="updating">Uuendame…</string>
     <string name="perform_action_with">Tee toiming...</string>
-    <string name="could_not_change_affiliation">Kasutaja „%s“ kuuluvuse muutmine ei õnnestunud</string>
-    <string name="remove_from_channel">Eemalda kanalilt</string>
-    <string name="could_not_change_role">Kasutaja „%s“ rolli muutmine ei õnnestunud</string>
     <string name="ban_now">Keela ligipääs nüüd</string>
     <string name="sending_x_file">Saadame faili „%s“</string>
     <string name="offering_x_file">Pakume faili „%s“</string>
@@ -522,7 +514,6 @@
         <item quantity="other">%d sõnumit</item>
     </plurals>
     <string name="not_a_valid_port">See pole korrektne pordi number</string>
-    <string name="not_valid_hostname">See pole korrektne hosti nimi</string>
     <string name="shared_file_with_x">Fail jagatud kasutajaga %s</string>
     <string name="shared_image_with_x">Pilt jagatud kasutajaga %s</string>
     <string name="shared_images_with_x">Pildid jagatud kasutajaga %s</string>
@@ -553,9 +544,6 @@
     <string name="server_info_broken">Katki</string>
     <string name="pref_away_when_screen_off">Seadme lukustumisel, määra olekuks „Eemal“</string>
     <string name="pref_away_when_screen_off_summary">Kui seade on lukus, siis määra oma olekuks „Eemal“</string>
-    <string name="pref_show_connection_options">Serveri hosti nimi ja pordi number</string>
-    <string name="pref_show_connection_options_summary">Kasutajakonto lisamisel näita täiendavaid ühenduse seadistusi</string>
-    <string name="hostname_example">xmpp.toredomeen.ee</string>
     <string name="mam_prefs">Arhiveerimise eelistused</string>
     <string name="fetching_mam_prefs">Laadime arhiveerimise eelistusi. Palun oota…</string>
     <string name="unable_to_fetch_mam_prefs">Arhiveerimise eelistuste laadimine ei õnnestunud</string>
@@ -565,7 +553,6 @@
     <string name="error_fetching_omemo_key">Viga OMEMO-võtme laadimisel!</string>
     <string name="load_more_messages">Laadi veel sõnumeid</string>
     <string name="verified_omemo_key_with_certificate">Verifitseerisime OMEMO-võtme sertifikaadiga!</string>
-    <string name="pref_connection_options">Ühendus</string>
     <string name="account_settings_hostname">Hosti nimi</string>
     <string name="account_settings_port">Pordi number</string>
     <string name="connected_accounts">Kasutajakontosid: %2$d, neist ühendus olemas %1$d</string>
@@ -727,7 +714,6 @@
     <string name="pref_use_share_location_plugin_summary">Rakenduses leiduva kaardi asemel kasuta asukoha jagamise lisamoodulit</string>
     <string name="share_as_uri">Jaga XMPP võrguaadressina</string>
     <string name="error_unable_to_create_temporary_file">Ajutise faili loomine ei õnnestunud</string>
-    <string name="this_device_has_been_verified">See seade on verifitseeritud</string>
     <string name="copy_fingerprint">Kopeeri sõrmejälg</string>
     <string name="all_omemo_keys_have_been_verified">Sa oled verifitseerinud kõik sinu valduses olevad OMEMO-võtmed</string>
     <string name="barcode_does_not_contain_fingerprints_for_this_chat">See QR-kood ei sisalda antud vestluse sõrmejägi.</string>
@@ -819,7 +805,6 @@
         <item quantity="one">%d päev</item>
         <item quantity="other">%d päeva</item>
     </plurals>
-    <string name="distrust_omemo_key">Lõpeta seadme usaldamine</string>
     <string name="encrypting_message">Krüptime sõnumit</string>
     <string name="not_fetching_history_retention_period">Ei laadi sõnumeid, kuna kohalik keeluperiood veel kehtib.</string>
     <string name="pref_automatically_delete_messages">Kustuta sõnumid automaatselt</string>
@@ -862,8 +847,6 @@
     <string name="application_found_to_open_website">Veebisaidi avamiseks ei leidu rakendust</string>
     <string name="pref_headsup_notifications">Teavitused väljaspool olekuriba</string>
     <string name="pref_headsup_notifications_summary">Näita teavitusi väljaspool olekuriba (Heads-Up notifications)</string>
-    <string name="distrust_omemo_key_text">Kas sa oled kindel, et tahad sellelt seadmelt eemaldada verifitseerimise?
-\nSee seade ja temalt saabunud sõnumid on nüüd märgitud kui „Pole usaldatud“.</string>
     <string name="silent_messages_channel_description">See teavituste kategooria on kasutusel selliste teavituste kuvamiseks, mille puhul ei peaks helilist teavitust kasutama. Näiteks kui sa tegutsed mõnes muus nutiseadmes (teavituste keelamise viiteaeg).</string>
     <string name="ongoing_calls_channel_name">Pooleliolevad kõned</string>
     <string name="missed_calls_channel_name">Vastamata kõned</string>
@@ -903,7 +886,6 @@
     <string name="pref_incoming_call_notification_settings">Saabuvate kõnede teavituste seadistused</string>
     <string name="pref_more_notification_settings_summary">Tähtsus, helid, värinaalarm</string>
     <string name="video_compression_channel_name">Video pakkimine ja tihendamine</string>
-    <string name="view_media">Näita meediat</string>
     <string name="outgoing_call_duration_timestamp">Väljuv kõne (%s) · %s</string>
     <string name="outgoing_call">Väljuv kõne</string>
     <string name="outgoing_call_timestamp">Väljuv kõne · %s</string>
@@ -957,8 +939,6 @@
     <string name="pref_category_server_connection">Ühendus serveriga</string>
     <string name="pref_category_operating_system">Operatsioonisüsteem</string>
     <string name="pref_privacy_summary">Kirjutamisteatised, viimati nähtud, edastus võrdõogusvõrgus</string>
-    <string name="pref_connection_summary">Hosti nimi ja port, ühendus Tori võrguga</string>
-    <string name="pref_connection_summary_w_cd">Hosti nimi ja port, ühendus Tori võrguga, kanalite tuvastamine</string>
     <string name="pref_keyboard_options">Klahvistik</string>
     <string name="unsupported_operation">Tegevus pole toetatud</string>
     <string name="pref_category_engagement_notifications">Osalusest teavitamine</string>
@@ -1054,12 +1034,6 @@
     <string name="qr_code_contains_link_text">See QR-kood viitab veebisaidile. Enne veebibrauseris avamist palun kontrolli, kas see aadress on ikka loogiline ja õige:</string>
     <string name="server_info_stanzas_rx_tx_push">Stanzad (rx/tx/push)</string>
     <string name="share_invitation">Jaga kutset</string>
-    <string name="give_membership">Anna liikmelisus</string>
-    <string name="remove_membership">Eemalda liikmelisus</string>
-    <string name="make_admin">Muuda peakasutajaks</string>
-    <string name="dismiss_as_admin">Võta peakasutaja õigused ära</string>
-    <string name="make_owner">Muuda omanikuks</string>
-    <string name="dismiss_as_owner">Võta omaniku roll ära</string>
     <string name="account_status_airplane_mode">Lennukirežiim</string>
     <string name="account_status_regis_invalid_captcha">Robotilõksu vastus pole õige</string>
     <string name="backup_and_restore">Varundus ja taastamine</string>

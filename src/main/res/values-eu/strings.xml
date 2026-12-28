@@ -141,7 +141,6 @@
     <string name="missing_public_keys">Gako publikoen iragarpenak faltan</string>
     <string name="openpgp_key_id">OpenPGP gakoaren nortasuna</string>
     <string name="omemo_fingerprint">OMEMO hatz-marka</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO hatz-marka</string>
     <string name="trust_omemo_fingerprints">OMEMO hatz-marketaz fidatu</string>
     <string name="fetching_keys">Gakoak eskuratzen...</string>
     <string name="done">Eginda</string>
@@ -266,11 +265,7 @@
     <string name="perform_action_with">Ekintza honekin egin</string>
     <string name="outcast">Baztertutakoa</string>
     <string name="member">Kidea</string>
-    <string name="remove_from_room">Taldetik kendu</string>
-    <string name="remove_from_channel">Kanaletik kendu</string>
-    <string name="could_not_change_affiliation">%s(r)en afiliazioa ezin izan da aldatu</string>
     <string name="ban_now">Debekatu orain</string>
-    <string name="could_not_change_role">%s(r)en rola ezin izan da aldatu</string>
     <string name="members_only">Pribatua, kideentzat soilik</string>
     <string name="you_are_not_participating">Ez zara parte hartzen ari</string>
     <string name="modified_conference_options">Taldearen aukerak aldatu dira</string>
@@ -329,9 +324,6 @@
     <string name="account_status_bind_failure">Estekatzeak hust egin du</string>
     <string name="server_info_broken">Hondatuta</string>
     <string name="pref_presence_settings">Eskuragarritasuna</string>
-    <string name="pref_show_connection_options">Konexioaren ezarpen luzatuak</string>
-    <string name="pref_show_connection_options_summary">Ostalariaren izena eta ataka ezarpenak erakutsi kontu bat ezartzerakoan</string>
-    <string name="hostname_example">xmpp.adibidea.com</string>
     <string name="mam_prefs">Artxibatze hobespenak</string>
     <string name="server_side_mam_prefs">Zerbitzariaren aldeko artxibatze hobespenak</string>
     <string name="fetching_mam_prefs">Artxibatze hobespenak eskuratzen. Mesedez itxaron...</string>
@@ -340,11 +332,9 @@
     <string name="action_renew_certificate">Ziurtagiria berriztu</string>
     <string name="error_fetching_omemo_key">Akatsa OMEMO gakoa eskuratzerakoan!</string>
     <string name="verified_omemo_key_with_certificate">OMEMO gakoa ziurtagiriarekin egiaztatuta!</string>
-    <string name="pref_connection_options">Konexioa</string>
     <string name="account_settings_hostname">Ostalariaren izena</string>
     <string name="account_settings_port">Ataka</string>
     <string name="not_a_valid_port">Hau ez da ataka zenbaki balioduna</string>
-    <string name="not_valid_hostname">Hau ez da ostalari izen balioduna</string>
     <string name="connected_accounts">%2$d tik %1$d kontu konektatuta</string>
     <plurals name="x_messages">
         <item quantity="one">mezu %d</item>
@@ -410,7 +400,6 @@
     <string name="show_error_message">Akatsaren mezua erakutsi</string>
     <string name="error_message">Akatsaren mezua</string>
     <string name="data_saver_enabled">Datuen aurreztailea gaituta</string>
-    <string name="this_device_has_been_verified">Gailu hau egiaztatu da</string>
     <string name="copy_fingerprint">Hatz-marka kopiatu</string>
     <string name="verified_fingerprints">Egiaztatutako hatz-markak</string>
     <string name="use_camera_icon_to_scan_barcode">Kamera erabili kontaktuaren barra kodea eskaneatzeko</string>
@@ -427,7 +416,6 @@
     <string name="verify_omemo_keys">OMEMO gakoak egiaztatu</string>
     <string name="show_inactive_devices">Ez aktiboak erakutsi</string>
     <string name="hide_inactive_devices">Ez aktiboak ezkutatu</string>
-    <string name="distrust_omemo_key">Gailu ez fidagarria</string>
     <plurals name="seconds">
         <item quantity="one">Segundu %d</item>
         <item quantity="other">%d segundu</item>
@@ -543,7 +531,6 @@
     <string name="silent_messages_channel_description">Jakinarazpen talde hau inolako soinurik egin beharko ez luketen jakinarazpenak erakusteko erabiltze da. Adibidez beste gailu batean aktibo zaudenean (grazia epea).</string>
     <string name="pref_more_notification_settings_summary">Garrantzia, soinua, dardara</string>
     <string name="video_compression_channel_name">Bideoen konprimatzea</string>
-    <string name="view_media">Ikusi multimedia</string>
     <string name="group_chat_members">Parte-hartzaileak</string>
     <string name="media_browser">Multimedia nabigatzailea</string>
     <string name="security_violation_not_attaching_file">Fitxategia alde batera utzita segurtasun hauste bategatik.</string>
@@ -621,7 +608,6 @@
     <string name="creating_channel">Kanal publikoa sortzen…</string>
     <string name="channel_already_exists">Kanal hau existitzen da dagoeneko</string>
     <string name="joined_an_existing_channel">Existitzen den kanal batean sartu zara</string>
-    <string name="manage_permission">Baimenak kudeatu</string>
     <string name="search_participants">Parte-hartzaileak bilatu</string>
     <string name="file_too_large">Fitxategia handiegia da</string>
     <string name="attach">Erantsi</string>

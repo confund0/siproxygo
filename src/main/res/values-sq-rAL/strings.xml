@@ -143,7 +143,6 @@
     <string name="openpgp_messages_found">U gjetën mesazhe të rinj të fshehtëzuar me OpenPGP</string>
     <string name="openpgp_key_id">ID Kyçi OpenPGP</string>
     <string name="omemo_fingerprint">Shenja gishtash OMEMO</string>
-    <string name="omemo_fingerprint_x509">Shenja gishtash v\\OMEMO</string>
     <string name="trust_omemo_fingerprints">Beso Shenja Gishtash OMEMO</string>
     <string name="fetching_keys">Po sillen kyçe…</string>
     <string name="done">U bë</string>
@@ -265,11 +264,7 @@
     <string name="password_should_not_be_empty">Fjalëkalimi s’mund të jetë i zbrazët</string>
     <string name="perform_action_with">Kryeje veprimin me</string>
     <string name="member">Anëtar</string>
-    <string name="remove_from_room">Hiqe prej fjalosjeje grupi</string>
-    <string name="remove_from_channel">Hiqe prej kanali</string>
-    <string name="could_not_change_affiliation">S’u ndryshua dot përshoqërim i %s</string>
     <string name="ban_now">Dëboje tani</string>
-    <string name="could_not_change_role">S’u ndryshua dot roli i %s</string>
     <string name="members_only">Private, vetëm për anëtarë</string>
     <string name="you_are_not_participating">S’po merrni pjesë</string>
     <string name="modified_conference_options">U ndryshuan mundësi fjalosjeje në grup!</string>
@@ -324,7 +319,6 @@
     <string name="server_info_broken">I dëmtuar</string>
     <string name="pref_away_when_screen_off">“I larguar”, kur pajisja është e kyçur</string>
     <string name="pref_away_when_screen_off_summary">Shfaqmë si “I lraguar”, kur pajisja është e kyçur</string>
-    <string name="pref_show_connection_options">Strehëemër &amp; Portë</string>
     <string name="mam_prefs">Parapëlqime arkivimi</string>
     <string name="server_side_mam_prefs">Parapëlqime arkivimi më anë të shërbyesit</string>
     <string name="unable_to_fetch_mam_prefs">S’u prunë dot parapëlqime arkivimi</string>
@@ -334,11 +328,9 @@
     <string name="action_renew_certificate">Rinovoni dëshminë</string>
     <string name="error_fetching_omemo_key">Gabim në sjellje kyçi OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">U verifikua kyç OMEMO me dëshmi!</string>
-    <string name="pref_connection_options">Lidhje</string>
     <string name="account_settings_hostname">Strehëemër</string>
     <string name="account_settings_port">Portë</string>
     <string name="not_a_valid_port">Ky s’është numër i vlefshëm porte</string>
-    <string name="not_valid_hostname">Ky s’është një strehëemër i vlefshëm</string>
     <string name="sync_with_contacts">Integrim liste kontaktesh</string>
     <string name="notify_on_all_messages">Njofto për krejt mesazhet</string>
     <string name="notify_only_when_highlighted">Njoftomë vetëm kur përmendem</string>
@@ -413,7 +405,6 @@
     <string name="continue_btn">Vazhdoni</string>
     <string name="verify_omemo_keys">Verifikoni kyçe OMEMO</string>
     <string name="show_inactive_devices">Shfaq joaktive</string>
-    <string name="distrust_omemo_key">Mos e beso pajisjen</string>
     <plurals name="minutes">
         <item quantity="one">%d minutë</item>
         <item quantity="other">%d minuta</item>
@@ -513,7 +504,6 @@
     <string name="pref_incoming_call_notification_settings">Rregullime njoftimesh për thirrje ardhëse</string>
     <string name="pref_more_notification_settings_summary">Rëndësi, Tingull, Dridhje</string>
     <string name="video_compression_channel_name">Ngjeshje videoje</string>
-    <string name="view_media">Shihni media</string>
     <string name="group_chat_members">Pjesëmarrës</string>
     <string name="media_browser">Shfletues mediash</string>
     <string name="pref_video_compression">Cilësi Video</string>
@@ -577,7 +567,6 @@
     <string name="channel_already_exists">Ky kanal ekziston tashmë</string>
     <string name="joined_an_existing_channel">Hytë në një kanal ekzistues</string>
     <string name="unable_to_set_channel_configuration">S’u ruajt dot formësim kanali</string>
-    <string name="manage_permission">Administroni privilegje</string>
     <string name="search_participants">Kërko te pjesmarrës</string>
     <string name="file_too_large">Kartelë shumë e madhe</string>
     <string name="attach">Bashkëngjite</string>
@@ -692,7 +681,6 @@
     <string name="show_error_message">Shfaq mesazh gabimi</string>
     <string name="error_message">Mesazh Gabimi</string>
     <string name="error_unable_to_create_temporary_file">S’u krijua dot kartelë e përkohshme</string>
-    <string name="this_device_has_been_verified">Kjo pajisje u verifikua</string>
     <string name="this_looks_like_channel">Kjo duket si adresë kanali</string>
     <string name="audio_call">Thirrje audio</string>
     <string name="video_call">Thirrje video</string>
@@ -720,8 +708,6 @@
 \nTani do t’ju kërkohet t’i çaktivizoni ato.</string>
     <string name="no_keys_just_confirm">I keni besuar tashmë shenjat e gishtave të këtij personi. Duke përzgjedhur “U bë”, thjesht po ripohoni se %s është pjesë e kësaj fjalosjeje në grup.</string>
     <string name="verifying_omemo_keys_trusted_source_account">Ju ndan një hap nga verifikimi i kyçeve OMEMO të llogarisë tuaj. Kjo është e sigurt vetëm nëse e ndoqët këtë lidhje prej një burimi të besuar, ku vetëm ju do të mund ta kishit publikuar këtë lidhje.</string>
-    <string name="distrust_omemo_key_text">Jeni i sigurt se doni të hiqet verifikimi i kësaj pajisjeje\?
-\nKësaj pajisjeje dhe mesazheve prej saj do t’u vihet shenjë si “Jo i besuar”.</string>
     <string name="pref_automatically_delete_messages_description">Fshi vetvetiu nga kjo pajisje mesazhe që janë më të vjetër se intervali kohor i formësuar.</string>
     <string name="not_fetching_history_retention_period">S’po sillen mesazhe, për shkak të një periudhe lokale mbajtjeje.</string>
     <string name="action_delete_contact">Fshije prej liste</string>
@@ -755,8 +741,6 @@
 \nKontaktet tuaj s’do të jenë më në gjendje t’ju dërgojnë mesazhe të fshehtëzuar me OpenPGP.</string>
     <string name="mgmt_account_delete_confirm_text">Jeni i sigurt se doni të fshihet llogaria juaj? Fshirja e saj shkakton fshirjen e krejt historikut të fjalosjeve tuaja</string>
     <string name="install_openkeychain">Mesazh i fshehtëzuar. Që ta shfshehtëzoni, ju lutemi, instaloni OpenKeychain.</string>
-    <string name="omemo_fingerprint_selected_message">Shenja gishtash OMEMO (origjinë mesazhi)</string>
-    <string name="omemo_fingerprint_x509_selected_message">Shenja gishtash v\\OMEMO (origjinë mesazhi)</string>
     <string name="channel_bare_jid_example">kanal@konferencë.example.com</string>
     <string name="destroy_room_dialog">Jeni i sigurt se doni të asgjësohet kjo fjalosje në grup\?
 \n
@@ -792,8 +776,6 @@
     <string name="hide_offline">Fshih të shkëputurat</string>
     <string name="pref_chat_states_summary">Bëjuni të ditur kontakteve tuaj, kur shkruani mesazhe për ta</string>
     <string name="pref_dont_trust_system_cas_title">Mos beso DA sistemi</string>
-    <string name="pref_show_connection_options_summary">Kur ujdiset një llogari, shfaq rregullime të zgjeruara lidhjeje</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="fetching_mam_prefs">Po sillen parapëlqime arkivimi. Ju lutemi, pritni…</string>
     <string name="shared_file_with_x">Kartela iu dha %s</string>
     <string name="shared_image_with_x">Figura iu dha %s</string>
@@ -936,8 +918,6 @@
     <string name="pref_category_server_connection">Lidhje shërbyesi</string>
     <string name="pref_category_operating_system">Sistem Operativ</string>
     <string name="pref_privacy_summary">Njoftime shtypjeje, Parë Së Fundi, Rele P2P</string>
-    <string name="pref_connection_summary">Strehëemër &amp; Portë, Tor</string>
-    <string name="pref_connection_summary_w_cd">Strehëemër &amp; Portë, Tor, Pikasje Kanalesh</string>
     <string name="pref_keyboard_options">Tastierë</string>
     <string name="pref_category_engagement_notifications">Njoftime angazhimi</string>
     <string name="pref_category_application">Aplikacion</string>
@@ -1043,12 +1023,6 @@
     </plurals>
     <string name="muc_user_ban_explainer">Ky përdorues s’do të jetë më në gjendje të shohë mesazhe të reja, ose të marrë pjesë te biseda.</string>
     <string name="share_invitation">Ndani ftesë me të tjerë</string>
-    <string name="dismiss_as_admin">Hiqeni nga përgjegjës</string>
-    <string name="make_admin">Bëjeni përgjegjës</string>
-    <string name="give_membership">Jepni anëtarësim</string>
-    <string name="remove_membership">Hiqini anëtarësimin</string>
-    <string name="make_owner">Bëjeni të zotin</string>
-    <string name="dismiss_as_owner">Hiqeni nga zot</string>
     <string name="account_status_airplane_mode">Mënyra aeroplan</string>
     <string name="account_status_regis_invalid_captcha">CAPTCHA e pavlefshme</string>
     <string name="backup_and_restore">Kopjeruani &amp; Riktheni</string>

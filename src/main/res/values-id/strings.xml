@@ -171,7 +171,6 @@
     <string name="openpgp_messages_found">Pesan terenkripsi OpenPGP ditemukan</string>
     <string name="openpgp_key_id">ID Kunci OpenPGP</string>
     <string name="omemo_fingerprint">Sidik jari OMEMO</string>
-    <string name="omemo_fingerprint_x509">v\\Sidik jari OMEMO</string>
     <string name="trust_omemo_fingerprints">Percayai Sidik Jari OMEMO</string>
     <string name="fetching_keys">Mengambil kunci…</string>
     <string name="done">Selesai</string>
@@ -281,9 +280,7 @@
     <string name="perform_action_with">Lakukan aksi dengan</string>
     <string name="outcast">Orang buangan</string>
     <string name="member">Member</string>
-    <string name="could_not_change_affiliation">Tidak bisa mengubah afiliasi %s</string>
     <string name="ban_now">Tendang sekarang</string>
-    <string name="could_not_change_role">Tidak dapat merumah role %s</string>
     <string name="you_are_not_participating">Anda tidak berpartisipasi</string>
     <string name="never">Tidak pernah</string>
     <string name="until_further_notice">Sampai pemberitahuan selanjutnya</string>
@@ -326,8 +323,6 @@
     <string name="download_failed_file_not_found">Unduh gagal: Berkas tidak ditemukan</string>
     <string name="download_failed_could_not_connect">Unduhan gagal: Tidak dapat terhubung ke host</string>
     <string name="server_info_broken">Rusak</string>
-    <string name="hostname_example">xmpp.example.com</string>
-    <string name="pref_connection_options">Koneksi</string>
     <string name="account_settings_hostname">Hostname</string>
     <string name="account_settings_port">Port</string>
     <plurals name="x_messages">

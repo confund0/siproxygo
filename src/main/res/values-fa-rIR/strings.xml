@@ -167,7 +167,6 @@
     <string name="jabber_id_copied_to_clipboard">نشانی XMPP کپی شد</string>
     <string name="outcast">بیرون‌انداخته‌شده</string>
     <string name="contact_has_read_up_to_this_point">%s تا این‌جا خوانده است</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\اثر انگشت OMEMO (منبع پیام)</string>
     <string name="video_call">تماس ویدیویی</string>
     <string name="file_transmission_cancelled">انتقال پرونده لغو شد</string>
     <string name="x_file_offered_for_download">%s برای بارگیری پیشنهاد شده</string>
@@ -246,7 +245,6 @@
     <string name="delete_file_dialog">پاک‌کردن پرونده</string>
     <string name="or_long_press_for_default">(یا نگه دارید تا به حالت پیش‌فرض برگردد)</string>
     <string name="title_pref_enable_quiet_hours">فعال‌کردن ساعت‌های خاموشی</string>
-    <string name="remove_from_channel">حذف از کانال</string>
     <string name="unblock_domain_text">مسدودکردن همهٔ مخاطبان از %s را بردارید؟</string>
     <string name="file_url">نشانی پرونده</string>
     <string name="could_not_destroy_channel">حذف کانال ممکن نبود</string>
@@ -260,7 +258,6 @@
     <string name="pref_up_push_account_title">حساب XMPP</string>
     <string name="current_password">رمز فعلی</string>
     <string name="group_chats">گفتگوی گروهی</string>
-    <string name="could_not_change_role">تغییر نقش %s ممکن نبود</string>
     <string name="password_should_not_be_empty">رمز نمی‌تواند خالی باشد</string>
     <string name="password_changed">رمز عوض شد!</string>
     <string name="pref_dont_trust_system_cas_summary">همهٔ گواهینامه‌های امنیتی باید مستقیماً تأیید شوند</string>
@@ -302,7 +299,6 @@
 \n
 \n<small>با این کار می‌شود فهمید که او چه برنامه‌ای را به کار می‌برد</small>.</string>
     <string name="everyone_has_read_up_to_this_point">همه تا این‌جا خوانده‌اند</string>
-    <string name="omemo_fingerprint_x509">v\\اثر انگشت OMEMO</string>
     <string name="offering_x_file">%s پیشنهاد می‌شود</string>
     <string name="openpgp_error">OpenKeychain یک خطا داشت.</string>
     <string name="exit">خروج</string>
@@ -375,7 +371,6 @@
     <string name="problem_connecting_to_accounts">اتصال به برخی از حساب‌ها ممکن نبود</string>
     <string name="try_again">تلاش دوباره</string>
     <string name="pref_prevent_screenshots_summary">محتوای برنامه را در منوی تغییر برنامه‌ها سیاه کن و جلوی ذخیرهٔ نماگرفت را بگیر</string>
-    <string name="remove_from_room">حذف از گفتگوی گروهی</string>
     <string name="gpx_track">مسیر GPX</string>
     <string name="rtp_state_retracted">تماس رد شد</string>
     <string name="joining_conference">در حال عضویت در گفتگوی گروهی…</string>
@@ -460,7 +455,6 @@
     <string name="dialog_manage_certs_title">گواهینامه‌های امنیتی را حذف کن</string>
     <string name="url_copied_to_clipboard">نشانی کپی شد</string>
     <string name="never">هرگز</string>
-    <string name="omemo_fingerprint_selected_message">اثر انگشت OMEMO (منبع پیام)</string>
     <string name="openkeychain_required_long"><![CDATA[%1$s برنامهٔ <b>OpenKeychain</b> را به کار می‌برد تا پیام‌ها را رمزنگاری کند و کلید عمومی شما را مدیریت کند.<br><br>با پروانهٔ ‪GPLv3+‬ منتشر شده است و روی اف-دروید و گوگل‌پلی در دسترس است.<br><br><small>(لطفاً پس از آن %1$s را دوباره اجرا کنید.)</small>]]></string>
     <string name="contact_added_you">مخاطب به فهرست مخاطبان افزوده شد</string>
     <string name="destroy_room">حذف گفتگوی گروهی</string>
@@ -497,7 +491,6 @@
     <string name="download_failed_server_not_found">بارگیری شکست خورد: سرور پیدا نشد</string>
     <string name="disable_notifications">قطع اعلان‌ها</string>
     <string name="return_to_ongoing_call">بازگشت به تماس جاری</string>
-    <string name="could_not_change_affiliation">تغییر نسبت %s ممکن نبود</string>
     <string name="toast_no_trusted_certs">هیچ گواهینامهٔ امنیتی‌ای مستقیماً تأیید نشده</string>
     <string name="rtp_state_content_add_video">تبدیل به تماس ویدیویی؟</string>
     <string name="mark_as_read">علامت‌گذاری به عنوان خوانده‌شده</string>
@@ -538,7 +531,6 @@
     </plurals>
     <string name="transcoding_video">فشرده‌سازی ویدیو</string>
     <string name="large_images_only">فقط تصاویر بزرگ</string>
-    <string name="this_device_has_been_verified">این دستگاه تأیید شده است</string>
     <string name="device_does_not_support_data_saver">دستگاه شما از غیرفعال‌سازی صرفه‌جویی داده برای %1$s پشتیبانی نمی‌کند.</string>
     <string name="contact_blocked_past_tense">مخاطب مسدود شده است.</string>
     <string name="mtm_accept_servername">نام سرور با وجود عدم تطابق پذیرفته شود؟</string>
@@ -565,17 +557,14 @@
     <string name="please_enter_password">لطفاً رمز این حساب را وارد کنید</string>
     <string name="missed_calls_channel_name">تماس‌های ازدست‌رفته</string>
     <string name="certificate_does_not_contain_jid">تأییدیهٔ امنیتی دارای نشانی XMPP نیست</string>
-    <string name="distrust_omemo_key">سلب اعتماد از دستگاه</string>
     <string name="no_market_app_installed">هیچ برنامه‌ای برای نصب برنامه‌ها نصب نیست.</string>
     <string name="shared_image_with_x">تصویر با %s هم‌رسانی شد</string>
     <string name="load_more_messages">بارگیری پیام‌های بیشتر</string>
     <string name="pref_picture_compression">فشرده‌سازی تصاویر</string>
-    <string name="manage_permission">مدیریت دسترسی‌ها</string>
     <string name="reconnect_on_other_host">روی میزبان دیگر دوباره وصل شو</string>
     <string name="pref_incoming_call_notification_settings">تنظیمات اعلان تماس‌های دریافتی</string>
     <string name="pref_validate_hostname">میزبان‌ها را از راه DNSSEC راستی‌آزمایی کن</string>
     <string name="copy_jabber_id">کپی نشانی XMPP</string>
-    <string name="not_valid_hostname">این نام میزبان معتبر نیست</string>
     <string name="message">پیام</string>
     <string name="error_trustkey_device_list">دریافت فهرست دستگاه‌ها ممکن نبود</string>
     <string name="temporarily_unavailable">موقتاً در دسترس نیست. بعداً دوباره تلاش کنید.</string>
@@ -725,7 +714,6 @@
 \n
 \nهیچ اطلاعاتی دربارهٔ فهرست مخاطبان شما به جایی فرستاده نمی‌شود!</string>
     <string name="not_trusted">اعتمادنشده</string>
-    <string name="hostname_example">‪xmpp.example.com‬</string>
     <string name="please_enter_pin_below">لطفاً کد ۶ رقمی را در زیر وارد کنید.</string>
     <string name="please_enter_xmpp_address">لطفاً یک نشانی XMPP بدهید</string>
     <string name="pref_broadcast_last_activity">انتشار فعالیت</string>
@@ -741,7 +729,6 @@
     <string name="report_jid_as_spammer">این حساب XMPP را برای فرستادن هرزنامه گزارش کنید.</string>
     <string name="requesting_sms">در حال درخواست پیامک…</string>
     <string name="pref_picture_compression_summary">نکته: اگر «فرستادن پرونده» را به جای «فرستادن تصویر» به کار ببرید، تصاویر شما همیشه فشرده‌نشده فرستاده خواهند شد.</string>
-    <string name="pref_show_connection_options">تنظیمات بیشتر اتصال</string>
     <string name="joined_an_existing_channel">شما عضو کانال موجودی شده‌اید</string>
     <string name="pref_start_search_summary">در صفحهٔ «آغاز گفتگو» صفحه‌کلید را باز کن و مکان‌نما را روی کادر جستجو بگذار</string>
     <string name="enter_your_name_instructions">لطفاً نام خود را وارد کنید تا کسانی که شما را در فهرست مخاطبانشان ندارند بدانند که شما چه کسی هستید.</string>
@@ -828,17 +815,14 @@
     <string name="set_profile_picture">تصویر نمایهٔ Conversations</string>
     <string name="shared_file_with_x">پرونده با %s هم‌رسانی شد</string>
     <string name="type_tablet">تبلت</string>
-    <string name="view_media">دیدن رسانه</string>
     <string name="no_microphone_permission">به %1$s اجازهٔ دسترسی به میکروفن بده</string>
     <string name="account_status_host_unknown">این سرور مسئول این دامنه نیست</string>
     <string name="allow">اجازه</string>
-    <string name="pref_show_connection_options_summary">نمایش تنظیمات نام میزبان و پورت هنگام ساخت حساب</string>
     <string name="add_existing_account">افزودن حساب فعلی</string>
     <string name="unable_to_decrypt_backup">رمزگشایی از پشتیبان ممکن نبود. رمز درست است؟</string>
     <string name="we_will_be_verifying"><![CDATA[ما این شماره را تأیید خواهیم کرد<br/><br/><b>%s</b><br/><br/>. آیا درست است یا می‌خواهید شماره را ویرایش کنید؟]]></string>
     <string name="unknown_api_error_network">خطای ناشناخته در شبکه.</string>
     <string name="this_account_is_disabled">شما این حساب را غیرفعال کرده‌اید</string>
-    <string name="pref_connection_options">اتصال</string>
     <string name="contact_asks_for_presence_subscription">مخاطب می‌خواهد وضعیت وصل‌بودن شما را بداند</string>
     <string name="incorrect_pin">کدی که وارد کردید نادرست است.</string>
     <string name="phone_number">شماره تلفن</string>
@@ -853,8 +837,6 @@
     <string name="all_omemo_keys_have_been_verified">شما همهٔ کلیدهای OMEMO را که در اختیارتان است تأیید کرده‌اید</string>
     <string name="error_unable_to_create_temporary_file">ساخت پروندهٔ موقتی ممکن نبود</string>
     <string name="error_trustkey_hint_mutual">نکته: این مشکل را می‌توان گاهی با افزودن متقابل به فهرست مخاطبانتان حل کرد.</string>
-    <string name="distrust_omemo_key_text">آیا می‌خواهید تأیید این دستگاه را بردارید؟
-\nاین دستگاه و پیغام‌ها از آن به عنوان اعتمادنشده علامت‌گذاری خواهند شد.</string>
     <string name="action_unfix_from_location">برداشتن موقعیت مکانی ثابت</string>
     <string name="choose_participants">برگزیدن اعضا</string>
     <string name="this_looks_like_channel">این شبیه نشانی یک کانال است</string>

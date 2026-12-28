@@ -39,6 +39,7 @@ import com.siproxygo.entities.Account;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.xmpp.Jid;
 import com.siproxygo.xmpp.manager.NickManager;
+import com.siproxygo.ui.util.TabTitles;
 import com.siproxygo.xmpp.manager.EasyOnboardingManager;
 import java.util.List;
 
@@ -291,7 +292,7 @@ public class AccountActivity extends OmemoActivity
             final var tab = binding.tabLayout.getTabAt(i);
             if (tab != null) {
                 final boolean changed = draft != null && draft.isChanged(i);
-                tab.setText(getString(TAB_TITLES.get(i)) + (changed ? " •" : ""));
+                tab.setText(TabTitles.marked(getString(TAB_TITLES.get(i)), changed, yellow));
             }
         }
     }

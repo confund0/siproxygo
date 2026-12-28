@@ -27,6 +27,7 @@ public class BisatConfigTest {
         assertEquals("alice@example.org/SiproxyGo.abcd", config.getString("jid"));
         assertEquals(Rig.PASSWORD, config.getString("password"));
         assertEquals("SiproxyGo", config.getString("clientName"));
+        assertFalse(config.has("deviceLabel"));
         assertEquals("", config.getString("host"));
         assertEquals(0, config.getInt("port"));
         assertTrue(config.getBoolean("allowSHA1"));
@@ -60,7 +61,7 @@ public class BisatConfigTest {
         final var first = new JSONObject(json(rig));
         final var second = new JSONObject(json(rig));
         final String jid = first.getString("jid");
-        assertTrue(jid, jid.matches("alice@example\\.org/SiproxyGo\\.[A-Za-z0-9_-]{4}"));
+        assertTrue(jid, jid.matches("alice@example\\.org/[a-z0-9]{12}"));
         assertEquals(jid, second.getString("jid"));
         final String key = first.getString("storeKey");
         assertEquals(32, Base64.getDecoder().decode(key).length);

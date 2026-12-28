@@ -1,27 +1,34 @@
 package com.siproxygo.ui;
 
+import android.content.res.ColorStateList;
 import android.os.Build;
 import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.Toast;
+import androidx.annotation.ColorRes;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.StringRes;
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.ImageViewCompat;
 import androidx.databinding.DataBindingUtil;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import de.gultsch.common.MiniUri;
-import com.siproxygo.Config;
 import com.siproxygo.R;
 import com.siproxygo.crypto.axolotl.FingerprintStatus;
 import com.siproxygo.crypto.axolotl.XmppAxolotlSession;
+import com.siproxygo.databinding.DialogOmemoTrustBinding;
 import com.siproxygo.databinding.ItemDeviceFingerprintBinding;
 import com.siproxygo.entities.Account;
 import com.siproxygo.utils.CryptoHelper;
+import java.util.function.Consumer;
 
 public abstract class OmemoActivity extends QrCodeScanningActivity {
 
-    private Account mSelectedAccount;
     protected String mSelectedFingerprint;
 
     protected MiniUri.Xmpp mPendingFingerprintVerificationUri = null;
@@ -30,27 +37,16 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
     public void onCreateContextMenu(
             ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
-        Object account = v.getTag(R.id.TAG_ACCOUNT);
         Object fingerprint = v.getTag(R.id.TAG_FINGERPRINT);
         Object fingerprintStatus = v.getTag(R.id.TAG_FINGERPRINT_STATUS);
-        if (account instanceof Account
-                && fingerprint instanceof String
-                && fingerprintStatus instanceof FingerprintStatus) {
+        if (fingerprint instanceof String
+                && fingerprintStatus instanceof FingerprintStatus status) {
             getMenuInflater().inflate(R.menu.omemo_key_context, menu);
-            MenuItem distrust = menu.findItem(R.id.distrust_key);
-            MenuItem verifyScan = menu.findItem(R.id.verify_scan);
-            if (this instanceof TrustKeysActivity) {
-                distrust.setVisible(false);
-                verifyScan.setVisible(false);
-            } else {
-                FingerprintStatus status = (FingerprintStatus) fingerprintStatus;
-                if (!status.isActive() || status.isVerified()) {
-                    verifyScan.setVisible(false);
-                }
-                distrust.setVisible(
-                        status.isVerified() || (!status.isActive() && status.isTrusted()));
-            }
-            this.mSelectedAccount = (Account) account;
+            menu.findItem(R.id.verify_scan)
+                    .setVisible(
+                            !(this instanceof TrustKeysActivity)
+                                    && status.isActive()
+                                    && !status.isVerified());
             this.mSelectedFingerprint = (String) fingerprint;
         }
     }
@@ -58,10 +54,7 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
     @Override
     public boolean onContextItemSelected(final MenuItem item) {
         final var itemId = item.getItemId();
-        if (itemId == R.id.distrust_key) {
-            showPurgeKeyDialog(mSelectedAccount, mSelectedFingerprint);
-            return true;
-        } else if (itemId == R.id.copy_omemo_key) {
+        if (itemId == R.id.copy_omemo_key) {
             copyOmemoFingerprint(mSelectedFingerprint);
             return true;
         } else if (itemId == R.id.verify_scan) {
@@ -70,6 +63,23 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
         } else {
             return super.onContextItemSelected(item);
         }
+    }
+
+    public void showEnterOmemoLinkDialog() {
+        final EditText field = new EditText(this);
+        field.setHint("xmpp:user@example.org?omemo-sid-123=…");
+        field.setSingleLine(false);
+        final int padding = getResources().getDimensionPixelSize(R.dimen.card_padding_list);
+        final FrameLayout box = new FrameLayout(this);
+        box.setPadding(padding * 2, padding, padding * 2, 0);
+        box.addView(field);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.enter_omemo_link)
+                .setView(box)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(
+                        R.string.ok, (d, which) -> onQrCodeScanned(field.getText().toString()))
+                .show();
     }
 
     protected void onQrCodeScanned(final String code) {
@@ -123,10 +133,9 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
                 session.getTrust(),
                 true,
                 true,
-                (buttonView, isChecked) ->
+                trust ->
                         account.getAxolotlService()
-                                .setFingerprintTrust(
-                                        fingerprint, FingerprintStatus.createActive(isChecked)));
+                                .setFingerprintTrust(fingerprint, FingerprintStatus.of(trust, true)));
     }
 
     protected void addFingerprintRowWithListeners(
@@ -136,111 +145,53 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
             boolean highlight,
             FingerprintStatus status,
             boolean showTag,
-            boolean undecidedNeedEnablement,
-            CompoundButton.OnCheckedChangeListener onCheckedChangeListener) {
+            boolean offerVerified,
+            Consumer<FingerprintStatus.Trust> onTrust) {
         ItemDeviceFingerprintBinding binding =
                 DataBindingUtil.inflate(
                         getLayoutInflater(), R.layout.item_device_fingerprint, keys, true);
-        binding.tglTrust.setVisibility(View.VISIBLE);
         registerForContextMenu(binding.getRoot());
-        binding.getRoot().setTag(R.id.TAG_ACCOUNT, account);
         binding.getRoot().setTag(R.id.TAG_FINGERPRINT, fingerprint);
-        binding.getRoot().setTag(R.id.TAG_FINGERPRINT_STATUS, status);
-        boolean x509 =
-                Config.X509_VERIFICATION
-                        && status.getTrust() == FingerprintStatus.Trust.VERIFIED_X509;
-        final View.OnClickListener toast;
-        binding.tglTrust.setChecked(status.isTrusted());
-        binding.tglTrust.jumpDrawablesToCurrentState();
+        showTrust(binding, status);
+        final int textColor =
+                status.isActive()
+                        ? com.google.android.material.R.attr.colorOnSurface
+                        : com.google.android.material.R.attr.colorOnSurfaceVariant;
+        binding.key.setTextColor(MaterialColors.getColor(binding.key, textColor));
+        binding.keyType.setTextColor(MaterialColors.getColor(binding.keyType, textColor));
 
-        if (status.isActive()) {
-            binding.key.setTextColor(
-                    MaterialColors.getColor(
-                            binding.key, com.google.android.material.R.attr.colorOnSurface));
-            binding.keyType.setTextColor(
-                    MaterialColors.getColor(
-                            binding.keyType, com.google.android.material.R.attr.colorOnSurface));
-            if (status.isVerified()) {
-                binding.verifiedFingerprint.setVisibility(View.VISIBLE);
-                binding.verifiedFingerprint.setAlpha(1.0f);
-                binding.tglTrust.setVisibility(View.GONE);
-                binding.verifiedFingerprint.setOnClickListener(v ->
-                        replaceToast(getString(R.string.this_device_has_been_verified), false));
-                toast = null;
-            } else {
-                binding.verifiedFingerprint.setVisibility(View.GONE);
-                binding.tglTrust.setVisibility(View.VISIBLE);
-                binding.tglTrust.setOnCheckedChangeListener(onCheckedChangeListener);
-                if (status.getTrust() == FingerprintStatus.Trust.UNDECIDED
-                        && undecidedNeedEnablement) {
-                    binding.buttonEnableDevice.setVisibility(View.VISIBLE);
-                    binding.buttonEnableDevice.setOnClickListener(v -> {
-                        account.getAxolotlService()
-                                .setFingerprintTrust(
-                                        fingerprint, FingerprintStatus.createActive(false));
-                        binding.buttonEnableDevice.setVisibility(View.GONE);
-                        binding.tglTrust.setVisibility(View.VISIBLE);
-                    });
-                    binding.tglTrust.setVisibility(View.GONE);
-                } else {
-                    binding.tglTrust.setOnClickListener(null);
-                    binding.tglTrust.setEnabled(true);
-                }
-                toast = v -> hideToast();
-            }
-        } else {
-            binding.key.setTextColor(
-                    MaterialColors.getColor(
-                            binding.key, com.google.android.material.R.attr.colorOnSurfaceVariant));
-            binding.keyType.setTextColor(
-                    MaterialColors.getColor(
-                            binding.keyType,
-                            com.google.android.material.R.attr.colorOnSurfaceVariant));
-            toast = v -> replaceToast(getString(R.string.this_device_is_no_longer_in_use), false);
-            if (status.isVerified()) {
-                binding.tglTrust.setVisibility(View.GONE);
-                binding.verifiedFingerprint.setVisibility(View.VISIBLE);
-                binding.verifiedFingerprint.setAlpha(0.4368f);
-                binding.verifiedFingerprint.setOnClickListener(toast);
-            } else {
-                binding.tglTrust.setVisibility(View.VISIBLE);
-                binding.verifiedFingerprint.setVisibility(View.GONE);
-                binding.tglTrust.setEnabled(false);
-            }
-        }
-
-        binding.getRoot().setOnClickListener(toast);
-        binding.key.setOnClickListener(toast);
-        binding.keyType.setOnClickListener(toast);
-        if (showTag) {
-            binding.keyType.setText(
-                    getString(x509 ? R.string.omemo_fingerprint_x509 : R.string.omemo_fingerprint));
-        } else {
-            binding.keyType.setVisibility(View.GONE);
-        }
+        final View.OnClickListener open =
+                v -> showTrustDialog(binding, account, fingerprint, offerVerified, onTrust);
+        binding.getRoot().setOnClickListener(open);
+        binding.key.setOnClickListener(open);
+        binding.keyType.setOnClickListener(open);
+        binding.keyTypeRow.setVisibility(showTag ? View.VISIBLE : View.GONE);
+        binding.deviceIdPill.setVisibility(View.GONE);
+        binding.keyType.setVisibility(View.GONE);
         if (highlight) {
             binding.keyType.setTextColor(
                     MaterialColors.getColor(
                             binding.keyType,
                             com.google.android.material.R.attr.colorPrimaryVariant));
-            binding.keyType.setText(
-                    getString(
-                            x509
-                                    ? R.string.omemo_fingerprint_x509_selected_message
-                                    : R.string.omemo_fingerprint_selected_message));
-        } else {
-            binding.keyType.setText(
-                    getString(x509 ? R.string.omemo_fingerprint_x509 : R.string.omemo_fingerprint));
         }
 
-        final int deviceId = account.getAxolotlService().getDeviceId(fingerprint);
-        if (deviceId != 0) {
-            final String device = getString(R.string.omemo_device_x, deviceId);
+        final var found = account.getAxolotlService().getDevice(fingerprint);
+        if (found != null && found.id() != 0) {
+            binding.deviceIdPill.setText(getString(R.string.omemo_device_id_pill, found.id()));
+            binding.deviceIdPill.setVisibility(View.VISIBLE);
+            binding.keyType.setText(found.label());
+            binding.keyType.setVisibility(found.label().isEmpty() ? View.GONE : View.VISIBLE);
+            binding.keyTypeRow.setVisibility(View.VISIBLE);
+        }
+        if (highlight) {
+            final CharSequence label = binding.keyType.getText();
+            final String origin = getString(R.string.omemo_message_origin);
             binding.keyType.setText(
-                    binding.keyType.getVisibility() == View.VISIBLE
-                            ? binding.keyType.getText() + " · " + device
-                            : device);
+                    binding.keyType.getVisibility() == View.VISIBLE && label.length() > 0
+                            ? label + " · " + origin
+                            : origin);
             binding.keyType.setVisibility(View.VISIBLE);
+            binding.keyTypeRow.setVisibility(View.VISIBLE);
         }
         binding.key.setText(CryptoHelper.prettifyFingerprint(fingerprint.substring(2)));
     }
@@ -271,17 +222,103 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
         builder.create().show();
     }
 
-    public void showPurgeKeyDialog(final Account account, final String fingerprint) {
-        final MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
-        builder.setTitle(R.string.distrust_omemo_key);
-        builder.setMessage(R.string.distrust_omemo_key_text);
-        builder.setNegativeButton(getString(R.string.cancel), null);
-        builder.setPositiveButton(
-                R.string.confirm,
-                (dialog, which) -> {
-                    account.getAxolotlService().distrustFingerprint(fingerprint);
-                    refreshUi();
-                });
-        builder.create().show();
+    private void showTrustDialog(
+            final ItemDeviceFingerprintBinding row,
+            final Account account,
+            final String fingerprint,
+            final boolean offerVerified,
+            final Consumer<FingerprintStatus.Trust> onTrust) {
+        final var status = (FingerprintStatus) row.getRoot().getTag(R.id.TAG_FINGERPRINT_STATUS);
+        final DialogOmemoTrustBinding dialog =
+                DataBindingUtil.inflate(
+                        getLayoutInflater(), R.layout.dialog_omemo_trust, null, false);
+        dialog.key.setText(CryptoHelper.prettifyFingerprint(fingerprint.substring(2)));
+        dialog.inactive.setVisibility(status.isActive() ? View.GONE : View.VISIBLE);
+        dialog.trustVerified.setVisibility(offerVerified ? View.VISIBLE : View.GONE);
+        final int current = choiceOf(status.getTrust());
+        if (current != View.NO_ID) {
+            dialog.choices.check(current);
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(trustDialogTitle(account, fingerprint))
+                .setView(dialog.getRoot())
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(
+                        R.string.apply,
+                        (d, which) -> {
+                            final int chosen = dialog.choices.getCheckedRadioButtonId();
+                            if (chosen == View.NO_ID || chosen == current) {
+                                return;
+                            }
+                            final FingerprintStatus.Trust trust = trustOf(chosen);
+                            onTrust.accept(trust);
+                            if (!offerVerified) {
+                                showTrust(row, FingerprintStatus.of(trust, status.isActive()));
+                            }
+                        })
+                .show();
+    }
+
+    private String trustDialogTitle(final Account account, final String fingerprint) {
+        final var found = account.getAxolotlService().getDevice(fingerprint);
+        if (found == null || found.id() == 0) {
+            return getString(R.string.omemo_fingerprint);
+        }
+        final String id = getString(R.string.omemo_device_id_pill, found.id());
+        return found.label().isEmpty() ? id : id + " · " + found.label();
+    }
+
+    private static void showTrust(
+            final ItemDeviceFingerprintBinding row, final FingerprintStatus status) {
+        final TrustGlyph glyph = trustGlyph(status);
+        final var view = row.trustState;
+        row.getRoot().setTag(R.id.TAG_FINGERPRINT_STATUS, status);
+        view.setImageResource(glyph.icon());
+        ImageViewCompat.setImageTintList(
+                view, ColorStateList.valueOf(ContextCompat.getColor(view.getContext(), glyph.tint())));
+        view.setContentDescription(view.getContext().getString(glyph.label()));
+        view.setAlpha(status.isActive() ? 1.0f : 0.4368f);
+    }
+
+    record TrustGlyph(@DrawableRes int icon, @ColorRes int tint, @StringRes int label) {}
+
+    static TrustGlyph trustGlyph(final FingerprintStatus status) {
+        return switch (status.getTrust()) {
+            case UNTRUSTED, COMPROMISED ->
+                    new TrustGlyph(
+                            R.drawable.ic_close_24dp, R.color.gray_500, R.string.omemo_trust_off);
+            case UNDECIDED ->
+                    new TrustGlyph(
+                            R.drawable.ic_help_24dp,
+                            R.color.amber_700,
+                            R.string.omemo_trust_undecided);
+            case TRUSTED ->
+                    new TrustGlyph(
+                            R.drawable.ic_check_24dp, R.color.green_700, R.string.omemo_trust_on);
+            case VERIFIED, VERIFIED_X509 ->
+                    new TrustGlyph(
+                            R.drawable.ic_verified_user_24dp,
+                            R.color.green_700,
+                            R.string.omemo_trust_verified);
+        };
+    }
+
+    static int choiceOf(final FingerprintStatus.Trust trust) {
+        return switch (trust) {
+            case UNTRUSTED, COMPROMISED -> R.id.trust_off;
+            case TRUSTED -> R.id.trust_on;
+            case VERIFIED, VERIFIED_X509 -> R.id.trust_verified;
+            case UNDECIDED -> View.NO_ID;
+        };
+    }
+
+    static FingerprintStatus.Trust trustOf(final int choice) {
+        if (choice == R.id.trust_on) {
+            return FingerprintStatus.Trust.TRUSTED;
+        }
+        if (choice == R.id.trust_verified) {
+            return FingerprintStatus.Trust.VERIFIED;
+        }
+        return FingerprintStatus.Trust.UNTRUSTED;
     }
 }

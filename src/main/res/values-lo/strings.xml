@@ -203,9 +203,6 @@
     <string name="openpgp_messages_found">ພົບຂໍ້ຄວາມທີ່ເຂົ້າລະຫັດດ້ວຍ OpenPGP ໃໝ່</string>
     <string name="openpgp_key_id">ID ກຸນແຈ OpenPGP</string>
     <string name="omemo_fingerprint">ລາຍນິ້ວມື OMEMO</string>
-    <string name="omemo_fingerprint_x509">ລາຍນິ້ວມື v\\OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">ລາຍນິ້ວມື OMEMO (ຕົ້ນທາງຂໍ້ຄວາມ)</string>
-    <string name="omemo_fingerprint_x509_selected_message">ລາຍນິ້ວມື v\\OMEMO (ຕົ້ນທາງຂໍ້ຄວາມ)</string>
     <string name="trust_omemo_fingerprints">ເຊື່ອຖືລາຍນິ້ວມື OMEMO</string>
     <string name="fetching_keys">ກຳລັງດຶງຂໍ້ມູນກຸນແຈ…</string>
     <string name="done">ສຳເລັດ</string>
@@ -353,11 +350,7 @@
     <string name="perform_action_with">ດຳເນີນການດ້ວຍ</string>
     <string name="outcast">ຜູ້ຖືກຂັບໄລ່</string>
     <string name="member">ສະມາຊິກ</string>
-    <string name="remove_from_room">ລົບອອກຈາກການສົນທະນາກຸ່ມ</string>
-    <string name="remove_from_channel">ລົບອອກຈາກຊ່ອງ</string>
-    <string name="could_not_change_affiliation">ບໍ່ສາມາດປ່ຽນສະຖານະສະມາຊິກຂອງ %s ໄດ້</string>
     <string name="ban_now">ແບນດຽວນີ້</string>
-    <string name="could_not_change_role">ບໍ່ສາມາດປ່ຽນບົດບາດຂອງ %s ໄດ້</string>
     <string name="members_only">ສ່ວນຕົວ, ສະເພາະສະມາຊິກ</string>
     <string name="you_are_not_participating">ທ່ານບໍ່ໄດ້ເຂົ້າຮ່ວມ</string>
     <string name="modified_conference_options">ແກ້ໄຂຕົວເລືອກການລົມກຸ່ມແລ້ວ!</string>
@@ -433,9 +426,6 @@
     <string name="pref_presence_settings_summary">ສະຖານະ \'ບໍ່ຢູ່\' ເມື່ອລັອກເຄື່ອງ, ຊິງຄ໌ກັບໂໝດ \'ຫ້າມລົບກວນ\' ຂອງລະບົບ</string>
     <string name="pref_away_when_screen_off">ສະຖານະ \'ບໍ່ຢູ່\' ເມື່ອລັອກເຄື່ອງ</string>
     <string name="pref_away_when_screen_off_summary">ສະແດງສະຖານະເປັນ \'ບໍ່ຢູ່\' ເມື່ອອຸປະກອນຖືກລັອກ</string>
-    <string name="pref_show_connection_options">ຊື່ໂຮສ ແລະ ພອດ</string>
-    <string name="pref_show_connection_options_summary">ສະແດງການຕັ້ງຄ່າການເຊື່ອມຕໍ່ຂັ້ນສູງເມື່ອຕັ້ງຄ່າບັນຊີ</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">ການຕັ້ງຄ່າການຈັດເກັບຂໍ້ຄວາມ</string>
     <string name="server_side_mam_prefs">ການຕັ້ງຄ່າການຈັດເກັບຂໍ້ຄວາມຝັ່ງເຊີບເວີ</string>
     <string name="fetching_mam_prefs">ກຳລັງດຶງຂໍ້ມູນການຕັ້ງຄ່າການຈັດເກັບ. ກະລຸນາລໍຖ້າ…</string>
@@ -446,11 +436,9 @@
     <string name="action_renew_certificate">ຕໍ່ອາຍຸໃບຢັ້ງຢືນ</string>
     <string name="error_fetching_omemo_key">ເກີດຂໍ້ຜິດພາດໃນການດຶງຄີ OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">ຢືນຢັນຄີ OMEMO ດ້ວຍໃບຢັ້ງຢືນແລ້ວ!</string>
-    <string name="pref_connection_options">ການເຊື່ອມຕໍ່</string>
     <string name="account_settings_hostname">ຊື່ໂຮສ</string>
     <string name="account_settings_port">ພອດ</string>
     <string name="not_a_valid_port">ໝາຍເລກພອດນີ້ບໍ່ຖືກຕ້ອງ</string>
-    <string name="not_valid_hostname">ຊື່ໂຮສນີ້ບໍ່ຖືກຕ້ອງ</string>
     <string name="connected_accounts">ເຊື່ອມຕໍ່ແລ້ວ %1$d ຈາກ %2$d ບັນຊີ</string>
     <plurals name="x_messages">
         <item quantity="other">%d ຂໍ້ຄວາມ</item>
@@ -548,7 +536,6 @@
     <string name="data_saver_enabled_explained">ລະບົບປະຕິບັດການຂອງທ່ານກຳລັງຈຳກັດ %1$s ບໍ່ໃຫ້ເຂົ້າເຖິງອິນເຕີເນັດໃນຂະນະທີ່ຢູ່ເບື້ອງຫຼັງ. ເພື່ອຮັບການແຈ້ງເຕືອນຂໍ້ຄວາມໃໝ່ ທ່ານຄວນອະນຸຍາດໃຫ້ %1$s ເຂົ້າເຖິງຂໍ້ມູນແບບບໍ່ຈຳກັດເມື່ອເປີດ “ການປະຢັດເນັດ”.\n%1$s ຍັງຄົງຈະພະຍາຍາມປະຢັດເນັດໃຫ້ຫຼາຍທີ່ສຸດເທົ່າທີ່ຈະເຮັດໄດ້.</string>
     <string name="device_does_not_support_data_saver">ອຸປະກອນຂອງທ່ານບໍ່ຮອງຮັບການປິດການປະຢັດເນັດສຳລັບ %1$s.</string>
     <string name="error_unable_to_create_temporary_file">ບໍ່ສາມາດສ້າງໄຟລ໌ຊົ່ວຄາວໄດ້</string>
-    <string name="this_device_has_been_verified">ອຸປະກອນນີ້ໄດ້ຮັບການຢືນຢັນແລ້ວ</string>
     <string name="copy_fingerprint">ຄັດລອກລາຍນິ້ວມື (fingerprint)</string>
     <string name="all_omemo_keys_have_been_verified">ທ່ານໄດ້ຢືນຢັນຄີ OMEMO ທັງໝົດທີ່ມີແລ້ວ</string>
     <string name="barcode_does_not_contain_fingerprints_for_this_chat">ລະຫັດ QR ບໍ່ມີລາຍນິ້ວມືສຳລັບການສົນທະນານີ້.</string>
@@ -572,8 +559,6 @@
     <string name="verify_omemo_keys">ຢືນຢັນຄີ OMEMO</string>
     <string name="show_inactive_devices">ສະແດງອຸປະກອນທີ່ບໍ່ໄດ້ໃຊ້ງານ</string>
     <string name="hide_inactive_devices">ເຊື່ອງອຸປະກອນທີ່ບໍ່ໄດ້ໃຊ້ງານ</string>
-    <string name="distrust_omemo_key">ຍົກເລີກການເຊື່ອຖືອຸປະກອນ</string>
-    <string name="distrust_omemo_key_text">ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການຍົກເລີກການຢືນຢັນອຸປະກອນນີ້?\nອຸປະກອນນີ້ ແລະ ຂໍ້ຄວາມຈາກມັນຈະຖືກໝາຍວ່າ “ບໍ່ໄດ້ຮັບການເຊື່ອຖື”.</string>
     <plurals name="seconds">
         <item quantity="other">%d ວິນາທີ</item>
     </plurals>
@@ -707,7 +692,6 @@
     <string name="pref_incoming_call_notification_settings">ການຕັ້ງຄ່າການແຈ້ງເຕືອນສາຍຮຽກເຂົ້າ</string>
     <string name="pref_more_notification_settings_summary">ຄວາມສຳຄັນ, ສຽງ, ການສັ່ນ</string>
     <string name="video_compression_channel_name">ການບີບອັດວິດີໂອ</string>
-    <string name="view_media">ເບິ່ງສື່</string>
     <string name="group_chat_members">ຜູ້ເຂົ້າຮ່ວມ</string>
     <string name="media_browser">ຕົວເບິ່ງສື່</string>
     <string name="security_violation_not_attaching_file">ໄຟລ໌ຖືກຍົກເວັ້ນເນື່ອງຈາກການລະເມີດຄວາມປອດໄພ.</string>
@@ -795,7 +779,6 @@
     <string name="channel_already_exists">ມີຊ່ອງນີ້ຢູ່ແລ້ວ</string>
     <string name="joined_an_existing_channel">ທ່ານໄດ້ເຂົ້າຮ່ວມຊ່ອງທີ່ມີຢູ່ແລ້ວ</string>
     <string name="unable_to_set_channel_configuration">ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າຊ່ອງໄດ້</string>
-    <string name="manage_permission">ຈັດການສິດທິ</string>
     <string name="search_participants">ຄົ້ນຫາຜູ້ເຂົ້າຮ່ວມ</string>
     <string name="file_too_large">ໄຟລ໌ມີຂະໜາດໃຫຍ່ເກີນໄປ</string>
     <string name="attach">ແນບໄຟລ໌</string>
@@ -951,8 +934,6 @@
     <string name="pref_category_server_connection">ການເຊື່ອມຕໍ່ເຊີບເວີ</string>
     <string name="pref_category_operating_system">ລະບົບປະຕິບັດການ</string>
     <string name="pref_privacy_summary">ການແຈ້ງເຕືອນການພິມ, ເຫັນຄັ້ງລ້າສຸດ, P2P Relays</string>
-    <string name="pref_connection_summary">ຊື່ໂຮສ ແລະ ພອດ, Tor</string>
-    <string name="pref_connection_summary_w_cd">ຊື່ໂຮສ ແລະ ພອດ, Tor, ການຄົ້ນຫາຊ່ອງ</string>
     <string name="pref_keyboard_options">ຄີບອດ</string>
     <string name="pref_category_engagement_notifications">ການແຈ້ງເຕືອນການມີສ່ວນຮ່ວມ</string>
     <string name="pref_category_application">ແອັບພລິເຄຊັນ</string>
@@ -1031,12 +1012,6 @@
     <string name="qr_code_contains_link_text">ລະຫັດ QR ນີ້ເຊື່ອມໂຍງໄປຫາເວັບໄຊ. ກະລຸນາກວດສອບທີ່ຢູ່ຂ້າງລຸ່ມນີ້ກ່ອນຈະເປີດໃນບຣາວເຊີຂອງທ່ານ:</string>
     <string name="open_browser">ເປີດບຣາວເຊີ</string>
     <string name="muc_user_ban_explainer">ຜູ້ໃຊ້ນີ້ຈະບໍ່ສາມາດເຫັນຂໍ້ຄວາມໃໝ່ ຫຼື ມີສ່ວນຮ່ວມໃນການສົນທະນາໄດ້ອີກຕໍ່ໄປ.</string>
-    <string name="give_membership">ໃຫ້ສິດສະມາຊິກ</string>
-    <string name="remove_membership">ຖອນສິດສະມາຊິກ</string>
-    <string name="make_admin">ແຕ່ງຕັ້ງເປັນຜູ້ດູແລ</string>
-    <string name="dismiss_as_admin">ປົດຈາກການເປັນຜູ້ດູແລ</string>
-    <string name="make_owner">ແຕ່ງຕັ້ງເປັນເຈົ້າຂອງ</string>
-    <string name="dismiss_as_owner">ປົດຈາກການເປັນເຈົ້າຂອງ</string>
     <string name="pref_import_backup_summary">ເລືອກໄຟລ໌ສຳຮອງເພື່ອກູ້ຄືນຂໍ້ມູນຂອງທ່ານ</string>
     <string name="pref_category_backup_storage">ບ່ອນຈັດເກັບຂໍ້ມູນ</string>
     <string name="pref_entity_time_summary">ແບ່ງປັນເວລາປະຈຸບັນຂອງທ່ານໃຫ້ກັບຜູ້ຕິດຕໍ່ເພື່ອເບິ່ງເວລາທ້ອງຖິ່ນຂອງພວກເຂົາຄືນ.</string>

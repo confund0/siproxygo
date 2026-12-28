@@ -127,7 +127,6 @@
     <string name="missing_public_keys">Manglende annonsering av offentlig nøkkel</string>
     <string name="openpgp_key_id">OpenPGP nøkkel-ID</string>
     <string name="omemo_fingerprint">OMEMO-fingeravtrykk</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO-fingeravtrykk</string>
     <string name="trust_omemo_fingerprints">Stol på OMEMO-fingeravtrykk</string>
     <string name="fetching_keys">Hener inn nøkler…</string>
     <string name="done">Ferdig</string>
@@ -224,10 +223,7 @@
     <string name="perform_action_with">Utfør handling med</string>
     <string name="outcast">Fredløs</string>
     <string name="member">Medlem</string>
-    <string name="remove_from_room">Fjern fra gruppesludring</string>
-    <string name="could_not_change_affiliation">Kunne ikke endre tilknytningen til %s</string>
     <string name="ban_now">Bannlys nå</string>
-    <string name="could_not_change_role">Kunne ikke endre rollen til %s</string>
     <string name="members_only">Privat, kun for medlemmer</string>
     <string name="you_are_not_participating">Du deltar ikke</string>
     <string name="modified_conference_options">Endret gruppesludringsvalg!</string>
@@ -282,9 +278,6 @@
     <string name="download_failed_could_not_write_file">Nedlasting mislyktes: Kunne ikke skrive fil</string>
     <string name="account_status_bind_failure">Klarte ikke å binde</string>
     <string name="server_info_broken">Knekt</string>
-    <string name="pref_show_connection_options">Utvidede tilkoblingsinnst.</string>
-    <string name="pref_show_connection_options_summary">Vis vertsnavn og portinnstillinger når du setter opp en ny konto</string>
-    <string name="hostname_example">xmpp.eksempel.no</string>
     <string name="mam_prefs">Arkiveringsinnstillinger</string>
     <string name="server_side_mam_prefs">Arkiveringsinnstillinger på tjenersiden</string>
     <string name="fetching_mam_prefs">Henter inn arkiveringsinnstillinger. Vent…</string>
@@ -292,11 +285,9 @@
     <string name="action_renew_certificate">Forny sertifikat</string>
     <string name="error_fetching_omemo_key">Feil ved innhenting av OMEMO-nøkkel!</string>
     <string name="verified_omemo_key_with_certificate">Bekreftet OMEMO-nøkkel med sertifikat!</string>
-    <string name="pref_connection_options">Tilkobling</string>
     <string name="account_settings_hostname">Tjenernavn</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">Dette er ikke et gyldig portnummer</string>
-    <string name="not_valid_hostname">Dette er ikke et gyldig tjenernavn</string>
     <string name="connected_accounts">%1$d av %2$d kontoer tilkoblet</string>
     <plurals name="x_messages">
         <item quantity="one">%d melding</item>
@@ -355,7 +346,6 @@
     <string name="show_error_message">Vis feilmelding</string>
     <string name="error_message">Feilmelding</string>
     <string name="data_saver_enabled">Datasparing påskrudd</string>
-    <string name="this_device_has_been_verified">Denne enheten har blitt bekreftet</string>
     <string name="copy_fingerprint">Kopier fingeravtrykk</string>
     <string name="verified_fingerprints">Bekreftede fingeravtrykk</string>
     <string name="use_camera_icon_to_scan_barcode">Bruk kameraet for å skanne en kontakts strekkode</string>
@@ -370,7 +360,6 @@
     <string name="i_followed_this_link_from_a_trusted_source">Jeg fulgte denne lenken fra en tiltrodd kilde</string>
     <string name="verifying_omemo_keys_trusted_source">Du er i ferd med å bekrefte at OMEMO-nøklene til %1$s etter å ha trykket på en lenke. Dette er bare sikkert hvis du fulgte denne lenken fra en tiltrodd kilde der bare %2$s kunne ha offentliggjort denne lenken.</string>
     <string name="verify_omemo_keys">Bekreft OMEMO-nøkler</string>
-    <string name="distrust_omemo_key">Fjern tiltro til enhet</string>
     <string name="pref_automatically_delete_messages">Automatisk meldingssletting</string>
     <string name="pref_automatically_delete_messages_description">Slett meldinger fra denne enheten automatisk hvis de er eldre enn oppsatt tidsramme.</string>
     <string name="encrypting_message">Krypterer melding</string>
@@ -463,8 +452,6 @@
     <string name="error_out_of_memory">Overskridd minnebruk. Bilde er for stort.</string>
     <string name="install_openkeychain">Kryptert melding. Vær så snill installer OpenKeychain til å dekryptere den.</string>
     <string name="openpgp_messages_found">Nye OpenPGP-krypterte meldinger funnet</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO-fingeravtrykk (meldingens opprinnelse)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO-fingeravtrykk (meldingens opprinnelse)</string>
     <string name="group_chats">Gruppesamtaler</string>
     <string name="channel_bare_jid_example">kanal@konferanse.eksempel.com</string>
     <string name="destroy_room">Slett gruppesamtale</string>

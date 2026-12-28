@@ -203,8 +203,8 @@ public class TrustKeysActivity extends OmemoActivity implements OnKeyStatusUpdat
                     FingerprintStatus.createActive(ownKeysToTrust.get(fingerprint)),
                     false,
                     false,
-                    (buttonView, isChecked) -> {
-                        ownKeysToTrust.put(fingerprint, isChecked);
+                    trust -> {
+                        ownKeysToTrust.put(fingerprint, trust == FingerprintStatus.Trust.TRUSTED);
                     });
         }
 
@@ -231,8 +231,9 @@ public class TrustKeysActivity extends OmemoActivity implements OnKeyStatusUpdat
                             FingerprintStatus.createActive(fingerprints.get(fingerprint)),
                             false,
                             false,
-                            (buttonView, isChecked) -> {
-                                fingerprints.put(fingerprint, isChecked);
+                            trust -> {
+                                fingerprints.put(
+                                        fingerprint, trust == FingerprintStatus.Trust.TRUSTED);
                                 lockOrUnlockAsNeeded();
                             });
                 }

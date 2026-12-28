@@ -228,6 +228,7 @@ public final class RoomHandler {
     private void left(final MucOptions mucOptions, final JSONObject event) {
         final MucOptions.Error error = leftError(event);
         BisatLog.d("glue_room_left", "account", jid(), "cause", event.optString("cause"), "error", error);
+        mucOptions.setLeft(event.optString("actor"), event.optString("reason"));
         mucOptions.setError(error);
         service.updateConversationUi();
     }

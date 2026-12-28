@@ -194,6 +194,16 @@ final class FakeGoGlue implements GoGlue {
     }
 
     @Override
+    public String setRoomAvatar(final String room, final String path, final String mediaType) {
+        return record("setRoomAvatar " + room + " " + path + " " + mediaType);
+    }
+
+    @Override
+    public String deleteRoomAvatar(final String room) {
+        return record("deleteRoomAvatar " + room);
+    }
+
+    @Override
     public String avatarMetadata(final String jid) {
         return record("avatarMetadata " + jid);
     }
@@ -289,6 +299,11 @@ final class FakeGoGlue implements GoGlue {
     public String setRole(
             final String room, final String nick, final String role, final String reason) {
         return record("setRole " + room + " " + nick + " " + role);
+    }
+
+    @Override
+    public String requestVoice(final String room) {
+        return record("requestVoice " + room);
     }
 
     @Override

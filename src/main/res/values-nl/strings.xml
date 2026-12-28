@@ -164,9 +164,6 @@
     <string name="openpgp_messages_found">Nieuw OpenPGP-versleuteld bericht gevonden</string>
     <string name="openpgp_key_id">OpenPGP-sleutel-ID</string>
     <string name="omemo_fingerprint">OMEMO-vingerafdruk</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO-vingerafdruk</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO-vingerafdruk (herkomst bericht)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO-vingerafdruk (herkomst bericht)</string>
     <string name="trust_omemo_fingerprints">Vertrouw OMEMO-vingerafdrukken</string>
     <string name="fetching_keys">Sleutels ophalen…</string>
     <string name="done">Klaar</string>
@@ -298,11 +295,7 @@
     <string name="perform_action_with">Actie uitvoeren met</string>
     <string name="outcast">Verstoteling</string>
     <string name="member">Lid</string>
-    <string name="remove_from_room">Verwijderen uit groepsgesprek</string>
-    <string name="remove_from_channel">Verwijderen uit kanaal</string>
-    <string name="could_not_change_affiliation">Kan de aansluiting van %s niet wijzigen</string>
     <string name="ban_now">Nu verbannen</string>
-    <string name="could_not_change_role">Kan rol van %s niet wijzigen</string>
     <string name="members_only">Privé, enkel leden</string>
     <string name="you_are_not_participating">Je neemt geen deel</string>
     <string name="modified_conference_options">Gespreksopties aangepast!</string>
@@ -362,9 +355,6 @@
     <string name="account_status_bind_failure">Bindingsfout</string>
     <string name="server_info_broken">Gebroken</string>
     <string name="pref_presence_settings">Aanwezigheid</string>
-    <string name="pref_show_connection_options">Hostname &amp; poort</string>
-    <string name="pref_show_connection_options_summary">Uitgebreide verbindingsinstellingen weergeven bij het instellen van een account</string>
-    <string name="hostname_example">xmpp.voorbeeld.be</string>
     <string name="mam_prefs">Archiefvoorkeuren</string>
     <string name="server_side_mam_prefs">Voorkeuren voor archief aan serverzijde</string>
     <string name="fetching_mam_prefs">Ophalen van archiefvoorkeuren. Even geduld…</string>
@@ -373,11 +363,9 @@
     <string name="action_renew_certificate">Certificaat vernieuwen</string>
     <string name="error_fetching_omemo_key">Fout bij ophalen van OMEMO-sleutel!</string>
     <string name="verified_omemo_key_with_certificate">OMEMO-sleutel geverifieerd met certificaat!</string>
-    <string name="pref_connection_options">Verbinding</string>
     <string name="account_settings_hostname">Hostnaam</string>
     <string name="account_settings_port">Poort</string>
     <string name="not_a_valid_port">Dit is geen geldig poortnummer</string>
-    <string name="not_valid_hostname">Dit is geen geldige hostnaam</string>
     <string name="connected_accounts">%1$d van %2$d accounts verbonden</string>
     <plurals name="x_messages">
         <item quantity="one">%d bericht</item>
@@ -443,7 +431,6 @@
     <string name="show_error_message">Toon foutbericht</string>
     <string name="error_message">Foutbericht</string>
     <string name="data_saver_enabled">Gegevensbesparing ingeschakeld</string>
-    <string name="this_device_has_been_verified">Dit apparaat is geverifieerd</string>
     <string name="copy_fingerprint">Vingerafdruk kopiëren</string>
     <string name="verified_fingerprints">Geverifieerde vingerafdrukken</string>
     <string name="use_camera_icon_to_scan_barcode">Gebruik de camera om de streepjescode van een contact te scannen</string>
@@ -460,7 +447,6 @@
     <string name="verify_omemo_keys">OMEMO-sleutels verifiëren</string>
     <string name="show_inactive_devices">Niet-actieve tonen</string>
     <string name="hide_inactive_devices">Niet-actieve verbergen</string>
-    <string name="distrust_omemo_key">Apparaat niet meer vertrouwen</string>
     <plurals name="seconds">
         <item quantity="one">%d seconde</item>
         <item quantity="other">%d seconden</item>
@@ -576,7 +562,6 @@
     <string name="silent_messages_channel_description">Deze meldingscategorie wordt gebruikt om meldingen weer te geven die geen geluid mogen maken. Bijvoorbeeld, indien actief op een ander apparaat (uitstelperiode).</string>
     <string name="pref_more_notification_settings_summary">Belang, geluid, trillen</string>
     <string name="video_compression_channel_name">Videocompressie</string>
-    <string name="view_media">Media bekijken</string>
     <string name="group_chat_members">Deelnemers</string>
     <string name="media_browser">Mediabrowser</string>
     <string name="security_violation_not_attaching_file">Bestand weggelaten wegens beveiligingsovertreding.</string>
@@ -654,7 +639,6 @@
     <string name="creating_channel">Openbaar kanaal aanmaken…</string>
     <string name="channel_already_exists">Dit kanaal bestaat al</string>
     <string name="joined_an_existing_channel">Je hebt deelgenomen aan een bestaand kanaal</string>
-    <string name="manage_permission">Privileges beheren</string>
     <string name="search_participants">Deelnemers zoeken</string>
     <string name="file_too_large">Bestand te groot</string>
     <string name="attach">Bijvoegen</string>
@@ -828,8 +812,6 @@
 \n
 \nGegevens uit de contacten lijst blijven te allen tijde op jouw apparaat!</string>
     <string name="barcode_does_not_contain_fingerprints_for_this_chat">De barcode bevat geen vingerafdrukken voor deze chat.</string>
-    <string name="distrust_omemo_key_text">Weet je zeker dat je de verificatie van dit apparaat wilt verwijderen?
-\nDit apparaat en berichten ervan worden gemarkeerd als \'Niet vertrouwd\'.</string>
     <string name="error_trustkey_general">%1$s kan geen versleutelde berichten verzenden naar %2$s. Dit kan te wijten zijn aan het feit dat jouw contact een verouderde server of client gebruikt die OMEMO niet aankan.</string>
     <string name="pref_broadcast_last_activity">Laatst gezien</string>
     <string name="reconnect_on_other_host">Opnieuw verbinding maken op een andere host</string>
@@ -940,7 +922,6 @@
     <string name="call_integration_not_available">Oproepintegratie niet beschikbaar!</string>
     <string name="pref_up_long_summary">In de rol van een UnifiedPush Distributor wordt de permanente, betrouwbare en batterijvriendelijke XMPP-verbinding gebruikt om andere UnifiedPush-compatibele apps als Tusky, Ltt.rs, FluffyChat etc. uit de slaapstand te halen.</string>
     <string name="pref_attachments_summary">Bestandsgrootte, Beeldcompressie, Videokwaliteit</string>
-    <string name="pref_connection_summary_w_cd">Hostnaam &amp; poort, Tor, Channel Discovery</string>
     <string name="report_spam_and_block">Spam rapporteren en spammer blokkeren</string>
     <string name="pref_title_interface">Interface</string>
     <string name="pref_title_security">Beveiliging</string>
@@ -952,7 +933,6 @@
     <string name="pref_category_server_connection">Server-verbinding</string>
     <string name="pref_category_operating_system">Besturingssysteem</string>
     <string name="pref_privacy_summary">Typemeldingen, Laatst gezien, Beschikbaarheid</string>
-    <string name="pref_connection_summary">Hostnaam &amp; poort, Tor</string>
     <string name="pref_keyboard_options">Toetsenbord</string>
     <string name="pref_category_engagement_notifications">Meldingen van betrokkenheid</string>
     <string name="pref_category_application">Toepassing</string>

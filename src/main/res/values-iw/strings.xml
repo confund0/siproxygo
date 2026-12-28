@@ -172,9 +172,7 @@
     <string name="new_password">סיסמה חדשה</string>
     <string name="perform_action_with">בצע פעולה באמצעות</string>
     <string name="member">חבר בקבוצה</string>
-    <string name="could_not_change_affiliation">לא ניתן לשנות את השיוך של %s</string>
     <string name="ban_now">חסום עכשיו</string>
-    <string name="could_not_change_role">לא ניתן לשנות את התפקיד של %s</string>
     <string name="members_only">פרטי, חברים בלבד</string>
     <string name="you_are_not_participating">אינך משתתף</string>
     <string name="never">לעולם לא</string>
@@ -225,7 +223,6 @@
     <string name="account_settings_hostname">שם מארח</string>
     <string name="account_settings_port">פורט</string>
     <string name="not_a_valid_port">זהו אינו מספר פורט תקין</string>
-    <string name="not_valid_hostname">זהו אינו שם מארח תקין</string>
     <string name="connected_accounts">%1$d מתוך %2$d חשבונות מחוברים</string>
     <plurals name="x_messages">
         <item quantity="one">הודעה %d</item>

@@ -487,6 +487,11 @@ public class MultiUserChatManager extends AbstractManager {
         this.service.updateConversationUi();
     }
 
+    public ListenableFuture<Collection<MucOptions.User>> fetchBanned(
+            final Conversation conversation) {
+        return fetchAffiliations(conversation, Affiliation.OUTCAST);
+    }
+
     private ListenableFuture<Collection<MucOptions.User>> fetchAffiliations(
             final Conversation conversation, final Affiliation affiliation) {
         final var room = conversation.getAddress().asBareJid().toString();
@@ -626,14 +631,17 @@ public class MultiUserChatManager extends AbstractManager {
     }
 
     public ListenableFuture<Void> setAffiliation(
-            final Conversation conversation, final Affiliation affiliation, final Jid user) {
+            final Conversation conversation,
+            final Affiliation affiliation,
+            final Jid user,
+            final String reason) {
         final var room = conversation.getAddress().asBareJid().toString();
         final var bareUser = user.asBareJid().toString();
         final var affiliationName = affiliation.name().toLowerCase(Locale.ROOT);
         final var future =
                 callForVoid(
                         "SetAffiliation",
-                        glue -> glue.setAffiliation(room, bareUser, affiliationName, ""));
+                        glue -> glue.setAffiliation(room, bareUser, affiliationName, reason));
         return Futures.transform(
                 future,
                 ok -> {
@@ -645,10 +653,16 @@ public class MultiUserChatManager extends AbstractManager {
                 MoreExecutors.directExecutor());
     }
 
-    public ListenableFuture<Void> setRole(final Jid address, final Role role, final String nick) {
+    public ListenableFuture<Void> setRole(
+            final Jid address, final Role role, final String nick, final String reason) {
         final var room = address.toString();
         final var roleName = role.name().toLowerCase(Locale.ROOT);
-        return callForVoid("SetRole", glue -> glue.setRole(room, nick, roleName, ""));
+        return callForVoid("SetRole", glue -> glue.setRole(room, nick, roleName, reason));
+    }
+
+    public ListenableFuture<Void> requestVoice(final Conversation conversation) {
+        final var room = conversation.getAddress().asBareJid().toString();
+        return callForVoid("RequestVoice", glue -> glue.requestVoice(room));
     }
 
     public void setSubject(final Conversation conversation, final String subject) {
@@ -672,7 +686,7 @@ public class MultiUserChatManager extends AbstractManager {
         }
         Log.d(Config.LOGTAG, "changing affiliation of invitee to " + Affiliation.MEMBER);
         return Futures.transformAsync(
-                setAffiliation(conversation, Affiliation.MEMBER, bare),
+                setAffiliation(conversation, Affiliation.MEMBER, bare, ""),
                 ok -> directInvite(conversation, bare),
                 MoreExecutors.directExecutor());
     }

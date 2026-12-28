@@ -181,9 +181,6 @@
     <string name="openpgp_messages_found">Atoparonse novas mensaxes cifradas cn OpenPGP</string>
     <string name="openpgp_key_id">ID da chave OpenPGP</string>
     <string name="omemo_fingerprint">Impresión dixital OMEMO</string>
-    <string name="omemo_fingerprint_x509">v\\impresión OMEMO </string>
-    <string name="omemo_fingerprint_selected_message">Impresión dixital OMEMO (orixe da mensaxe)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\Impresión dixital OMEMO (orixe da mensaxe)</string>
     <string name="trust_omemo_fingerprints">Confiar en impresións dixitais OMEMO</string>
     <string name="fetching_keys">Obtendo chaves…</string>
     <string name="done">Feito</string>
@@ -330,11 +327,7 @@
     <string name="perform_action_with">Realizar a acción con</string>
     <string name="outcast">Outcast</string>
     <string name="member">Membro</string>
-    <string name="remove_from_room">Eliminar a parola en grupo</string>
-    <string name="remove_from_channel">Retirar da canle</string>
-    <string name="could_not_change_affiliation">Non se puido mudar a afiliación de %s</string>
     <string name="ban_now">Rexeitar agora</string>
-    <string name="could_not_change_role">Non se puido mudar o rol de %s</string>
     <string name="members_only">Privada, só para membros</string>
     <string name="you_are_not_participating">Non estás a participar</string>
     <string name="modified_conference_options">Cambiáronse as opcións da parola en grupo!</string>
@@ -402,9 +395,6 @@
     <string name="pref_presence_settings">Dispoñibilidade</string>
     <string name="pref_away_when_screen_off">Ausente se bloqueado</string>
     <string name="pref_away_when_screen_off_summary">Mostrar como Ausente cando o dispositivo está bloqueado</string>
-    <string name="pref_show_connection_options">Servidor e Porto</string>
-    <string name="pref_show_connection_options_summary">Mostar axustes de conexión ampliados ao configurar unha conta</string>
-    <string name="hostname_example">xmpp.exemplo.com</string>
     <string name="mam_prefs">Gardar axustes</string>
     <string name="server_side_mam_prefs">Axustes para gardar no servidor</string>
     <string name="fetching_mam_prefs">Obtendo os axustes de gardado. Agarda…</string>
@@ -415,11 +405,9 @@
     <string name="action_renew_certificate">Anovar certificado</string>
     <string name="error_fetching_omemo_key">Fallo obtendo a chave OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">Comprobouse a chave OMEMO co certificado!</string>
-    <string name="pref_connection_options">Conexión</string>
     <string name="account_settings_hostname">Servidor</string>
     <string name="account_settings_port">Porto</string>
     <string name="not_a_valid_port">Este non é un número válido de porto</string>
-    <string name="not_valid_hostname">Este non é un servidor válido</string>
     <string name="connected_accounts">%1$d de %2$d contas conectadas</string>
     <plurals name="x_messages">
         <item quantity="one">%d mensaxe</item>
@@ -513,7 +501,6 @@
     <string name="data_saver_enabled_explained">O teu sistema operativo está limitando o acceso a internet en segundo plano para %1$s. Para recibir notificacións de novas mensaxes deberías permitir que %1$s teña acceso sen restricións cando o \"Economizador de datos\" está activo.\n%1$s continuará aforrando datos cando fose posible.</string>
     <string name="device_does_not_support_data_saver">O dispositivo non ten soporte para desactivar o aforrador de datos para %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Non se puido crear o ficheiro temporal</string>
-    <string name="this_device_has_been_verified">Este dispositivo foi verificado</string>
     <string name="copy_fingerprint">Copiar impresión dixital</string>
     <string name="all_omemo_keys_have_been_verified">Verificaches tódalas chaves OMEMO da túa propiedade</string>
     <string name="verified_fingerprints">Impresións dixitais verificadas</string>
@@ -535,8 +522,6 @@
     <string name="verify_omemo_keys">Validar chaves OMEMO</string>
     <string name="show_inactive_devices">Mostrar inactivos</string>
     <string name="hide_inactive_devices">Agochar inactivos</string>
-    <string name="distrust_omemo_key">Retirar confianza a dispositivo</string>
-    <string name="distrust_omemo_key_text">Tes a certeza de querer retirar a verificación a este dispositivo?\nEste dispositivo e as súas mensaxes serán marcados como «Non confiable».</string>
     <plurals name="seconds">
         <item quantity="one">%d segundo</item>
         <item quantity="other">%d segundos</item>
@@ -668,7 +653,6 @@
     <string name="pref_incoming_call_notification_settings">Axustes da notificación de chamadas</string>
     <string name="pref_more_notification_settings_summary">Importancia, Son, Vibrar</string>
     <string name="video_compression_channel_name">Compresión de vídeo</string>
-    <string name="view_media">Ver multimedia</string>
     <string name="group_chat_members">Participantes</string>
     <string name="media_browser">Navegador de medios</string>
     <string name="security_violation_not_attaching_file">Ficheiro omitido debido a transgresión da seguridade.</string>
@@ -752,7 +736,6 @@
     <string name="channel_already_exists">Esta canle xa existe</string>
     <string name="joined_an_existing_channel">Entraches nunha canle existente</string>
     <string name="unable_to_set_channel_configuration">Non se gardaron os axustes da canle</string>
-    <string name="manage_permission">Xestionar privilexios</string>
     <string name="search_participants">Buscar participantes</string>
     <string name="file_too_large">Ficheiro demasiado grande</string>
     <string name="attach">Anexar</string>
@@ -911,8 +894,6 @@
     <string name="pref_category_e2ee">Cifraxe extremo-a-extremo</string>
     <string name="pref_title_trust_system_ca_store">Autoridades de certificación</string>
     <string name="pref_category_operating_system">Sistema operativo</string>
-    <string name="pref_connection_summary">Servidor e Porto, Tor</string>
-    <string name="pref_connection_summary_w_cd">Servidor e Porto, Tor, Descubrimento de Canles</string>
     <string name="pref_keyboard_options">Teclado</string>
     <string name="pref_category_application">Aplicación</string>
     <string name="pref_category_engagement_notifications">Notificacións de uso</string>
@@ -1035,12 +1016,6 @@
     </plurals>
     <string name="server_info_stanzas_rx_tx_push">Stanzas (rx/tx/push)</string>
     <string name="share_invitation">Compartir invitación</string>
-    <string name="give_membership">Outorgar membresía</string>
-    <string name="remove_membership">Retirar membresía</string>
-    <string name="make_admin">Facer Admin</string>
-    <string name="make_owner">Conceder propiedade</string>
-    <string name="dismiss_as_owner">Retirar propiedade</string>
-    <string name="dismiss_as_admin">Degradar Admin</string>
     <string name="account_status_airplane_mode">Modo avión</string>
     <string name="account_status_regis_invalid_captcha">CAPTCHA non válido</string>
     <string name="its_time_for_contact">Son as ^1 para ^2</string>

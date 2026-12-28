@@ -144,7 +144,6 @@
     <string name="server_info_push">XEP-0357: الدفع</string>
     <string name="openpgp_key_id">معرف ID مفتاح ال OpenPGP</string>
     <string name="omemo_fingerprint">بصمة OMEMO</string>
-    <string name="omemo_fingerprint_x509">بصمة v\\OMEMO</string>
     <string name="trust_omemo_fingerprints">الثقة في بصمات أوميمو OMEMO</string>
     <string name="fetching_keys">جارإحضار المفاتيح ...</string>
     <string name="done">تم</string>
@@ -258,11 +257,7 @@
     <string name="perform_action_with">تنفيذ الإجراء مع</string>
     <string name="outcast">مفصول</string>
     <string name="member">عضو</string>
-    <string name="remove_from_room">التنحية من مجموعة المحادثة</string>
-    <string name="remove_from_channel">أزله مِن القناة</string>
-    <string name="could_not_change_affiliation">لا يمكن تغيير انتساب %s</string>
     <string name="ban_now">حظر الآن</string>
-    <string name="could_not_change_role">لا يمكن تغيير دول %s</string>
     <string name="members_only">سرِّي ، للأعضاء فقط</string>
     <string name="you_are_not_participating">لست مشتركا في المجموعة</string>
     <string name="modified_conference_options">تم تعديل خيارات فريق المحادثة !</string>
@@ -312,18 +307,13 @@
     <string name="download_failed_could_not_write_file">فشل التنزيل : لا يمكن كتابة الملف</string>
     <string name="server_info_broken">مكسر</string>
     <string name="pref_presence_settings">حالة الحضور</string>
-    <string name="pref_show_connection_options">إعدادات الربط الموسعة</string>
-    <string name="pref_show_connection_options_summary">عرض اسم المضيف وإعدادات المنفذ عند تنصيب حساب</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">إعدادت الأرشيف</string>
     <string name="captcha_hint">قم بإدخال الرموز المتواجدة في الصورة</string>
     <string name="action_renew_certificate">تجديد الشهادة</string>
     <string name="error_fetching_omemo_key">خطأ أثناء جلب مفتاح أوميمو OMEMO !</string>
-    <string name="pref_connection_options">الإتصال</string>
     <string name="account_settings_hostname">إسم المضيف</string>
     <string name="account_settings_port">المنفذ</string>
     <string name="not_a_valid_port">هذا ليس برقم منفذٍ صالح</string>
-    <string name="not_valid_hostname">إسم السيرفر هذا ليس صالحاً</string>
     <string name="connected_accounts">%1$d مِن أصل %2$d حسابات متصلة</string>
     <plurals name="x_messages">
         <item quantity="zero">%d رسائل</item>
@@ -387,7 +377,6 @@
     <string name="show_error_message">أظهر رسالة الخطأ</string>
     <string name="error_message">رسالة خطأ</string>
     <string name="data_saver_enabled">خدمة توفير البيانات مُنشّطة</string>
-    <string name="this_device_has_been_verified">تم التحقق من هذا الجهاز</string>
     <string name="copy_fingerprint">انسخ البصمة</string>
     <string name="verified_fingerprints">البصمات المصادق عليها</string>
     <string name="use_camera_icon_to_scan_barcode">إستخدم آلة التصوير لمسح شفرة التعرف على مراسلك</string>
@@ -402,7 +391,6 @@
     <string name="verify_omemo_keys">قم بفحص مفاتيح أو مي مو OMEMO</string>
     <string name="show_inactive_devices">إظهار غير الناشطين</string>
     <string name="hide_inactive_devices">إخفاء المستخدمين غير الناشطين</string>
-    <string name="distrust_omemo_key">إبطال الثقة مع هذا الجهاز</string>
     <plurals name="seconds">
         <item quantity="zero">%d ثانية</item>
         <item quantity="one">%d ثانية</item>
@@ -512,7 +500,6 @@
     <string name="messages_channel_name">رسائل</string>
     <string name="pref_more_notification_settings_summary">الأهمية ، الصوت ، الإهتزاز</string>
     <string name="video_compression_channel_name">ضغط الفيديو</string>
-    <string name="view_media">اعرض الوسائط</string>
     <string name="group_chat_members">المشارِكون</string>
     <string name="pref_video_compression">جودة الفيديو</string>
     <string name="video_360p">متوسط (360ب)</string>
@@ -556,7 +543,6 @@
     <string name="please_enter_name">يرجى إدخال اسمٍ للقناة</string>
     <string name="creating_channel">جارٍ إنشاء القناة العمومية…</string>
     <string name="joined_an_existing_channel">لقد التحقت بقناة موجودة سابقا</string>
-    <string name="manage_permission">إدارة الصلاحيات</string>
     <string name="search_participants">البحث عن مشارِكين</string>
     <string name="file_too_large">حجم الملف كبير جدًا</string>
     <string name="attach">أرفِق</string>

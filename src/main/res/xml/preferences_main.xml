@@ -32,12 +32,6 @@
         android:title="@string/pref_attachments"
         app:fragment="com.siproxygo.ui.fragment.settings.AttachmentsSettingsFragment" />
     <Preference
-        android:icon="@drawable/ic_settings_ethernet_24dp"
-        android:key="connection"
-        app:fragment="com.siproxygo.ui.fragment.settings.ConnectionSettingsFragment"
-        app:summary="@string/pref_connection_summary_w_cd"
-        app:title="@string/pref_connection_options" />
-    <Preference
         android:icon="@drawable/ic_settings_24dp"
         app:fragment="com.siproxygo.ui.fragment.settings.AdvancedSettingsFragment"
         app:summary="@string/pref_advanced_summary"

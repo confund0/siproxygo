@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -22,16 +21,52 @@
                 android:layout_height="wrap_content"
                 android:clickable="true"
                 android:fontFamily="monospace"
+                android:lineSpacingExtra="0dp"
+                android:lineSpacingMultiplier="1"
                 android:longClickable="true"
                 android:textAppearance="?textAppearanceBodyMedium" />
 
-            <TextView
-                android:id="@+id/key_type"
+            <LinearLayout
+                android:id="@+id/key_type_row"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:clickable="true"
-                android:longClickable="true"
-                android:textAppearance="?textAppearanceLabelMedium" />
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/device_id_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/background_label"
+                    android:backgroundTint="@color/device_id_pill"
+                    android:paddingHorizontal="8dp"
+                    android:textAppearance="?textAppearanceLabelMedium"
+                    android:textColor="@color/on_device_id_pill"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/key_type"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:clickable="true"
+                    android:longClickable="true"
+                    android:textAppearance="?textAppearanceLabelMedium" />
+
+                <TextView
+                    android:id="@+id/yours_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/background_label"
+                    android:backgroundTint="?attr/colorSecondaryContainer"
+                    android:paddingHorizontal="8dp"
+                    android:text="@string/omemo_yours_pill"
+                    android:textAppearance="?textAppearanceLabelMedium"
+                    android:textColor="?attr/colorOnSecondaryContainer"
+                    android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -43,37 +78,11 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <ImageButton
-                android:id="@+id/button_remove"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:padding="@dimen/image_button_padding"
-                android:src="@drawable/ic_delete_24dp"
-                android:visibility="gone" />
-
-            <ImageButton
-                android:id="@+id/button_enable_device"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:padding="@dimen/image_button_padding"
-                android:src="@drawable/ic_new_releases_24dp"
-                android:visibility="gone" />
-
             <ImageView
-                android:id="@+id/verified_fingerprint"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_verified_user_24dp"
-                android:visibility="gone"
-                app:tint="@color/light_green_600" />
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/tgl_trust"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:visibility="gone" />
+                android:id="@+id/trust_state"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:padding="4dp" />
         </LinearLayout>
 
     </RelativeLayout>

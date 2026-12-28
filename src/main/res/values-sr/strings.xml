@@ -178,9 +178,6 @@
     <string name="openpgp_messages_found">Пронађене су нове OpenPGP енкриптоване поруке</string>
     <string name="openpgp_key_id">ID OpenPGP кључа</string>
     <string name="omemo_fingerprint">OMEMO отисак</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO отисак</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO отисак (порекло поруке)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO отисак (порекло поруке)</string>
     <string name="trust_omemo_fingerprints">Веруј ОМЕМО отисцима</string>
     <string name="fetching_keys">Добављам кључеве…</string>
     <string name="done">Готово</string>
@@ -324,11 +321,7 @@
     <string name="perform_action_with">Изврши радњу користећи</string>
     <string name="outcast">Забрањен/а</string>
     <string name="member">Члан</string>
-    <string name="remove_from_room">Уклони из групне преписке</string>
-    <string name="remove_from_channel">Уклони из канала</string>
-    <string name="could_not_change_affiliation">Није могуће променити припадност за %s</string>
     <string name="ban_now">Избаци одмах</string>
-    <string name="could_not_change_role">Није могуће променити улогу за %s</string>
     <string name="members_only">Приватно, само чланови</string>
     <string name="you_are_not_participating">Не учествујеш</string>
     <string name="modified_conference_options">Подешавања групне преписке измењена!</string>
@@ -393,9 +386,6 @@
     <string name="pref_presence_settings">Присутност</string>
     <string name="pref_away_when_screen_off">Одсутан/на кад је уређај закључан</string>
     <string name="pref_away_when_screen_off_summary">Прикажи ме одсутним/ом када је уређај закључан</string>
-    <string name="pref_show_connection_options">Назив сервера и порт</string>
-    <string name="pref_show_connection_options_summary">Прикажи додатна подешавања везе при отварању налога</string>
-    <string name="hostname_example">xmpp.primer.com</string>
     <string name="mam_prefs">Подешавања архивирања</string>
     <string name="server_side_mam_prefs">Серверска подешавања архивирања</string>
     <string name="fetching_mam_prefs">Добављам подешавања архивирања. Сачекај…</string>
@@ -406,11 +396,9 @@
     <string name="action_renew_certificate">Обнови сертификат</string>
     <string name="error_fetching_omemo_key">Грешка у добављању OMEMO кључа!</string>
     <string name="verified_omemo_key_with_certificate">Оверен ОМЕМО кључ помоћу сертификата!</string>
-    <string name="pref_connection_options">Повезивање</string>
     <string name="account_settings_hostname">Назив сервера</string>
     <string name="account_settings_port">Порт</string>
     <string name="not_a_valid_port">Ово није исправан број порта</string>
-    <string name="not_valid_hostname">Ово није исправан назив сервера</string>
     <string name="connected_accounts">%1$d од %2$d налога повезано</string>
     <plurals name="x_messages">
         <item quantity="one">%d порука</item>
@@ -495,7 +483,6 @@
     <string name="data_saver_enabled">Уштеда података укључена</string>
     <string name="device_does_not_support_data_saver">Твој уређај не подржава искључивање уштеде података за %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Није могуће направити привремену датотеку</string>
-    <string name="this_device_has_been_verified">Овај уређај је оверен</string>
     <string name="copy_fingerprint">Копирај отисак</string>
     <string name="verified_fingerprints">Оверени отисци</string>
     <string name="use_camera_icon_to_scan_barcode">Употреби камеру да очиташ QR кôд контакта</string>
@@ -617,7 +604,6 @@
     <string name="pref_use_share_location_plugin_summary">Употреби прикључак за дељење локације уместо уграђене мапе</string>
     <string name="pref_use_share_location_plugin">Прикључак за дељење локације</string>
     <string name="pref_start_search_summary">На екрану “Нова преписка” отвори тастатуру и постави позицију у поље за претрагу</string>
-    <string name="view_media">Прикажи садржај</string>
     <string name="group_chat_members">Учесници</string>
     <string name="media_browser">Прегледач садржаја</string>
     <string name="set_profile_picture">Аватар</string>
@@ -657,7 +643,6 @@
     <string name="log_in">Пријави се</string>
     <string name="error_no_keys_to_trust_server_error">Нема употребљивих кључева за овај контакт.
 \nНови кључеви не могу да се добаве са сервера. Можда нешто није у реду са сервером твог контакта?</string>
-    <string name="distrust_omemo_key">Избаци уређај из листе одобрених</string>
     <string name="mtm_connect_anyway">Да ли свеједно желиш да се повежеш?</string>
     <string name="mtm_cert_details">Детаљи сертификата:</string>
     <string name="once">Једном</string>
@@ -816,8 +801,6 @@
     <string name="verifying_omemo_keys_trusted_source_account">Оверићеш OMEMO кључеве за свој налог. Ово је безбедно само ако си испратио/ла овај линк из поузданог извора где си само ти могао/ла да објавиш овај линк.</string>
     <string name="continue_btn">Настави</string>
     <string name="verifying_omemo_keys_trusted_source">Оверићеш OMEMO кључеве за %1$s кликом на линк. Ово је безбедно само ако си испратио/ла овај линк из поузданог извора где је само %2$s могао/ла да објави овај линк.</string>
-    <string name="distrust_omemo_key_text">Да ли си сигуран/на да желиш да уклониш оверу за овај уређај?
-\nОвај уређај и поруке са њега ће бити означене као “Неоверене”.</string>
     <string name="corresponding_chats_closed">Одговарајуће преписке су архивиране.</string>
     <string name="sasl_downgrade">Ослабљен SASL механизам</string>
     <string name="application_found_to_open_website">Није пронађена апликација за отварање сајта</string>
@@ -887,7 +870,6 @@
     <string name="please_enter_xmpp_address">Унеси XMPP адресу</string>
     <string name="this_is_an_xmpp_address">Ово је XMPP адреса. Унеси име.</string>
     <string name="joined_an_existing_channel">Придружио/ла си се на постојећи канал</string>
-    <string name="manage_permission">Подеси привилегије</string>
     <string name="search_participants">Претражи учеснике</string>
     <string name="file_too_large">Датотека је превелика</string>
     <string name="discover_channels">Пронађи канале</string>
@@ -961,8 +943,6 @@
     <string name="pref_category_on_this_device">На уређају</string>
     <string name="pref_up_long_summary">Када ради као UnifiedPush дистрибутер, трајна, поуздана и економична XMPP веза ће бити употребљена да “пробуди” другу UnifiedPush-компатибилну апликацију, попут Tusky, Ltt.rs, FluffyChat и других.</string>
     <string name="pref_privacy_summary">Индикатори куцања, Последњи пут виђен/а, P2P релеј</string>
-    <string name="pref_connection_summary">Назив сервера и порт, Тор</string>
-    <string name="pref_connection_summary_w_cd">Назив сервера и порт, Тор, Проналажење канала</string>
     <string name="pref_category_engagement_notifications">Обавештења о учествовању</string>
     <string name="pref_category_application">Апликација</string>
     <string name="pref_large_font_summary">Повећај величину слова у порукама</string>
@@ -1056,12 +1036,6 @@
     </plurals>
     <string name="server_info_stanzas_rx_tx_push">Станце (rx/tx/push)</string>
     <string name="share_invitation">Подели позивницу</string>
-    <string name="give_membership">Додели чланство</string>
-    <string name="remove_membership">Одузми чланство</string>
-    <string name="make_admin">Додели админ привилегије</string>
-    <string name="dismiss_as_admin">Одузми админ привилегије</string>
-    <string name="make_owner">Додели привилегије власника</string>
-    <string name="dismiss_as_owner">Одузми привилегије власника</string>
     <string name="account_status_airplane_mode">Авионски режим</string>
     <string name="account_status_regis_invalid_captcha">Неисправан CAPTCHA</string>
     <string name="its_time_for_contact">Сад је ^1 за ^2</string>

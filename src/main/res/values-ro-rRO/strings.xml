@@ -184,9 +184,6 @@
     <string name="openpgp_messages_found">A fost găsit un mesaj nou criptat cu OpenPGP</string>
     <string name="openpgp_key_id">ID cheie OpenPGP</string>
     <string name="omemo_fingerprint">Amprenta OMEMO</string>
-    <string name="omemo_fingerprint_x509">Amprenta v\\OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Amprenta OMEMO (originea mesajului)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\Amprenta OMEMO (originea mesajului)</string>
     <string name="trust_omemo_fingerprints">Amprente OMEMO de încredere</string>
     <string name="fetching_keys">Se preiau cheile…</string>
     <string name="done">Gata</string>
@@ -331,11 +328,7 @@
     <string name="perform_action_with">Efectuaza actiune cu</string>
     <string name="outcast">proscris</string>
     <string name="member">Membru</string>
-    <string name="remove_from_room">Înlătură din grup</string>
-    <string name="remove_from_channel">Înlătură din canal</string>
-    <string name="could_not_change_affiliation">Nu s-a putut schimba afilierea lui %s</string>
     <string name="ban_now">Interzice accesul acum</string>
-    <string name="could_not_change_role">Nu s-a putut schimba rolul lui %s</string>
     <string name="members_only">Privat, numai pentru membri</string>
     <string name="you_are_not_participating">Nu participați</string>
     <string name="modified_conference_options">Opțiuni discuție de grup modificate!</string>
@@ -404,9 +397,6 @@
     <string name="pref_presence_settings">Setări de disponibilitate</string>
     <string name="pref_away_when_screen_off">Plecat când dispozitivul este blocat</string>
     <string name="pref_away_when_screen_off_summary">Prezintă clientul drept \"Plecat\" atunci când dispozitivul este blocat</string>
-    <string name="pref_show_connection_options">Nume gazdă &amp; port</string>
-    <string name="pref_show_connection_options_summary">Arată opțiuni extinse de conectare atunci când se configurează un cont</string>
-    <string name="hostname_example">xmpp.exemplu.ro</string>
     <string name="mam_prefs">Preferințe arhivare</string>
     <string name="server_side_mam_prefs">Preferințe arhivare pe server</string>
     <string name="fetching_mam_prefs">Se descarcă preferințe arhivare. Vă rugăm să așteptați…</string>
@@ -417,11 +407,9 @@
     <string name="action_renew_certificate">Înnoiește certificatul</string>
     <string name="error_fetching_omemo_key">Eroare la preluarea cheii OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">Cheia OMEMO s-a verificat cu un certificat!</string>
-    <string name="pref_connection_options">Opțiuni conexiune</string>
     <string name="account_settings_hostname">Nume gazdă</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">Acesta nu este un numar de port valabil</string>
-    <string name="not_valid_hostname">Acesta nu este un nume de gazdă valabil</string>
     <string name="connected_accounts">%1$d din %2$d conturi conectate</string>
     <plurals name="x_messages">
         <item quantity="one">%d mesaj</item>
@@ -518,7 +506,6 @@
     <string name="data_saver_enabled_explained">Sistemul de operare restricționează accesul la Internet pentru %1$s atunci când este în fundal. Pentru a primii notificări pentru mesajele noi trebuie să acordați acces ne restricționat pentru %1$s atunci când \"Economizorul de date\" este activ.\n%1$s face mereu eforturi ca să economisească consumul de date atunci când este posibil.</string>
     <string name="device_does_not_support_data_saver">Dispozitivul nu suporta dezactivarea Economizorului de date pentru %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Nu se poate crea un fișier temporar</string>
-    <string name="this_device_has_been_verified">Acest dispozitiv a fost verificat</string>
     <string name="copy_fingerprint">Copiază amprenta</string>
     <string name="all_omemo_keys_have_been_verified">Ați verificat toate cheile OMEMO pe care le aveți</string>
     <string name="verified_fingerprints">Amprente verificate</string>
@@ -540,8 +527,6 @@
     <string name="verify_omemo_keys">Verificare chei OMEMO</string>
     <string name="show_inactive_devices">Arată inactive</string>
     <string name="hide_inactive_devices">Ascunde inactive</string>
-    <string name="distrust_omemo_key">Pierde încrederea în acest dispozitiv</string>
-    <string name="distrust_omemo_key_text">Sigur doriți să ștergeți datele de verificare pentru acest dispozitiv?\nAcest dispozitiv precum și mesajele venind de la el vor fi marcate ca ne fiind de încredere.</string>
     <plurals name="seconds">
         <item quantity="one">%d secundă</item>
         <item quantity="few">%d secunde</item>
@@ -679,7 +664,6 @@
     <string name="pref_incoming_call_notification_settings">Setări de notificare ale apelurilor primite</string>
     <string name="pref_more_notification_settings_summary">Importanță, sunete, vibrații</string>
     <string name="video_compression_channel_name">Compresie video</string>
-    <string name="view_media">Vizualizare fișiere media</string>
     <string name="group_chat_members">Participanți</string>
     <string name="media_browser">Vizualizare fișiere media</string>
     <string name="security_violation_not_attaching_file">Fișier omis ca urmare a unei probleme de securitate.</string>
@@ -763,7 +747,6 @@
     <string name="channel_already_exists">Acest canal există deja</string>
     <string name="joined_an_existing_channel">V-ați alăturat unui canal existent</string>
     <string name="unable_to_set_channel_configuration">Nu s-a putut salva configurația canalului</string>
-    <string name="manage_permission">Gestionare privilegii</string>
     <string name="search_participants">Caută participanți</string>
     <string name="file_too_large">Fișier prea mare</string>
     <string name="attach">Atașează</string>
@@ -936,7 +919,6 @@
     <string name="pref_category_server_connection">Conexiune server</string>
     <string name="pref_category_operating_system">Sistem de operare</string>
     <string name="pref_privacy_summary">Notificări de tastare, Văzut(ă) ultima dată, Relee P2P</string>
-    <string name="pref_connection_summary_w_cd">Gazdă &amp; Port, Tor, Descoperire canale</string>
     <string name="pref_category_e2ee">Criptare de la un capăt-la-altul (E2E)</string>
     <string name="pref_keyboard_options">Tastatură</string>
     <string name="pref_category_engagement_notifications">Notificări de implicare</string>
@@ -946,7 +928,6 @@
     <string name="pref_allow_screenshots_summary">Afișați conținutul aplicației în comutatorul de aplicații și permiteți realizarea de capturi de ecran</string>
     <string name="pref_light_dark_mode">Mod luminos/întunecat</string>
     <string name="pref_summary_security">Criptare E2E, Încredere oarbă înainte de verificare, detectare MITM</string>
-    <string name="pref_connection_summary">Nume gazdă &amp; Port, Tor</string>
     <string name="pref_up_long_summary">Atunci când acționezi ca distribuitor UnifiedPush, conexiunea XMPP persistentă, fiabilă și prietenoasă cu bateria va fi utilizată pentru a trezi alte aplicații compatibile cu UnifiedPush, cum ar fi Tusky, Ltt.rs, FluffyChat și altele.</string>
     <string name="send_encrypted_message">Trimite mesaj criptat</string>
     <string name="pref_large_font">Font mare</string>
@@ -1052,12 +1033,6 @@
     </plurals>
     <string name="server_info_stanzas_rx_tx_push">Stanțe (pr/tr/push)</string>
     <string name="share_invitation">Partajează invitație</string>
-    <string name="give_membership">Acordă rol de membru</string>
-    <string name="make_admin">Acordă rol de administrator</string>
-    <string name="make_owner">Acordă rol de proprietar</string>
-    <string name="remove_membership">Abrogă rol de membru</string>
-    <string name="dismiss_as_admin">Abrogă rol de administrator</string>
-    <string name="dismiss_as_owner">Abrogă rol de proprietar</string>
     <string name="account_status_airplane_mode">Modul Avion</string>
     <string name="account_status_regis_invalid_captcha">CAPTCHA invalid</string>
     <string name="its_time_for_contact">Este ^1 pentru ^2</string>

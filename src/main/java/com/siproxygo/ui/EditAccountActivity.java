@@ -2,7 +2,6 @@ package com.siproxygo.ui;
 
 import android.Manifest;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -12,7 +11,6 @@ import android.security.KeyChain;
 import android.security.KeyChainAliasCallback;
 import android.text.Editable;
 import android.text.SpannableString;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.format.DateUtils;
 import android.text.method.LinkMovementMethod;
@@ -32,7 +30,6 @@ import androidx.databinding.DataBindingUtil;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.common.base.CharMatcher;
 import com.google.common.base.Strings;
 import de.gultsch.common.Linkify;
 import de.gultsch.common.MiniUri;
@@ -72,7 +69,6 @@ public class EditAccountActivity extends OmemoActivity
     private static final int REQUEST_LOCAL_NETWORK = 0xff33;
     private Jid jidToEdit;
     private boolean mUsernameMode = false;
-    private boolean mShowOptions = false;
     private Account mAccount;
     private KnownHostsAdapter mKnownHostsAdapter;
     private Set<OAuthManager.PendingAuthorization> processedPendingAuthorizations = new HashSet<>();
@@ -191,40 +187,6 @@ public class EditAccountActivity extends OmemoActivity
                         removeErrorsOnAllBut(binding.accountJidLayout);
                         return;
                     }
-                    final String hostname;
-                    int numericPort = 5222;
-                    if (mShowOptions) {
-                        hostname = CharMatcher.whitespace().removeFrom(binding.hostname.getText());
-                        final String port =
-                                CharMatcher.whitespace().removeFrom(binding.port.getText());
-                        if (Resolver.invalidHostname(hostname)) {
-                            binding.hostnameLayout.setError(getString(R.string.not_valid_hostname));
-                            binding.hostname.requestFocus();
-                            removeErrorsOnAllBut(binding.hostnameLayout);
-                            return;
-                        }
-                        if (!hostname.isEmpty()) {
-                            try {
-                                numericPort = Integer.parseInt(port);
-                                if (numericPort < 0 || numericPort > 65535) {
-                                    binding.portLayout.setError(
-                                            getString(R.string.not_a_valid_port));
-                                    removeErrorsOnAllBut(binding.portLayout);
-                                    binding.port.requestFocus();
-                                    return;
-                                }
-
-                            } catch (NumberFormatException e) {
-                                binding.portLayout.setError(getString(R.string.not_a_valid_port));
-                                removeErrorsOnAllBut(binding.portLayout);
-                                binding.port.requestFocus();
-                                return;
-                            }
-                        }
-                    } else {
-                        hostname = null;
-                    }
-
                     if (jid.getLocal() == null) {
                         if (mUsernameMode) {
                             binding.accountJidLayout.setError(getString(R.string.invalid_username));
@@ -237,8 +199,6 @@ public class EditAccountActivity extends OmemoActivity
                     }
                     if (mAccount != null) {
                         mAccount.setJid(jid);
-                        mAccount.setPort(numericPort);
-                        mAccount.setHostname(hostname);
                         binding.accountJidLayout.setError(null);
                         mAccount.setPassword(password);
                         if (!xmppConnectionService.updateAccount(mAccount)) {
@@ -250,8 +210,6 @@ public class EditAccountActivity extends OmemoActivity
                             return;
                         }
                     }
-                    binding.hostnameLayout.setError(null);
-                    binding.portLayout.setError(null);
                     if (mAccount.isOnion()) {
                         Toast.makeText(
                                         EditAccountActivity.this,
@@ -273,7 +231,6 @@ public class EditAccountActivity extends OmemoActivity
                 @Override
                 public void onTextChanged(
                         final CharSequence s, final int start, final int before, final int count) {
-                    updatePortLayout();
                     updateSaveButton();
                 }
 
@@ -294,9 +251,6 @@ public class EditAccountActivity extends OmemoActivity
                                 mUsernameMode
                                         ? R.string.username
                                         : R.string.account_settings_example_jabber_id;
-                        if (view.getId() == R.id.hostname) {
-                            resId = R.string.hostname_example;
-                        }
                         final int res = resId;
                         new Handler().postDelayed(() -> et.setHint(res), 200);
                     } else {
@@ -404,16 +358,6 @@ public class EditAccountActivity extends OmemoActivity
         }
     }
 
-    private void updatePortLayout() {
-        final String hostname = this.binding.hostname.getText().toString();
-        if (TextUtils.isEmpty(hostname)) {
-            this.binding.portLayout.setEnabled(false);
-            this.binding.portLayout.setError(null);
-        } else {
-            this.binding.portLayout.setEnabled(true);
-        }
-    }
-
     protected void updateSaveButton() {
         boolean accountInfoEdited = accountInfoEdited();
         final AccountStatus accountStatus =
@@ -470,10 +414,7 @@ public class EditAccountActivity extends OmemoActivity
         return jidEdited()
                 || !this.mAccount
                         .getPassword()
-                        .equals(this.binding.accountPassword.getText().toString())
-                || !this.mAccount.getHostname().equals(this.binding.hostname.getText().toString())
-                || !String.valueOf(this.mAccount.getPort())
-                        .equals(this.binding.port.getText().toString());
+                        .equals(this.binding.accountPassword.getText().toString());
     }
 
     protected boolean jidEdited() {
@@ -500,10 +441,6 @@ public class EditAccountActivity extends OmemoActivity
         this.binding.accountPassword.addTextChangedListener(this.mTextWatcher);
 
         this.binding.avater.setOnClickListener(this.mAvatarClickListener);
-        this.binding.hostname.addTextChangedListener(mTextWatcher);
-        this.binding.hostname.setOnFocusChangeListener(mEditTextFocusListener);
-        this.binding.port.setText(String.valueOf(Resolver.XMPP_PORT_STARTTLS));
-        this.binding.port.addTextChangedListener(mTextWatcher);
         this.binding.saveButton.setOnClickListener(this.mSaveButtonClickListener);
         this.binding.cancelButton.setOnClickListener(this.mCancelButtonClickListener);
     }
@@ -559,12 +496,6 @@ public class EditAccountActivity extends OmemoActivity
             setTitle(getString(R.string.account_details));
             configureActionBar(getSupportActionBar(), !openedFromNotification);
         }
-        SharedPreferences preferences = getPreferences();
-        this.mShowOptions =
-                preferences.getBoolean(
-                        "show_connection_options",
-                        getResources().getBoolean(R.bool.show_connection_options));
-        this.binding.namePort.setVisibility(mShowOptions ? View.VISIBLE : View.GONE);
     }
 
     private void displayVerificationWarningDialog(final MiniUri.Xmpp xmppUri) {
@@ -660,7 +591,6 @@ public class EditAccountActivity extends OmemoActivity
             processFingerprintVerification(pendingUri, false);
             pendingUri = null;
         }
-        updatePortLayout();
         updateSaveButton();
         invalidateOptionsMenu();
     }
@@ -725,11 +655,6 @@ public class EditAccountActivity extends OmemoActivity
             }
             this.binding.accountPassword.getEditableText().clear();
             this.binding.accountPassword.getEditableText().append(this.mAccount.getPassword());
-            this.binding.hostname.setText("");
-            this.binding.hostname.getEditableText().append(this.mAccount.getHostname());
-            this.binding.port.setText("");
-            this.binding.port.getEditableText().append(String.valueOf(this.mAccount.getPort()));
-            this.binding.namePort.setVisibility(mShowOptions ? View.VISIBLE : View.GONE);
         }
 
         final boolean editable =
@@ -771,10 +696,6 @@ public class EditAccountActivity extends OmemoActivity
                 if (status == Account.State.UNAUTHORIZED
                         || status == Account.State.DOWNGRADE_ATTACK) {
                     errorLayout = this.binding.accountPasswordLayout;
-                } else if (mShowOptions
-                        && status == Account.State.SERVER_NOT_FOUND
-                        && this.binding.hostname.getText().length() > 0) {
-                    errorLayout = this.binding.hostnameLayout;
                 } else {
                     errorLayout = this.binding.accountJidLayout;
                 }
@@ -835,14 +756,6 @@ public class EditAccountActivity extends OmemoActivity
         if (this.binding.accountPasswordLayout != exception) {
             this.binding.accountPasswordLayout.setErrorEnabled(false);
             this.binding.accountPasswordLayout.setError(null);
-        }
-        if (this.binding.hostnameLayout != exception) {
-            this.binding.hostnameLayout.setErrorEnabled(false);
-            this.binding.hostnameLayout.setError(null);
-        }
-        if (this.binding.portLayout != exception) {
-            this.binding.portLayout.setErrorEnabled(false);
-            this.binding.portLayout.setError(null);
         }
     }
 

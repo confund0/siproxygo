@@ -187,9 +187,6 @@
     <string name="openpgp_messages_found">Nya OpenPGP-krypterade meddelande hittades</string>
     <string name="openpgp_key_id">OpenPGP-nyckel-ID</string>
     <string name="omemo_fingerprint">OMEMO-fingeravtryck</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO-fingeravtryck</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO-fingeravtryck (meddelandets ursprung)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO-fingeravtryck (meddelandets ursprung)</string>
     <string name="trust_omemo_fingerprints">Lita på OMEMO-fingeravtryck</string>
     <string name="fetching_keys">Hämtar nycklar …</string>
     <string name="done">Färdig</string>
@@ -338,11 +335,7 @@
     <string name="perform_action_with">Utför åtgärden med</string>
     <string name="outcast">Utstött</string>
     <string name="member">Medlem</string>
-    <string name="remove_from_room">Ta bort från gruppchatt</string>
-    <string name="remove_from_channel">Ta bort från kanal</string>
-    <string name="could_not_change_affiliation">Kunde inte ändra anknytningen till %s</string>
     <string name="ban_now">Bannlys nu</string>
-    <string name="could_not_change_role">Kunde inte ändra rollen för %s</string>
     <string name="members_only">Privat, endast medlemmar</string>
     <string name="you_are_not_participating">Du deltar inte</string>
     <string name="modified_conference_options">Ändrade gruppchattalternativ!</string>
@@ -409,9 +402,6 @@
     <string name="pref_presence_settings">Tillgänglighet</string>
     <string name="pref_away_when_screen_off">Borta när enheten är låst</string>
     <string name="pref_away_when_screen_off_summary">Visa som Borta när enheten är låst</string>
-    <string name="pref_show_connection_options">Värdnamn &amp; Port</string>
-    <string name="pref_show_connection_options_summary">Visa utökade anslutningsinställningar vid kontokonfiguration</string>
-    <string name="hostname_example">xmpp.exempel.se</string>
     <string name="mam_prefs">Arkiveringsinställningar</string>
     <string name="server_side_mam_prefs">Arkiveringsinställningar på serversidan</string>
     <string name="fetching_mam_prefs">Hämtar arkiveringsinställningar. Var god vänta…</string>
@@ -422,11 +412,9 @@
     <string name="action_renew_certificate">Förnya certifikat</string>
     <string name="error_fetching_omemo_key">Fel vid hämtning av OMEMO-nyckeln!</string>
     <string name="verified_omemo_key_with_certificate">Verifierade OMEMO-nyckeln med certifikatet!</string>
-    <string name="pref_connection_options">Anslutning</string>
     <string name="account_settings_hostname">Värdnamn</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">Det här är inte ett giltigt portnummer</string>
-    <string name="not_valid_hostname">Det här är inte ett giltigt värdnamn</string>
     <string name="connected_accounts">%1$d av %2$d konton anslutna</string>
     <plurals name="x_messages">
         <item quantity="one">%d meddelande</item>
@@ -521,7 +509,6 @@
 \n%1$s kommer fortfarande att försöka spara data när det är möjligt.</string>
     <string name="device_does_not_support_data_saver">Din enhet har inte stöd för att inaktivera datasparläget för %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Det gick inte att skapa en tillfällig fil</string>
-    <string name="this_device_has_been_verified">Den här enheten har verifierats</string>
     <string name="copy_fingerprint">Kopiera fingeravtryck</string>
     <string name="all_omemo_keys_have_been_verified">Du har verifierat alla OMEMO-nycklar i din ägo</string>
     <string name="verified_fingerprints">Verifierade fingeravtryck</string>
@@ -543,9 +530,6 @@
     <string name="verify_omemo_keys">Verifiera OMEMO-nycklar</string>
     <string name="show_inactive_devices">Visa inaktiva</string>
     <string name="hide_inactive_devices">Dölj inaktiva</string>
-    <string name="distrust_omemo_key">Misstro enhet</string>
-    <string name="distrust_omemo_key_text">Är du säker på att du vill ta bort verifieringen av den här enheten\?
-\nDen här enheten, och meddelanden från den, kommer att markeras som \"Ej betrodda\".</string>
     <plurals name="seconds">
         <item quantity="one">%d sekund</item>
         <item quantity="other">%d sekunder</item>
@@ -667,7 +651,6 @@
     <string name="silent_messages_channel_name">Tysta meddelanden</string>
     <string name="delivery_failed_channel_name">Misslyckade leveranser</string>
     <string name="video_compression_channel_name">Videokompression</string>
-    <string name="view_media">Visa media</string>
     <string name="group_chat_members">Deltagare</string>
     <string name="media_browser">Mediebläddrare</string>
     <string name="pref_video_compression">Videokvalitet</string>
@@ -712,7 +695,6 @@
     <string name="channel_already_exists">Den här gruppchatten finns redan</string>
     <string name="joined_an_existing_channel">Du har gått med i en befintlig gruppchatt</string>
     <string name="unable_to_set_channel_configuration">Det gick inte att spara inställningarna för gruppchatten</string>
-    <string name="manage_permission">Hantera rättigheter</string>
     <string name="search_participants">Sök efter deltagare</string>
     <string name="file_too_large">Filen är för stor</string>
     <string name="attach">Bifoga</string>
@@ -921,7 +903,6 @@
     <string name="restore_omemo_key">Återställ OMEMO-nycklar</string>
     <string name="switch_to_chat">Byt till chatt</string>
     <string name="pref_backup_recurring">Återkommande säkerhetskopiering</string>
-    <string name="pref_connection_summary">Värdnamn och port, Tor</string>
     <string name="pref_fullscreen_notification">Fullskärmsaviseringar</string>
     <string name="welcome_header_quicksy">Välkommen till Quicksy!</string>
     <string name="copy_email_address">Kopiera e-postadress</string>
@@ -1020,7 +1001,6 @@
     <string name="detect_mim">Kräv kanalbindning</string>
     <string name="detect_mim_summary">Kanalbindning kan upptäcka vissa machine-in-the-middle-attacker</string>
     <string name="pref_privacy_summary">Skrivindikeringar, senast sedd, P2P-reläer</string>
-    <string name="pref_connection_summary_w_cd">Värdnamn och port, Tor, kanalupptäckt</string>
     <string name="pref_category_engagement_notifications">Interaktionsnotiser</string>
     <string name="pref_up_long_summary">När du agerar som UnifiedPush-distributör, kommer den ihållande, pålitliga och batterivänliga XMPP-anslutningen att användas för att väcka andra UnifiedPush-kompatibla appar, som Tusky, Ltt.rs, FluffyChat och fler.</string>
     <string name="pref_backup_summary">Skapa engångsföreteelser, schemalägg återkommande, lagringsplats</string>
@@ -1045,12 +1025,6 @@
     <string name="share_invitation">Dela inbjudan</string>
     <string name="server_info_stanzas_rx_tx_push">Datasektioner (rx/tx/push)</string>
     <string name="muc_user_ban_explainer">Den här användaren kommer inte längre att kunna se meddelanden, eller att kunna delta i den här konversationen.</string>
-    <string name="give_membership">Ge medlemskap</string>
-    <string name="remove_membership">Ta bort medlemsskap</string>
-    <string name="make_admin">Gör till admin</string>
-    <string name="dismiss_as_admin">Ta bort som admin</string>
-    <string name="make_owner">Gör till ägare</string>
-    <string name="dismiss_as_owner">Ta bort som ägare</string>
     <plurals name="delete_n_messages">
         <item quantity="one">Ta bort %d meddelande</item>
         <item quantity="other">Ta bort %d meddelanden</item>

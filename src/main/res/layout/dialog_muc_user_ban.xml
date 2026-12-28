@@ -30,7 +30,20 @@
             android:layout_height="wrap_content"
             android:text="@plurals/delete_n_messages"/>
 
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/reason_layout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/reason_hint">
 
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/reason"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
     </LinearLayout>
 </layout>

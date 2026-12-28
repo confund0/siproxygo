@@ -44,6 +44,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
@@ -54,6 +55,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.DialogFragment;
@@ -390,9 +393,21 @@ public class ConversationsActivity extends QrCodeScanningActivity
         this.binding = DataBindingUtil.setContentView(this, R.layout.activity_conversations);
         Activities.setStatusAndNavigationBarColors(this, binding.getRoot());
         this.binding.navView.setNavigationItemSelectedListener(this::onDrawerItemSelected);
-        final TextView drawerVersion =
-                this.binding.navView.getHeaderView(0).findViewById(R.id.drawer_version);
+        final View drawerHeader = this.binding.navView.getHeaderView(0);
+        final TextView drawerVersion = drawerHeader.findViewById(R.id.drawer_version);
         drawerVersion.setText(BuildConfig.VERSION_NAME);
+        final int drawerHeaderTop = drawerHeader.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(
+                drawerHeader,
+                (v, insets) -> {
+                    v.setPadding(
+                            v.getPaddingLeft(),
+                            drawerHeaderTop
+                                    + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                            v.getPaddingRight(),
+                            v.getPaddingBottom());
+                    return insets;
+                });
         updateDrawerDiscoVisibility();
         this.getOnBackPressedDispatcher()
                 .addCallback(

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="self_row_text">#ff81c784</color>
+    <color name="device_id_pill">#FF1E3A5F</color>
+    <color name="on_device_id_pill">#FFCFE2FF</color>
 </resources>

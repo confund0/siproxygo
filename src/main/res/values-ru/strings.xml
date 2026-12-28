@@ -189,9 +189,6 @@
     <string name="openpgp_messages_found">Найдены новые зашифрованные OpenPGP сообщения</string>
     <string name="openpgp_key_id">ID ключа OpenPGP</string>
     <string name="omemo_fingerprint">Отпечаток OMEMO</string>
-    <string name="omemo_fingerprint_x509">Отпечаток v\\OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Отпечаток OMEMO (выбранного сообщения)</string>
-    <string name="omemo_fingerprint_x509_selected_message">Отпечаток v\\OMEMO (выбранного сообщения)</string>
     <string name="trust_omemo_fingerprints">Доверенные отпечатки OMEMO</string>
     <string name="fetching_keys">Получение ключей…</string>
     <string name="done">Готово</string>
@@ -342,11 +339,7 @@
     <string name="perform_action_with">Взаимодействовать с</string>
     <string name="outcast">Заблокирован</string>
     <string name="member">Участник</string>
-    <string name="remove_from_room">Исключить из конференции</string>
-    <string name="remove_from_channel">Исключить из канала</string>
-    <string name="could_not_change_affiliation">Невозможно изменить принадлежность %s</string>
     <string name="ban_now">Заблокировать</string>
-    <string name="could_not_change_role">Невозможно сменить роль %s</string>
     <string name="members_only">Приватная</string>
     <string name="you_are_not_participating">Вы не участвуете</string>
     <string name="modified_conference_options">Настройки конференции изменены!</string>
@@ -414,9 +407,6 @@
     <string name="pref_presence_settings">Доступность</string>
     <string name="pref_away_when_screen_off">\"Отошёл\" при блокировке экрана</string>
     <string name="pref_away_when_screen_off_summary">Устанавливать статус \"Отошёл\", когда устройство заблокировано</string>
-    <string name="pref_show_connection_options">Имя хоста и порт</string>
-    <string name="pref_show_connection_options_summary">Показывать расширенные настройки соединения при настройке аккаунта</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">Настройки архивирования</string>
     <string name="server_side_mam_prefs">Настройки архивирования на сервере</string>
     <string name="fetching_mam_prefs">Получение настроек архивирования. Подождите…</string>
@@ -427,11 +417,9 @@
     <string name="action_renew_certificate">Обновить сертификат</string>
     <string name="error_fetching_omemo_key">Ошибка при получении ключа OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">Ключ OMEMO проверен с сертификатом!</string>
-    <string name="pref_connection_options">Подключение</string>
     <string name="account_settings_hostname">Имя сервера</string>
     <string name="account_settings_port">Порт</string>
     <string name="not_a_valid_port">Недопустимый номер порта</string>
-    <string name="not_valid_hostname">Недопустимое имя сервера</string>
     <string name="connected_accounts">%1$d из %2$d аккаунтов подключены</string>
     <plurals name="x_messages">
         <item quantity="one">%d сообщение</item>
@@ -530,7 +518,6 @@
 \n%1$s постарается экономить трафик по возможности.</string>
     <string name="device_does_not_support_data_saver">Ваше устройство не поддерживает отключение режима экономии трафика для %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Невозможно создать временный файл</string>
-    <string name="this_device_has_been_verified">Это устройство было подтверждено</string>
     <string name="copy_fingerprint">Копировать отпечаток</string>
     <string name="all_omemo_keys_have_been_verified">Все имеющиеся у вас OMEMO-ключи были подтверждены</string>
     <string name="verified_fingerprints">Подтверждённые отпечатки</string>
@@ -550,9 +537,6 @@
     <string name="verify_omemo_keys">Проверить OMEMO-ключи</string>
     <string name="show_inactive_devices">Показать неактивные</string>
     <string name="hide_inactive_devices">Скрыть неактивные</string>
-    <string name="distrust_omemo_key">Прекратить доверять устройству</string>
-    <string name="distrust_omemo_key_text">Удалить устройство из доверенных?
-\nЭто устройство и сообщения, полученные с него, будут помечаться как недоверенные.</string>
     <plurals name="seconds">
         <item quantity="one">%d секунда</item>
         <item quantity="few">%d секунды</item>
@@ -695,7 +679,6 @@
     <string name="pref_incoming_call_notification_settings">Настройки уведомлений о входящих вызовах</string>
     <string name="pref_more_notification_settings_summary">Приоритет, звук, вибрация</string>
     <string name="video_compression_channel_name">Сжатие видео</string>
-    <string name="view_media">Просмотр медиа</string>
     <string name="group_chat_members">Участники</string>
     <string name="media_browser">Просмотр медиафайлов</string>
     <string name="security_violation_not_attaching_file">Файл не прикреплён из соображений безопасности.</string>
@@ -779,7 +762,6 @@
     <string name="channel_already_exists">Этот канал уже существует</string>
     <string name="joined_an_existing_channel">Вы присоединились к существующему каналу</string>
     <string name="unable_to_set_channel_configuration">Невозможно сохранить настройки канала</string>
-    <string name="manage_permission">Управление правами</string>
     <string name="search_participants">Поиск участников</string>
     <string name="file_too_large">Размер файла слишком велик</string>
     <string name="attach">Прикрепить</string>
@@ -963,7 +945,6 @@
     <string name="pref_title_trust_system_ca_store">Удостоверяющие центры</string>
     <string name="pref_category_operating_system">Операционная система</string>
     <string name="pref_privacy_summary">Индикация ввода, последняя активность, P2P</string>
-    <string name="pref_connection_summary">Имя хоста и порт, Tor</string>
     <string name="pref_category_application">Приложение</string>
     <string name="pref_category_interaction">Взаимодействие</string>
     <string name="pref_category_on_this_device">На устройстве</string>
@@ -973,7 +954,6 @@
     <string name="send_encrypted_message">Зашифрованное сообщение</string>
     <string name="corresponding_chats_closed">Соответствующие беседы архивированы.</string>
     <string name="pref_title_trust_system_ca_store_summary">Доверять сертификатам системных УЦ</string>
-    <string name="pref_connection_summary_w_cd">Имя хоста и порт, Tor, обзор каналов</string>
     <string name="pref_accept_invites_from_strangers_summary">Принимать приглашения в конференции от неизвестных</string>
     <string name="unsupported_operation">Операция не поддерживается</string>
     <string name="pref_fullscreen_notification">Полноэкранные уведомления</string>
@@ -1082,12 +1062,6 @@
     <string name="muc_user_ban_explainer">Пользователь не будет видеть новые сообщения и не сможет участвовать в беседе.</string>
     <string name="server_info_stanzas_rx_tx_push">Секции (↓/↑/push)</string>
     <string name="share_invitation">Отправить приглашение</string>
-    <string name="give_membership">Предоставить членство</string>
-    <string name="remove_membership">Отменить членство</string>
-    <string name="make_admin">Назначить администратором</string>
-    <string name="dismiss_as_admin">Удалить из администраторов</string>
-    <string name="make_owner">Назначить владельцем</string>
-    <string name="dismiss_as_owner">Удалить из владельцев</string>
     <string name="account_status_airplane_mode">Режим полёта</string>
     <string name="account_status_regis_invalid_captcha">Неправильный код CAPTCHA</string>
     <string name="backup_and_restore">Резервирование</string>

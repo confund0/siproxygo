@@ -26,9 +26,8 @@ public class InterfaceBubblesSettingsFragment extends XmppPreferenceFragment {
     @Override
     protected void onSharedPreferenceChanged(@NonNull String key) {
         super.onSharedPreferenceChanged(key);
-        switch (key) {
-            case AppSettings.ALIGN_START -> runOnUiThread(this::updateShowAvatars11Summary);
-            case AppSettings.SHOW_CONNECTION_OPTIONS -> reconnectAccounts();
+        if (AppSettings.ALIGN_START.equals(key)) {
+            runOnUiThread(this::updateShowAvatars11Summary);
         }
     }
 

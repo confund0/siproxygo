@@ -305,6 +305,10 @@ public class Contact implements ListItem, Blockable, MucOptions.IdentifiableUser
         return !old.equals(getDisplayName());
     }
 
+    public String getPresenceName() {
+        return presenceName;
+    }
+
     public Uri getSystemAccount() {
         return systemAccount;
     }

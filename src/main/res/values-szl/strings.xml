@@ -188,9 +188,6 @@
     <string name="openpgp_messages_found">Znojdziōne nowe wiadōmości zaszyfrowane we OpenPGP</string>
     <string name="openpgp_key_id">ID klucza OpenPGP</string>
     <string name="omemo_fingerprint">Ôdcisk OMEMO</string>
-    <string name="omemo_fingerprint_x509">Ôdcisk v\\OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Ôdcisk OMEMO tyj wiadōmości</string>
-    <string name="omemo_fingerprint_x509_selected_message">Ôdcisk v\\OMEMO tyj wiadōmości</string>
     <string name="trust_omemo_fingerprints">Zadufane ôdciski OMEMO</string>
     <string name="fetching_keys">Pobiyranie kluczy…</string>
     <string name="done">Skōńczōno</string>
@@ -342,11 +339,7 @@
     <string name="perform_action_with">Użyj</string>
     <string name="outcast">Wykluczōny</string>
     <string name="member">Czōnek</string>
-    <string name="remove_from_room">Wyciep z kōnferyncyje</string>
-    <string name="remove_from_channel">Wyciep z kanału</string>
-    <string name="could_not_change_affiliation">Niy szło umiynić stanowiska ôd %s</string>
     <string name="ban_now">Wyklucz teroz</string>
-    <string name="could_not_change_role">Niy szło zmiynić funkcyje %s</string>
     <string name="members_only">Prywatne, ino dlo czōnkōw</string>
     <string name="you_are_not_participating">Niy bieresz udziału</string>
     <string name="modified_conference_options">Sztalōnki kōnferyncyje były zmiyniōne!</string>
@@ -414,9 +407,6 @@
     <string name="pref_presence_settings">Dostympność</string>
     <string name="pref_away_when_screen_off">Status „W ôddali”, kej ekran je zastawiōny</string>
     <string name="pref_away_when_screen_off_summary">Ôznaczo twōj zasōb za „W ôddali”, kej ekran je zastawiōny</string>
-    <string name="pref_show_connection_options">Rozszyrzōne sztelōnki połōnczynio</string>
-    <string name="pref_show_connection_options_summary">Pokoż miano ôd hosta i sztelōnki portu przi przidowaniu kōnta</string>
-    <string name="hostname_example">xmpp.prziklod.com</string>
     <string name="mam_prefs">Preferyncyje archiwizacyje</string>
     <string name="server_side_mam_prefs">Preferyncyje archiwizacyje po strōnie serwera</string>
     <string name="fetching_mam_prefs">Pobiyranie preferyncyji archiwizacyje. Czekej…</string>
@@ -427,11 +417,9 @@
     <string name="action_renew_certificate">Ôdnōw certyfikat</string>
     <string name="error_fetching_omemo_key">Błōnd pobiyranio klucza OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">Klucz OMEMO zweryfikowany certyfikatym!</string>
-    <string name="pref_connection_options">Połōnczynie</string>
     <string name="account_settings_hostname">Miano hosta</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">To niyma noleżny numer portu</string>
-    <string name="not_valid_hostname">To niyma noleżne miano hosta</string>
     <string name="connected_accounts">%1$d z %2$d kōnt połōnczōnych</string>
     <plurals name="x_messages">
         <item quantity="one">%d wiadōmość</item>
@@ -530,7 +518,6 @@
 \n%1$s bydzie durch ôgraniczoł transfer danych, kedy ino to je możliwe.</string>
     <string name="device_does_not_support_data_saver">Twoja maszina niy spiyro zastawianio szporowanio danych dlo %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Niy szło stworzić tymczasowego zbioru</string>
-    <string name="this_device_has_been_verified">Maszina je zweryfikowano</string>
     <string name="copy_fingerprint">Skopiyruj ôdcisk</string>
     <string name="all_omemo_keys_have_been_verified">Wszyske twoje klucze OMEMO sōm zweryfikowane</string>
     <string name="verified_fingerprints">Zaufane ôdciski</string>
@@ -552,9 +539,6 @@
     <string name="verify_omemo_keys">Zweryfikuj klucze OMEMO</string>
     <string name="show_inactive_devices">Pokoż niyaktywne</string>
     <string name="hide_inactive_devices">Skryj niyaktywne</string>
-    <string name="distrust_omemo_key">Przestōń ufać maszinie</string>
-    <string name="distrust_omemo_key_text">Je żeś zicher, iże chcesz cofnōńć weryfikacyjo tyj masziny\?
-\nTa maszina, i wiadōmości, co bydōm z nij przichodzić, bydōm ôznaczane za niyzaufane.</string>
     <plurals name="seconds">
         <item quantity="one">%d sekunda</item>
         <item quantity="few">%d sekundy</item>
@@ -691,7 +675,6 @@
     <string name="pref_incoming_call_notification_settings">Sztalōnki powiadōmiyń dlo połōnczyń, co przichodzōm</string>
     <string name="pref_more_notification_settings_summary">Ważność, Klang, Wibracyjo</string>
     <string name="video_compression_channel_name">Kōmpresyjo wideo</string>
-    <string name="view_media">Pokoż media</string>
     <string name="group_chat_members">Uczestnicy</string>
     <string name="media_browser">Przeglōndarka mediōw</string>
     <string name="security_violation_not_attaching_file">Zbiōr pōminiynty skirz naruszynio bezpiyczyństwa.</string>
@@ -775,7 +758,6 @@
     <string name="channel_already_exists">Tyn kanał już istniyje</string>
     <string name="joined_an_existing_channel">Przistympujesz do istniyjōncego kanału</string>
     <string name="unable_to_set_channel_configuration">Niy szło spamiyntać kōnfiguracyje ôd kanału</string>
-    <string name="manage_permission">Regyruj uprawniyniami</string>
     <string name="search_participants">Wyszukej uczestnikōw</string>
     <string name="file_too_large">Zbiōr je za srogi</string>
     <string name="attach">Przidej</string>

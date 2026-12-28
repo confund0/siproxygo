@@ -113,7 +113,6 @@
     <string name="invalid_jid">ഈ XMPP വിലാസ‍ം അസാധുവാണ്</string>
     <string name="error_out_of_memory">മെമ്മറി തീർന്നു. ചിത്രം വളരെ വലുതാണ്</string>
     <string name="omemo_fingerprint">OMEMO വിരലടയാളം</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO വിരലടയാളം</string>
     <string name="fetching_keys">കീകൾ ലഭ്യമാക്കുന്നു...</string>
     <string name="done">ചെയ്തു</string>
     <string name="decrypt">ഡീക്രിപ്റ്റ് ചെയ്യുക</string>
@@ -180,8 +179,6 @@
     <string name="current_password">നിലവിലെ രഹസ്യവാക്ക്</string>
     <string name="new_password">പുതിയ രഹസ്യവാക്ക്</string>
     <string name="member">അംഗം</string>
-    <string name="remove_from_room">ഗ്രൂപ്പ് ചാറ്റിൽ നിന്ന് മാറ്റുക</string>
-    <string name="remove_from_channel">ചാനലിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
     <string name="ban_now">ഇപ്പോൾ നിരോധിക്കൂ</string>
     <string name="members_only">സ്വകാര്യ, അംഗങ്ങൾ മാത്രം</string>
     <string name="you_are_not_participating">നിങ്ങൾ പങ്കെടുക്കുന്നില്ല</string>
@@ -204,7 +201,6 @@
     <string name="download_failed_file_not_found">ഡൗൺലോഡ് പരാജയപ്പെട്ടു: ഫയൽ കണ്ടെത്തിയില്ല</string>
     <string name="server_info_broken">തകർന്നു</string>
     <string name="pref_presence_settings">ലഭ്യത</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <plurals name="x_messages">
         <item quantity="one">%d സന്ദേശം</item>
         <item quantity="other">%d സന്ദേശങ്ങൾ</item>

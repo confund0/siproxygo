@@ -42,6 +42,7 @@ import com.siproxygo.entities.MucOptions;
 import com.siproxygo.entities.MucOptions.User;
 import com.siproxygo.services.XmppConnectionService.OnConversationUpdate;
 import com.siproxygo.services.XmppConnectionService.OnMucRosterUpdate;
+import com.siproxygo.ui.util.TabTitles;
 import com.siproxygo.ui.util.MenuDoubleTabUtil;
 import com.siproxygo.ui.util.MucDetailsContextMenuHelper;
 import com.siproxygo.ui.util.SoftKeyboardUtils;
@@ -194,7 +195,9 @@ public class ConferenceDetailsActivity extends XmppActivity
             return conversation == null
                     ? new MediaGalleryFragment()
                     : MediaGalleryFragment.of(
-                            conversation.getAccount().getUuid(), conversation.getAddress());
+                            conversation.getAccount().getUuid(),
+                            conversation.getAddress(),
+                            conversation.getName().toString());
         }
 
         @Override
@@ -532,6 +535,13 @@ public class ConferenceDetailsActivity extends XmppActivity
                 mucOptions.isPrivateAndNonAnonymous()
                         ? R.string.action_muc_details
                         : R.string.channel_details);
+        final String roomName = mucOptions.getRoomConfigName();
+        final String address = mConversation.getAddress().asBareJid().toString();
+        if (getSupportActionBar() != null) {
+            getSupportActionBar()
+                    .setSubtitle(
+                            Strings.isNullOrEmpty(roomName) ? address : roomName + " · " + address);
+        }
         draft.follow(
                 BASIC_TAB,
                 Map.of(
@@ -593,7 +603,7 @@ public class ConferenceDetailsActivity extends XmppActivity
         for (int i = 0; i < binding.tabLayout.getTabCount(); i++) {
             final var tab = binding.tabLayout.getTabAt(i);
             if (tab != null) {
-                tab.setText(tabTitle(i) + (draft.isChanged(i) ? " •" : ""));
+                tab.setText(TabTitles.marked(tabTitle(i), draft.isChanged(i), yellow));
             }
         }
     }

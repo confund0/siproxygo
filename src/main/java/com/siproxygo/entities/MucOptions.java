@@ -90,6 +90,8 @@ public class MucOptions {
     private final Conversation conversation;
     private final Account account;
     private Error error = Error.NONE;
+    private String leftActor = "";
+    private String leftReason = "";
     private Self self;
     private volatile int configVersion;
 
@@ -669,6 +671,19 @@ public class MucOptions {
         this.self = self.asDisconnected();
     }
 
+    public void setLeft(final String actor, final String reason) {
+        this.leftActor = actor;
+        this.leftReason = reason;
+    }
+
+    public String getLeftActor() {
+        return leftActor;
+    }
+
+    public String getLeftReason() {
+        return leftReason;
+    }
+
     public Self getSelf() {
         return self;
     }
@@ -874,10 +889,14 @@ public class MucOptions {
             if (this.role == Role.NONE && this.affiliation == Affiliation.NONE) {
                 return ImmutableList.copyOf(this.hats);
             } else {
-                final var builder =
-                        new ImmutableList.Builder<DynamicTag>()
-                                .add(new DynamicTag.Attributes(this.affiliation, this.role))
-                                .addAll(this.hats);
+                final var builder = new ImmutableList.Builder<DynamicTag>();
+                if (this.affiliation != Affiliation.NONE) {
+                    builder.add(new DynamicTag.Attributes(this.affiliation, Role.NONE));
+                }
+                if (this.role != Role.NONE) {
+                    builder.add(new DynamicTag.Attributes(Affiliation.NONE, this.role));
+                }
+                builder.addAll(this.hats);
                 if (this.role == Role.NONE) {
                     builder.add(new DynamicTag.Status(Presence.Availability.OFFLINE));
                 }

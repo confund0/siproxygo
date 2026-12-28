@@ -28,7 +28,10 @@ import android.os.SystemClock;
 import android.provider.ContactsContract;
 import android.provider.MediaStore;
 import android.text.Editable;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.ContextMenu;
 import android.view.ContextMenu.ContextMenuInfo;
@@ -669,6 +672,7 @@ public class ConversationFragment extends XmppFragment
                     final MenuItem menuUnmute = menu.findItem(R.id.action_unmute);
                     final MenuItem menuRoomNotifications =
                             menu.findItem(R.id.action_room_notifications);
+                    final MenuItem menuRequestVoice = menu.findItem(R.id.action_request_voice);
                     final MenuItem menuCall = menu.findItem(R.id.action_call);
                     final MenuItem menuOngoingCall = menu.findItem(R.id.action_ongoing_call);
                     final MenuItem menuVideoCall = menu.findItem(R.id.action_video_call);
@@ -684,8 +688,13 @@ public class ConversationFragment extends XmppFragment
                         menuMute.setVisible(false);
                         menuUnmute.setVisible(false);
                         menuRoomNotifications.setVisible(true);
+                        menuRequestVoice.setVisible(true);
+                        menuRequestVoice.setEnabled(
+                                c.getMucOptions().moderated()
+                                        && c.getMucOptions().getSelf().getRole() == Role.VISITOR);
                     } else {
                         menuRoomNotifications.setVisible(false);
+                        menuRequestVoice.setVisible(false);
                         final var manager =
                                 c.getAccount().getXmppConnection().getManager(JingleManager.class);
                         final XmppConnectionService service = getXmppConnectionService();
@@ -760,6 +769,9 @@ public class ConversationFragment extends XmppFragment
                         return true;
                     } else if (itemId == R.id.action_unmute) {
                         unMuteConversation(conversation);
+                        return true;
+                    } else if (itemId == R.id.action_request_voice) {
+                        requestVoice();
                         return true;
                     } else if (itemId == R.id.action_room_notifications) {
                         NotificationsDialog.show(
@@ -1106,12 +1118,7 @@ public class ConversationFragment extends XmppFragment
             this.binding.textInputHint.setVisibility(View.GONE);
             this.binding.textInput.setHint(R.string.send_corrected_message);
         } else if (multi && conversation.getNextCounterpart() != null) {
-            if (conversation.getNextEncryption() == Message.ENCRYPTION_AXOLOTL) {
-                this.binding.textInput.setHint(
-                        UIHelper.getMessageHint(requireContext(), conversation));
-            } else {
-                this.binding.textInput.setHint(R.string.send_unencrypted_message);
-            }
+            this.binding.textInput.setHint(lockHint());
             this.binding.textInputHint.setVisibility(View.VISIBLE);
             this.binding.textInputHint.setText(
                     getString(
@@ -1122,8 +1129,33 @@ public class ConversationFragment extends XmppFragment
             this.binding.textInput.setHint(R.string.you_are_not_participating);
         } else {
             this.binding.textInputHint.setVisibility(View.GONE);
-            this.binding.textInput.setHint(UIHelper.getMessageHint(requireContext(), conversation));
+            this.binding.textInput.setHint(lockHint());
         }
+    }
+
+    private CharSequence lockHint() {
+        final var context = requireContext();
+        final boolean encrypted = conversation.getNextEncryption() != Message.ENCRYPTION_NONE;
+        final var icon =
+                ContextCompat.getDrawable(
+                        context,
+                        encrypted ? R.drawable.ic_lock_24dp : R.drawable.ic_lock_open_outline_24dp);
+        if (icon == null) {
+            return UIHelper.getMessageHint(context, conversation);
+        }
+        icon.mutate()
+                .setTint(
+                        ContextCompat.getColor(
+                                context, encrypted ? R.color.green_700 : R.color.red_500));
+        final int size = Math.round(this.binding.textInput.getTextSize() * 1.2f);
+        icon.setBounds(0, 0, size, size);
+        final var hint = new SpannableString(UIHelper.getMessageHint(context, conversation));
+        hint.setSpan(
+                new ImageSpan(icon, ImageSpan.ALIGN_BOTTOM),
+                0,
+                hint.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return hint;
     }
 
     private void handleActivityResult(ActivityResult activityResult) {
@@ -1923,23 +1955,12 @@ public class ConversationFragment extends XmppFragment
             updated = conversation.setNextEncryption(Message.ENCRYPTION_NONE);
             item.setChecked(true);
         } else if (itemId == R.id.encryption_choice_pgp) {
-            if (requireXmppActivity().hasPgp()) {
-                if (conversation.getAccount().getPgpSignature() != null) {
-                    updated = conversation.setNextEncryption(Message.ENCRYPTION_PGP);
-                    item.setChecked(true);
-                } else {
-                    updated = false;
-                    requireXmppActivity()
-                            .announcePgp(
-                                    conversation.getAccount(),
-                                    conversation,
-                                    null,
-                                    requireXmppActivity().onOpenPGPKeyPublished);
-                }
-            } else {
-                requireXmppActivity().showInstallPgpDialog();
-                updated = false;
-            }
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.encryption_choice_pgp)
+                    .setMessage(R.string.pgp_coming_later)
+                    .setPositiveButton(R.string.ok, null)
+                    .show();
+            updated = false;
         } else if (itemId == R.id.encryption_choice_axolotl) {
             Log.d(
                     Config.LOGTAG,
@@ -2238,6 +2259,38 @@ public class ConversationFragment extends XmppFragment
         requireConversationsActivity().onConversationsListItemUpdated();
         refresh();
         this.binding.toolbar.invalidateMenu();
+    }
+
+    private void requestVoice() {
+        final Conversation c = this.conversation;
+        if (c == null) {
+            return;
+        }
+        final var future =
+                c.getAccount()
+                        .getXmppConnection()
+                        .getManager(MultiUserChatManager.class)
+                        .requestVoice(c);
+        Futures.addCallback(
+                future,
+                new FutureCallback<Void>() {
+                    @Override
+                    public void onSuccess(final Void result) {
+                        Toast.makeText(requireContext(), R.string.voice_requested, Toast.LENGTH_SHORT)
+                                .show();
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull final Throwable t) {
+                        Log.d(Config.LOGTAG, "could not request voice", t);
+                        Toast.makeText(
+                                        requireContext(),
+                                        getString(R.string.could_not_request_voice, t.getMessage()),
+                                        Toast.LENGTH_LONG)
+                                .show();
+                    }
+                },
+                ContextCompat.getMainExecutor(requireContext()));
     }
 
     protected void invokeAttachFileIntent(final int attachmentChoice) {
@@ -3185,6 +3238,7 @@ public class ConversationFragment extends XmppFragment
                     break;
                 case BANNED:
                     showSnackbar(R.string.conference_banned, R.string.leave, leaveMuc);
+                    appendLeftDetail(conversation.getMucOptions());
                     break;
                 case MEMBERS_ONLY:
                     showSnackbar(R.string.conference_members_only, R.string.leave, leaveMuc);
@@ -3195,6 +3249,7 @@ public class ConversationFragment extends XmppFragment
                     break;
                 case KICKED:
                     showSnackbar(R.string.conference_kicked, R.string.join, joinMuc);
+                    appendLeftDetail(conversation.getMucOptions());
                     break;
                 case TECHNICAL_PROBLEMS:
                     showSnackbar(
@@ -3639,6 +3694,22 @@ public class ConversationFragment extends XmppFragment
         }
         this.binding.snackbarAction.setOnClickListener(clickListener);
         this.binding.snackbarAction.setOnLongClickListener(longClickListener);
+    }
+
+    private void appendLeftDetail(final MucOptions mucOptions) {
+        final String actor = mucOptions.getLeftActor();
+        final String reason = mucOptions.getLeftReason();
+        if (actor.isEmpty() && reason.isEmpty()) {
+            return;
+        }
+        final var text = new StringBuilder(this.binding.snackbarMessage.getText());
+        if (!actor.isEmpty()) {
+            text.append('\n').append(getString(R.string.left_by_x, actor));
+        }
+        if (!reason.isEmpty()) {
+            text.append('\n').append(getString(R.string.left_reason_x, reason));
+        }
+        this.binding.snackbarMessage.setText(text);
     }
 
     protected void hideSnackbar() {

@@ -55,6 +55,12 @@
         android:title="@string/search_messages"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_request_voice"
+        android:orderInCategory="49"
+        android:title="@string/request_voice"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_room_notifications"
         android:orderInCategory="50"
         android:title="@string/notifications"

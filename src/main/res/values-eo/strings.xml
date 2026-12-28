@@ -174,9 +174,6 @@
     <string name="openpgp_messages_found">Novaj OpenPGP-ĉifritaj mesaĝoj trovitaj</string>
     <string name="openpgp_key_id">Identigilo de OpenPGP-ŝlosilo</string>
     <string name="omemo_fingerprint">Fingropremo de OMEMO</string>
-    <string name="omemo_fingerprint_x509">v\\Fingropremo de OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Fingropremo de OMEMO (origino de mesaĝo)</string>
-    <string name="omemo_fingerprint_x509_selected_message">Fingropremo de v\\OMEMO (origino de mesaĝo)</string>
     <string name="trust_omemo_fingerprints">Fidu fingropremojn de OMEMO</string>
     <string name="fetching_keys">Elŝutado de ŝlosiloj…</string>
     <string name="done">Farita</string>
@@ -254,7 +251,6 @@
     <string name="channel_already_exists">Ĉi tiu babilejo jam ekzistas</string>
     <string name="joined_an_existing_channel">Vi aligis al ekzistanta babilejo</string>
     <string name="unable_to_set_channel_configuration">Ne povas konservi agordojn de babilejo</string>
-    <string name="manage_permission">Agordi privilegiojn</string>
     <string name="search_participants">Serĉi partoprenantojn</string>
     <string name="file_too_large">Dosiero tro granda</string>
     <string name="attach">Kunsendi</string>
@@ -423,11 +419,7 @@
     <string name="perform_action_with">Agi per</string>
     <string name="outcast">Eksano</string>
     <string name="member">Ano</string>
-    <string name="remove_from_room">Forigi de grupa babilejo</string>
-    <string name="remove_from_channel">Forigi de publika babilejo</string>
-    <string name="could_not_change_affiliation">Ne povas ŝanĝi anecon de %s</string>
     <string name="ban_now">Forbari nun</string>
-    <string name="could_not_change_role">Ne povas ŝanĝi rolon de %s</string>
     <string name="members_only">Privata, nur por anoj</string>
     <string name="you_are_not_participating">Vi ne partoprenas</string>
     <string name="modified_conference_options">Agordoj de babilejo ŝanĝitaj!</string>
@@ -502,9 +494,6 @@
     <string name="pref_presence_settings_summary">“For” dum la aparato estas ŝlosita, sinkronigi kun operaciuma reĝimo “Ne interrompu”</string>
     <string name="pref_away_when_screen_off">“For” dum la aparato estas ŝlosita</string>
     <string name="pref_away_when_screen_off_summary">Anonci sin kiel “for” dum la aparato estas ŝlosita</string>
-    <string name="pref_show_connection_options">Nomo kaj pordo de gastiganto</string>
-    <string name="pref_show_connection_options_summary">Montri etenditajn agordojn de konekto dum agordado de konto</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">Agordoj de arkivado</string>
     <string name="server_side_mam_prefs">Agordoj de ĉe-servila arkivado</string>
     <string name="fetching_mam_prefs">Elŝutado de agordoj de arkivado. Bonvolu atendi…</string>
@@ -515,11 +504,9 @@
     <string name="action_renew_certificate">Renovigi atestilon</string>
     <string name="error_fetching_omemo_key">Eraro dum elŝutado de ŝlosilo de OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">OMEMO-ŝlosilo konfirmita per atestilo!</string>
-    <string name="pref_connection_options">Konektado</string>
     <string name="account_settings_hostname">Nomo de gastiganto</string>
     <string name="account_settings_port">Porto</string>
     <string name="not_a_valid_port">Ĉi tio ne estas valida numero de pordo</string>
-    <string name="not_valid_hostname">Ĉi tio ne estas valida nomo de aparato</string>
     <string name="connected_accounts">%1$d de %2$d kontoj konektitaj</string>
     <plurals name="x_messages">
         <item quantity="one">%d mesaĝo</item>
@@ -618,7 +605,6 @@
     <string name="data_saver_enabled_explained">Via operaciumo preventas al %1$s atingi la interreton dum neaktiveco. Por ricevi sciigojn de novaj mesaĝoj, vi devas permesi al %1$s nerestriktitan atingon en datumoŝparila reĝimo.\n%1$s malgraŭe klopodos ŝpari uzadon de interretaj datumoj.</string>
     <string name="device_does_not_support_data_saver">Via aparato ne subtenas malŝaltadon de datumŝparila reĝimo por %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Ne povas krei portempan dosieron</string>
-    <string name="this_device_has_been_verified">Ĉi tiu aparato estis konfirmita</string>
     <string name="copy_fingerprint">Kopii fingropremon</string>
     <string name="all_omemo_keys_have_been_verified">Vi konfirmis ĉiujn OMEMO-ŝlosilojn en via posedo</string>
     <string name="barcode_does_not_contain_fingerprints_for_this_chat">La QR-kodo ne enhavas fingropremojn por tiu ĉi babilejo.</string>
@@ -672,8 +658,6 @@
     <string name="verify_omemo_keys">Kontroli OMEMO-ŝlosilojn</string>
     <string name="show_inactive_devices">Montri neaktivajn</string>
     <string name="hide_inactive_devices">Kaŝi neaktivajn</string>
-    <string name="distrust_omemo_key">Malfidi aparaton</string>
-    <string name="distrust_omemo_key_text">Ĉu vi certas, ke vi volas forigi la konfirmon de ĉi tiu aparato?\nĈi tiu aparato, kaj mesaĝojn de ĝi, estos markitaj, kiel nefidindaj.</string>
     <plurals name="seconds">
         <item quantity="one">%d sekundo</item>
         <item quantity="other">%d sekundoj</item>
@@ -811,7 +795,6 @@
     <string name="pref_incoming_call_notification_settings">Agordoj de sciigoj pri envenaj vokoj</string>
     <string name="pref_more_notification_settings_summary">Graveco, sono, vibrado</string>
     <string name="video_compression_channel_name">Densigado de videaĵoj</string>
-    <string name="view_media">Vidi aŭdvidaĵon</string>
     <string name="group_chat_members">Partoprenantoj</string>
     <string name="media_browser">Foliumilo de aŭdvidaĵoj</string>
     <string name="security_violation_not_attaching_file">Dosiero ignorita pro sekurecaj problemoj.</string>
@@ -962,8 +945,6 @@
     <string name="pref_category_server_connection">Konekto al servilo</string>
     <string name="pref_category_operating_system">Operaciumo</string>
     <string name="pref_privacy_summary">Indiko de tajpado, komunikado de aktiveco, P2P-konektoj</string>
-    <string name="pref_connection_summary">Nomo de gastiganto kaj pordnumero, Tor</string>
-    <string name="pref_connection_summary_w_cd">Nomo de gastiganto kaj pordnumero, Tor, malkovrado de publikaj babilejoj</string>
     <string name="pref_keyboard_options">Klavaro</string>
     <string name="pref_category_engagement_notifications">Sciigoj pri interagoj</string>
     <string name="pref_category_application">Aplikaĵo</string>
@@ -1042,12 +1023,6 @@
     <string name="qr_code_contains_link_text">Ĉi tiu QR-kodo ligas al retejo. Bonvolu kontroli la adreson sube antaŭ malfermi ĝin en via retumilo:</string>
     <string name="open_browser">Malfermi retumilon</string>
     <string name="muc_user_ban_explainer">Ĉi tiu uzanto plu ne vidos novajn mesaĝojn kaj ne eblos partopreni en la babilado.</string>
-    <string name="give_membership">Doni membrecon</string>
-    <string name="remove_membership">Revoki membrecon</string>
-    <string name="make_admin">Igi administratoro</string>
-    <string name="dismiss_as_admin">Eksigi de administratoreco</string>
-    <string name="make_owner">Igi posedanto</string>
-    <string name="dismiss_as_owner">Eksigi de posedanteco</string>
     <string name="pref_import_backup_summary">Elektu dosieron de savkopio por restaŭri viajn datumojn</string>
     <string name="pref_category_backup_storage">Memoro</string>
     <string name="pref_entity_time_summary">Konigi vian nunan tempon por viaj kontaktuloj, kaj reciproke vidi ties lokan tempon.</string>

@@ -742,7 +742,7 @@ public class RoomCallsTest {
         seedMember(bob, Affiliation.MEMBER);
         final int from = rig.glue().calls.size();
         final ListenableFuture<Void> future =
-                muc().setAffiliation(conversation, Affiliation.OUTCAST, bob);
+                muc().setAffiliation(conversation, Affiliation.OUTCAST, bob, "");
         rig.drain();
         assertEquals(
                 List.of("setAffiliation " + ROOM_TEXT + " " + bob + " outcast"),
@@ -762,7 +762,7 @@ public class RoomCallsTest {
         seedMember(bob, Affiliation.MEMBER);
         final int from = rig.glue().calls.size();
         final ListenableFuture<Void> future =
-                muc().setAffiliation(conversation, Affiliation.OUTCAST, bob);
+                muc().setAffiliation(conversation, Affiliation.OUTCAST, bob, "");
         rig.drain();
         result(from, "SetAffiliation", errorOf(netError("bisat: set affiliation: forbidden")));
         assertTrue(future.isDone());
@@ -857,7 +857,7 @@ public class RoomCallsTest {
     @Test
     public void kickSendsSetRoleNone() throws Exception {
         final int from = rig.glue().calls.size();
-        final ListenableFuture<Void> future = muc().setRole(ROOM, Role.NONE, "bob");
+        final ListenableFuture<Void> future = muc().setRole(ROOM, Role.NONE, "bob", "");
         rig.drain();
         assertEquals(List.of("setRole " + ROOM_TEXT + " bob none"), rig.callsAfter(from));
         assertFalse(future.isDone());

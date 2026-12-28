@@ -14,52 +14,32 @@ import android.provider.ContactsContract.CommonDataKinds;
 import android.provider.ContactsContract.Contacts;
 import android.provider.ContactsContract.Intents;
 import android.provider.Settings;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.style.RelativeSizeSpan;
-import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.View.OnClickListener;
 import android.widget.CompoundButton;
 import android.widget.CompoundButton.OnCheckedChangeListener;
-import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.databinding.DataBindingUtil;
-import com.google.android.material.color.MaterialColors;
+import androidx.fragment.app.Fragment;
+import androidx.viewpager2.adapter.FragmentStateAdapter;
+import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.common.base.Joiner;
-import com.google.common.base.Strings;
-import com.google.common.collect.Collections2;
-import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Iterables;
-import com.google.common.collect.Lists;
+import com.google.android.material.tabs.TabLayoutMediator;
 import de.gultsch.common.MiniUri;
 import com.siproxygo.AppSettings;
 import com.siproxygo.R;
 import com.siproxygo.crypto.axolotl.AxolotlService;
-import com.siproxygo.crypto.axolotl.FingerprintStatus;
-import com.siproxygo.crypto.axolotl.XmppAxolotlSession;
 import com.siproxygo.databinding.ActivityContactDetailsBinding;
 import com.siproxygo.entities.Account;
 import com.siproxygo.entities.Contact;
-import com.siproxygo.services.AbstractQuickConversationsService;
 import com.siproxygo.services.QuickConversationsService;
 import com.siproxygo.services.XmppConnectionService.OnAccountUpdate;
 import com.siproxygo.services.XmppConnectionService.OnRosterUpdate;
-import com.siproxygo.ui.adapter.MediaAdapter;
-import com.siproxygo.ui.adapter.UserAdapter;
-import com.siproxygo.ui.interfaces.OnMediaLoaded;
-import com.siproxygo.ui.util.Attachment;
 import com.siproxygo.ui.util.AvatarWorkerTask;
-import com.siproxygo.ui.util.GridManager;
 import com.siproxygo.ui.util.JidDialog;
 import com.siproxygo.ui.util.MenuDoubleTabUtil;
-import com.siproxygo.utils.AccountUtils;
-import com.siproxygo.utils.Compatibility;
-import com.siproxygo.utils.Emoticons;
 import com.siproxygo.utils.IrregularUnicodeDetector;
 import com.siproxygo.xmpp.Jid;
 import com.siproxygo.xmpp.OnKeyStatusUpdated;
@@ -68,22 +48,15 @@ import com.siproxygo.xmpp.XmppConnection;
 import com.siproxygo.xmpp.manager.BlockingManager;
 import com.siproxygo.xmpp.manager.PresenceManager;
 import com.siproxygo.xmpp.manager.RosterManager;
-import com.siproxygo.android.xmpp.model.stanza.Presence;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import org.openintents.openpgp.util.OpenPgpUtils;
 
 public class ContactDetailsActivity extends OmemoActivity
-        implements OnAccountUpdate,
-                OnRosterUpdate,
-                OnUpdateBlocklist,
-                OnKeyStatusUpdated,
-                OnMediaLoaded {
+        implements OnAccountUpdate, OnRosterUpdate, OnUpdateBlocklist, OnKeyStatusUpdated {
     public static final String ACTION_VIEW_CONTACT = "view_contact";
+    private static final int OMEMO_TAB = 1;
+    private static final int PGP_TAB = 2;
+    private static final int MEDIA_TAB = 3;
     private final int REQUEST_SYNC_CONTACTS = 0x28cf;
     ActivityContactDetailsBinding binding;
-    private MediaAdapter mMediaAdapter;
 
     private Contact contact;
     private final DialogInterface.OnClickListener removeFromRoster =
@@ -207,7 +180,7 @@ public class ContactDetailsActivity extends OmemoActivity
     @Override
     protected void refreshUiReal() {
         invalidateOptionsMenu();
-        populateView();
+        updateView();
     }
 
     @Override
@@ -238,15 +211,57 @@ public class ContactDetailsActivity extends OmemoActivity
 
         setSupportActionBar(binding.toolbar);
         configureActionBar(getSupportActionBar());
-        binding.showInactiveDevices.setOnClickListener(v -> {
-            showInactiveOmemo = !showInactiveOmemo;
-            populateView();
-        });
-        binding.addContactButton.setOnClickListener(v -> showAddToRosterDialog(contact));
+        binding.viewPager.setAdapter(new ContactTabAdapter(this));
+        new TabLayoutMediator(
+                        binding.tabLayout,
+                        binding.viewPager,
+                        true,
+                        false,
+                        (tab, position) ->
+                                tab.setText(
+                                        switch (position) {
+                                            case MEDIA_TAB -> R.string.room_tab_media;
+                                            case OMEMO_TAB -> R.string.room_tab_omemo;
+                                            case PGP_TAB -> R.string.contact_tab_pgp;
+                                            default -> R.string.room_tab_info;
+                                        }))
+                .attach();
+    }
 
-        mMediaAdapter = new MediaAdapter(this, R.dimen.media_size);
-        this.binding.media.setAdapter(mMediaAdapter);
-        GridManager.setupLayoutManager(this, this.binding.media, R.dimen.media_size);
+    private static final class ContactTabAdapter extends FragmentStateAdapter {
+
+        private final ContactDetailsActivity activity;
+
+        ContactTabAdapter(@NonNull final ContactDetailsActivity activity) {
+            super(activity);
+            this.activity = activity;
+        }
+
+        @NonNull
+        @Override
+        public Fragment createFragment(final int position) {
+            return switch (position) {
+                case MEDIA_TAB -> mediaFragment(activity);
+                case OMEMO_TAB -> new ContactOmemoFragment();
+                case PGP_TAB -> new ContactPgpFragment();
+                default -> new ContactBasicFragment();
+            };
+        }
+
+        private static Fragment mediaFragment(final ContactDetailsActivity activity) {
+            final Contact contact = activity.getContact();
+            return contact == null
+                    ? new MediaGalleryFragment()
+                    : MediaGalleryFragment.of(
+                            contact.getAccount().getUuid(),
+                            contact.getAddress(),
+                            contact.getDisplayName());
+        }
+
+        @Override
+        public int getItemCount() {
+            return 4;
+        }
     }
 
     @Override
@@ -261,9 +276,6 @@ public class ContactDetailsActivity extends OmemoActivity
         final SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
         this.showDynamicTags = preferences.getBoolean(AppSettings.SHOW_DYNAMIC_TAGS, false);
         this.showLastSeen = preferences.getBoolean("last_activity", false);
-        binding.mediaWrapper.setVisibility(
-                Compatibility.hasStoragePermission(this) ? View.VISIBLE : View.GONE);
-        mMediaAdapter.submitList(Collections.emptyList());
     }
 
     @Override
@@ -339,7 +351,7 @@ public class ContactDetailsActivity extends OmemoActivity
                             contact.setServerName(value);
                             final var connection = contact.getAccount().getXmppConnection();
                             connection.getManager(RosterManager.class).addRosterItem(contact, null);
-                            populateView();
+                            updateView();
                             return null;
                         },
                         true);
@@ -380,7 +392,6 @@ public class ContactDetailsActivity extends OmemoActivity
     @Override
     public boolean onCreateOptionsMenu(final Menu menu) {
         getMenuInflater().inflate(R.menu.contact_details, menu);
-        AccountUtils.showHideMenuItems(menu);
         final MenuItem block = menu.findItem(R.id.action_block);
         final MenuItem unblock = menu.findItem(R.id.action_unblock);
         final MenuItem edit = menu.findItem(R.id.action_edit_contact);
@@ -408,184 +419,53 @@ public class ContactDetailsActivity extends OmemoActivity
         return super.onCreateOptionsMenu(menu);
     }
 
-    private void populateView() {
+    private void updateView() {
         if (contact == null) {
             return;
         }
         invalidateOptionsMenu();
         setTitle(contact.getDisplayName());
-        if (contact.showInRoster()) {
-            binding.detailsSendPresence.setVisibility(View.VISIBLE);
-            binding.detailsReceivePresence.setVisibility(View.VISIBLE);
-            binding.addContactButton.setVisibility(View.GONE);
-            binding.detailsSendPresence.setOnCheckedChangeListener(null);
-            binding.detailsReceivePresence.setOnCheckedChangeListener(null);
-
-            Collection<String> statusMessages =
-                    ImmutableSet.copyOf(
-                            Collections2.filter(
-                                    Lists.transform(contact.getPresences(), Presence::getStatus),
-                                    s -> !Strings.isNullOrEmpty(s)));
-            if (statusMessages.isEmpty()) {
-                binding.statusMessage.setVisibility(View.GONE);
-            } else if (statusMessages.size() == 1) {
-                final String message = Iterables.getOnlyElement(statusMessages);
-                binding.statusMessage.setVisibility(View.VISIBLE);
-                final Spannable span = new SpannableString(message);
-                if (Emoticons.isOnlyEmoji(message)) {
-                    span.setSpan(
-                            new RelativeSizeSpan(2.0f),
-                            0,
-                            message.length(),
-                            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                }
-                binding.statusMessage.setText(span);
-            } else {
-                binding.statusMessage.setText(Joiner.on('\n').join(statusMessages));
+        for (final Fragment fragment : getSupportFragmentManager().getFragments()) {
+            if (fragment instanceof ContactBasicFragment basicFragment) {
+                basicFragment.refresh(contact);
+            } else if (fragment instanceof ContactOmemoFragment omemoFragment) {
+                omemoFragment.refresh(contact);
+            } else if (fragment instanceof ContactPgpFragment pgpFragment) {
+                pgpFragment.refresh(contact);
             }
-
-            if (contact.getOption(Contact.Options.FROM)) {
-                binding.detailsSendPresence.setText(R.string.send_presence_updates);
-                binding.detailsSendPresence.setChecked(true);
-            } else if (contact.getOption(Contact.Options.PENDING_SUBSCRIPTION_REQUEST)) {
-                binding.detailsSendPresence.setChecked(false);
-                binding.detailsSendPresence.setText(R.string.send_presence_updates);
-            } else {
-                binding.detailsSendPresence.setText(R.string.preemptively_grant);
-                binding.detailsSendPresence.setChecked(
-                        contact.getOption(Contact.Options.PREEMPTIVE_GRANT));
-            }
-            if (contact.getOption(Contact.Options.TO)) {
-                binding.detailsReceivePresence.setText(R.string.receive_presence_updates);
-                binding.detailsReceivePresence.setChecked(true);
-            } else {
-                binding.detailsReceivePresence.setText(R.string.ask_for_presence_updates);
-                binding.detailsReceivePresence.setChecked(
-                        contact.getOption(Contact.Options.ASKING));
-            }
-            if (contact.getAccount().isOnlineAndConnected()) {
-                binding.detailsReceivePresence.setEnabled(true);
-                binding.detailsSendPresence.setEnabled(true);
-            } else {
-                binding.detailsReceivePresence.setEnabled(false);
-                binding.detailsSendPresence.setEnabled(false);
-            }
-            binding.detailsSendPresence.setOnCheckedChangeListener(this.mOnSendCheckedChange);
-            binding.detailsReceivePresence.setOnCheckedChangeListener(this.mOnReceiveCheckedChange);
-        } else {
-            binding.addContactButton.setVisibility(View.VISIBLE);
-            binding.detailsSendPresence.setVisibility(View.GONE);
-            binding.detailsReceivePresence.setVisibility(View.GONE);
-            binding.statusMessage.setVisibility(View.GONE);
-        }
-        binding.detailsContactXmppAddress.setText(
-                IrregularUnicodeDetector.style(this, contact.getAddress()));
-        binding.detailsContactXmppAddress.setOnClickListener(
-                v -> copyAddress(contact.getAddress().asBareJid().toString()));
-        final String account = contact.getAccount().getJid().asBareJid().toString();
-        binding.detailsAccount.setOnClickListener(this::onDetailsAccountClicked);
-        binding.detailsAccount.setText(getString(R.string.using_account, account));
-        AvatarWorkerTask.loadAvatar(contact, binding.detailsAvatar, R.dimen.publish_avatar_size);
-        binding.detailsAvatar.setOnClickListener(this::onAvatarClicked);
-        if (QuickConversationsService.isContactListIntegration(this)) {
-            if (contact.getSystemAccount() == null) {
-                binding.addAddressBook.setText(R.string.save_to_contact);
-            } else {
-                binding.addAddressBook.setText(R.string.show_in_contacts);
-            }
-            binding.addAddressBook.setVisibility(View.VISIBLE);
-            binding.addAddressBook.setOnClickListener(this::onAddToAddressBookClick);
-        } else {
-            binding.addAddressBook.setVisibility(View.GONE);
-        }
-
-        binding.detailsContactKeys.removeAllViews();
-        boolean hasKeys = false;
-        final LayoutInflater inflater = getLayoutInflater();
-        final AxolotlService axolotlService = contact.getAccount().getAxolotlService();
-        if (axolotlService != null) {
-            final Collection<XmppAxolotlSession> sessions =
-                    axolotlService.findSessionsForContact(contact);
-            boolean anyActive = false;
-            for (XmppAxolotlSession session : sessions) {
-                anyActive = session.getTrust().isActive();
-                if (anyActive) {
-                    break;
-                }
-            }
-            boolean skippedInactive = false;
-            boolean showsInactive = false;
-            boolean showUnverifiedWarning = false;
-            for (final XmppAxolotlSession session : sessions) {
-                final FingerprintStatus trust = session.getTrust();
-                hasKeys |= !trust.isCompromised();
-                if (!trust.isActive() && anyActive) {
-                    if (showInactiveOmemo) {
-                        showsInactive = true;
-                    } else {
-                        skippedInactive = true;
-                        continue;
-                    }
-                }
-                if (!trust.isCompromised()) {
-                    boolean highlight = session.getFingerprint().equals(messageFingerprint);
-                    addFingerprintRow(binding.detailsContactKeys, session, highlight);
-                }
-                if (trust.isUnverified()) {
-                    showUnverifiedWarning = true;
-                }
-            }
-            binding.unverifiedWarning.setVisibility(
-                    showUnverifiedWarning ? View.VISIBLE : View.GONE);
-            if (showsInactive || skippedInactive) {
-                binding.showInactiveDevices.setText(
-                        showsInactive
-                                ? R.string.hide_inactive_devices
-                                : R.string.show_inactive_devices);
-                binding.showInactiveDevices.setVisibility(View.VISIBLE);
-            } else {
-                binding.showInactiveDevices.setVisibility(View.GONE);
-            }
-        } else {
-            binding.showInactiveDevices.setVisibility(View.GONE);
-        }
-        final boolean isCameraFeatureAvailable = isCameraFeatureAvailable();
-        binding.scanButton.setVisibility(
-                hasKeys && isCameraFeatureAvailable ? View.VISIBLE : View.GONE);
-        if (hasKeys) {
-            binding.scanButton.setOnClickListener(v -> requestPermissionAndScanQrCode());
-        }
-        if (contact.getPgpKeyId() != 0) {
-            hasKeys = true;
-            View view =
-                    inflater.inflate(
-                            R.layout.item_device_fingerprint, binding.detailsContactKeys, false);
-            TextView key = view.findViewById(R.id.key);
-            TextView keyType = view.findViewById(R.id.key_type);
-            keyType.setText(R.string.openpgp_key_id);
-            if ("pgp".equals(messageFingerprint)) {
-                keyType.setTextColor(
-                        MaterialColors.getColor(
-                                keyType, com.google.android.material.R.attr.colorPrimaryVariant));
-            }
-            key.setText(OpenPgpUtils.convertKeyIdToHex(contact.getPgpKeyId()));
-            final OnClickListener openKey = v -> launchOpenKeyChain(contact.getPgpKeyId());
-            view.setOnClickListener(openKey);
-            key.setOnClickListener(openKey);
-            keyType.setOnClickListener(openKey);
-            binding.detailsContactKeys.addView(view);
-        }
-        binding.keysWrapper.setVisibility(hasKeys ? View.VISIBLE : View.GONE);
-
-        final var tagList = contact.getTags();
-        if (Contact.isNoteworthy(tagList) || this.showDynamicTags) {
-            UserAdapter.setHats(binding.tags, tagList);
-        } else {
-            this.binding.tags.setVisibility(View.GONE);
         }
     }
 
-    private void onDetailsAccountClicked(final View view) {
+    Contact getContact() {
+        return contact;
+    }
+
+    boolean isShowInactiveOmemo() {
+        return showInactiveOmemo;
+    }
+
+    void toggleShowInactiveOmemo() {
+        showInactiveOmemo = !showInactiveOmemo;
+        updateView();
+    }
+
+    boolean isShowDynamicTags() {
+        return showDynamicTags;
+    }
+
+    String getMessageFingerprint() {
+        return messageFingerprint;
+    }
+
+    OnCheckedChangeListener getSendPresenceListener() {
+        return mOnSendCheckedChange;
+    }
+
+    OnCheckedChangeListener getReceivePresenceListener() {
+        return mOnReceiveCheckedChange;
+    }
+
+    void onDetailsAccountClicked(final View view) {
         final var contact = this.contact;
         if (contact == null) {
             return;
@@ -593,7 +473,7 @@ public class ContactDetailsActivity extends OmemoActivity
         switchToAccount(contact.getAccount());
     }
 
-    private void onAvatarClicked(final View view) {
+    void onAvatarClicked(final View view) {
         final var contact = this.contact;
         if (contact == null) {
             return;
@@ -608,7 +488,7 @@ public class ContactDetailsActivity extends OmemoActivity
         startActivity(intent);
     }
 
-    private void onAddToAddressBookClick(final View view) {
+    void onAddToAddressBookClick(final View view) {
         if (QuickConversationsService.isContactListIntegration(this)) {
             final Uri systemAccount = contact.getSystemAccount();
             if (systemAccount == null) {
@@ -647,15 +527,7 @@ public class ContactDetailsActivity extends OmemoActivity
                 processFingerprintVerification(mPendingFingerprintVerificationUri);
                 mPendingFingerprintVerificationUri = null;
             }
-
-            if (Compatibility.hasStoragePermission(this)) {
-                final int limit = GridManager.getCurrentColumnCount(this.binding.media);
-                xmppConnectionService.getAttachments(
-                        account, contact.getAddress().asBareJid(), limit, this);
-                this.binding.showMedia.setOnClickListener(
-                        v -> MediaBrowserActivity.launch(this, contact));
-            }
-            populateView();
+            updateView();
         }
     }
 
@@ -677,14 +549,5 @@ public class ContactDetailsActivity extends OmemoActivity
         } else {
             Toast.makeText(this, R.string.invalid_barcode, Toast.LENGTH_SHORT).show();
         }
-    }
-
-    @Override
-    public void onMediaLoaded(List<Attachment> attachments) {
-        runOnUiThread(() -> {
-            int limit = GridManager.getCurrentColumnCount(binding.media);
-            mMediaAdapter.submitList(attachments.subList(0, Math.min(limit, attachments.size())));
-            binding.mediaWrapper.setVisibility(attachments.size() > 0 ? View.VISIBLE : View.GONE);
-        });
     }
 }

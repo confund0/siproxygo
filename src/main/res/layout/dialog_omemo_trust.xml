@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="?dialogPreferredPadding">
+
+            <TextView
+                android:id="@+id/key"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textAppearance="?textAppearanceBodyMedium"
+                android:textIsSelectable="true" />
+
+            <TextView
+                android:id="@+id/inactive"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/this_device_is_no_longer_in_use"
+                android:textAppearance="?textAppearanceBodySmall"
+                android:visibility="gone" />
+
+            <RadioGroup
+                android:id="@+id/choices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/trust_off"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/omemo_trust_off" />
+
+                <RadioButton
+                    android:id="@+id/trust_on"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/omemo_trust_on" />
+
+                <RadioButton
+                    android:id="@+id/trust_verified"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/omemo_trust_verified" />
+            </RadioGroup>
+        </LinearLayout>
+    </ScrollView>
+</layout>

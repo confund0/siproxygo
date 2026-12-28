@@ -89,6 +89,8 @@ public class PublishGroupChatProfilePictureActivity extends XmppActivity
         }
         this.binding.accountImage.setImageBitmap(bitmap);
         this.binding.publishButton.setEnabled(uri != null);
+        this.binding.removeButton.setVisibility(
+                conversation.getMucOptions().getAvatar() != null ? View.VISIBLE : View.GONE);
     }
 
     @Override
@@ -111,12 +113,38 @@ public class PublishGroupChatProfilePictureActivity extends XmppActivity
         }
         this.binding.publishButton.setEnabled(uri != null);
         this.binding.publishButton.setOnClickListener(this::publish);
+        this.binding.removeButton.setOnClickListener(this::remove);
     }
 
     private void publish(final View view) {
         binding.publishButton.setText(R.string.publishing);
         binding.publishButton.setEnabled(false);
         xmppConnectionService.publishMucAvatar(conversation, uri, this);
+    }
+
+    private void remove(final View view) {
+        binding.removeButton.setEnabled(false);
+        xmppConnectionService.deleteMucAvatar(
+                conversation,
+                new OnAvatarPublication() {
+                    @Override
+                    public void onAvatarPublicationSucceeded() {
+                        runOnUiThread(() -> finish());
+                    }
+
+                    @Override
+                    public void onAvatarPublicationFailed(@StringRes final int res) {
+                        runOnUiThread(
+                                () -> {
+                                    Toast.makeText(
+                                                    PublishGroupChatProfilePictureActivity.this,
+                                                    res,
+                                                    Toast.LENGTH_SHORT)
+                                            .show();
+                                    binding.removeButton.setEnabled(true);
+                                });
+                    }
+                });
     }
 
     public void pickAvatar() {

@@ -176,9 +176,6 @@
     <string name="openpgp_messages_found">Löytyi uusi OpenPGP-salattu viesti</string>
     <string name="openpgp_key_id">OpenPGP-avaimen tunniste</string>
     <string name="omemo_fingerprint">OMEMO-sormenjälki</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO-sormenjälki</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO-sormenjälki (viestin lähettäjä)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO-sormenjälki (viestin lähettäjä)</string>
     <string name="trust_omemo_fingerprints">Luota OMEMO-sormenjälkiin</string>
     <string name="fetching_keys">Haetaan avaimia…</string>
     <string name="done">Valmis</string>
@@ -317,10 +314,7 @@
     <string name="password_should_not_be_empty">Salasana ei voi olla tyhjä</string>
     <string name="outcast">Hylkiö</string>
     <string name="member">Jäsen</string>
-    <string name="remove_from_room">Poista ryhmäkeskustelusta</string>
-    <string name="remove_from_channel">Poista kanavalta</string>
     <string name="ban_now">Estä nyt</string>
-    <string name="could_not_change_role">%s:n roolin muuttaminen epäonnistui</string>
     <string name="members_only">Yksityinen, vain jäsenille</string>
     <string name="you_are_not_participating">Et osallistu</string>
     <string name="modified_conference_options">Ryhmäkeskustelun asetuksia muutettu!</string>
@@ -382,9 +376,6 @@
     <string name="pref_presence_settings">Saatavuus</string>
     <string name="pref_away_when_screen_off">Poissa kun laite on lukittu</string>
     <string name="pref_away_when_screen_off_summary">Näytä minut poissaolevana kun näyttö on lukittu</string>
-    <string name="pref_show_connection_options">Isäntänimi ja portti</string>
-    <string name="pref_show_connection_options_summary">Näytä laajennetut yhteysasetukset tilin määrittämisen yhteydessä</string>
-    <string name="hostname_example">xmpp.esimerkki.fi</string>
     <string name="mam_prefs">Arkistointiasetukset</string>
     <string name="server_side_mam_prefs">Palvelimen arkitsointiasetukset</string>
     <string name="fetching_mam_prefs">Kysytään arkistointiasetuksia. Odota hetki…</string>
@@ -395,11 +386,9 @@
     <string name="action_renew_certificate">Uusi varmenne</string>
     <string name="error_fetching_omemo_key">OMEMO-avaimen lataus epäonnistui!</string>
     <string name="verified_omemo_key_with_certificate">OMEMO-avain vahvistettu varmenteella!</string>
-    <string name="pref_connection_options">Yhteys</string>
     <string name="account_settings_hostname">Isäntänimi</string>
     <string name="account_settings_port">Portti</string>
     <string name="not_a_valid_port">Porttinumero on virheellinen</string>
-    <string name="not_valid_hostname">Isäntänimi on virheellinen</string>
     <string name="connected_accounts">%1$d tunnusta %2$d:sta yhdistetty</string>
     <plurals name="x_messages">
         <item quantity="one">%d viesti</item>
@@ -485,7 +474,6 @@
 \n%1$s tekee silti parhaansa käyttääkseen mahdollisimman vähän dataa.</string>
     <string name="device_does_not_support_data_saver">Laitteesi ei tue datansäästön poistamista käytöstä sovellukselle %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Väliaikaisen tiedoston luominen epäonnistui</string>
-    <string name="this_device_has_been_verified">Laite on varmennettu</string>
     <string name="copy_fingerprint">Kopioi sormenjälki</string>
     <string name="all_omemo_keys_have_been_verified">Olet varmentanut kaikki hallussasi olevat OMEMO-avaimet</string>
     <string name="verified_fingerprints">Varmennetut sormenjäljet</string>
@@ -616,7 +604,6 @@
     <string name="delivery_failed_channel_name">Toimitusvirheet</string>
     <string name="pref_more_notification_settings_summary">Tärkeys, ääni, värinä</string>
     <string name="video_compression_channel_name">Videonpakkaus</string>
-    <string name="view_media">Näytä media</string>
     <string name="group_chat_members">Osallistujat</string>
     <string name="media_browser">Mediaselain</string>
     <string name="pref_video_compression">Videon laatu</string>
@@ -694,7 +681,6 @@
     <string name="channel_already_exists">Kanava on jo olemassa</string>
     <string name="joined_an_existing_channel">Liityit olemassa olevalle kanavalle</string>
     <string name="unable_to_set_channel_configuration">Kanavan asetuksia ei saatu tallennettua</string>
-    <string name="manage_permission">Hallitse oikeuksia</string>
     <string name="file_too_large">Tiedosto on liian iso</string>
     <string name="attach">Liitä</string>
     <string name="discover_channels">Löydä kanavia</string>
@@ -828,12 +814,10 @@
     <string name="account_status_stream_opening_error">Virran avaamisvirhe</string>
     <string name="pref_autojoin_summary">Aseta \"autojoin\" -lippu, kun tulet MUC:hen tai poistut siitä ja reagoi muiden asiakkaiden tekemiin muutoksiin.</string>
     <string name="conference_technical_problems">Poistuit tästä ryhmäpikakeskustelusta teknisistä syistä</string>
-    <string name="could_not_change_affiliation">%s:n sidossuhdetta ei voitu muuttaa</string>
     <string name="multimedia_file">multimediatiedosto</string>
     <string name="account_status_bind_failure">Sidonnan epäonnistuminen</string>
     <string name="battery_optimizations_enabled_dialog">Laitteesi käyttää raskasta akun optimointia kohteelle %1$s, mikä voi johtaa viivästyneisiin ilmoituksiin tai jopa viestien katoamiseen.\n\nSinua pyydetään nyt poistamaan ne käytöstä.</string>
     <string name="pref_use_colorful_bubbles_summary">Erilliset taustavärit lähetetyille ja vastaanotetuille viesteille</string>
-    <string name="distrust_omemo_key">Epäluotettava laite</string>
     <string name="not_fetching_history_retention_period">Viestejä ei noudeta paikallisen säilytysajan vuoksi.</string>
     <string name="pref_dynamic_colors_summary">Järjestelmän värit (Material You)</string>
     <string name="action_unfix_from_location">Ei kiinteä asento</string>
@@ -873,7 +857,6 @@
     <string name="detect_mim_summary">Kanavan sidonta voi havaita joitain koneen välissä olevia hyökkäyksiä</string>
     <string name="pref_category_server_connection">Palvelinyhteys</string>
     <string name="pref_privacy_summary">Kirjoitusilmoitukset, viimeksi nähty, saatavuus</string>
-    <string name="pref_connection_summary">Isäntänimi ja portti, Tor</string>
     <string name="pref_category_engagement_notifications">Sitoutumisilmoitukset</string>
     <string name="remove_bookmark">Haluatko poistaa kirjanmerkin kohteesta %s?</string>
     <string name="remove_bookmark_and_close">Haluatko poistaa %s:n kirjanmerkin ja arkistoida pikakeskustelun?</string>
@@ -891,9 +874,7 @@
     <string name="security_error_invalid_file_access">Turvavirhe: Virheellinen tiedoston käyttöoikeus!</string>
     <string name="welcome_header_quicksy">Tervetuloa Quicksyyn!</string>
     <string name="pref_dynamic_colors">Dynaamiset värit</string>
-    <string name="pref_connection_summary_w_cd">Isäntänimi ja portti, Tor, kanavan löytö</string>
     <string name="pref_allow_screenshots_summary">Näytä sovelluksen sisältö sovelluksen vaihtajassa ja salli kuvakaappausten ottaminen</string>
-    <string name="distrust_omemo_key_text">Oletko varma, että haluat poistaa tämän laitteen vahvistuksen?\nTämä laite ja sen viestit merkitään \"Epäluotettava\":ksi.</string>
     <string name="search_countries">Etsi maita</string>
     <string name="contact_list_integration_not_available">Yhteystietolistan integrointi ei ole saatavilla</string>
     <string name="shared_text_with_x">Teksti jaettu %s:n kanssa</string>

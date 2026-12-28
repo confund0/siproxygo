@@ -7,7 +7,6 @@ import com.google.common.base.Strings;
 import com.siproxygo.BuildConfig;
 import com.siproxygo.entities.Account;
 import com.siproxygo.persistance.DatabaseBackend;
-import com.siproxygo.utils.CryptoHelper;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Base64;
@@ -29,7 +28,7 @@ public final class BisatConfig {
             final Context context, final DatabaseBackend database, final Account account) {
         boolean changed = false;
         if (account.getJid().isBareJid()) {
-            account.setResource(BuildConfig.APP_NAME + "." + CryptoHelper.random(3));
+            account.setResource(randomResource());
             changed = true;
         }
         if (account.getBisatStoreKey() == null) {
@@ -95,6 +94,15 @@ public final class BisatConfig {
         } catch (final JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    static String randomResource() {
+        final String chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+        final StringBuilder resource = new StringBuilder(12);
+        for (int i = 0; i < 12; i++) {
+            resource.append(chars.charAt(SECURE_RANDOM.nextInt(chars.length())));
+        }
+        return resource.toString();
     }
 
     private static JSONObject featuresJson(final Account account) throws JSONException {

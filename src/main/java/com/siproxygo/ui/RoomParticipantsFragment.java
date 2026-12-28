@@ -10,6 +10,9 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 import com.google.common.base.Strings;
 import com.google.common.collect.Collections2;
@@ -20,15 +23,19 @@ import com.google.common.util.concurrent.FutureCallback;
 import com.google.common.util.concurrent.Futures;
 import com.siproxygo.Config;
 import com.siproxygo.R;
+import com.siproxygo.android.xmpp.model.muc.Affiliation;
 import com.siproxygo.databinding.RoomTabParticipantsBinding;
 import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.MucOptions;
 import com.siproxygo.ui.adapter.UserAdapter;
+import com.siproxygo.xmpp.Jid;
 import com.siproxygo.xmpp.manager.MultiUserChatManager;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Set;
 
 public class RoomParticipantsFragment extends Fragment {
 
@@ -37,6 +44,8 @@ public class RoomParticipantsFragment extends Fragment {
     private Collection<MucOptions.User> allUsers = Collections.emptyList();
     private MucOptions.Self self;
     private String lastSearch;
+    private Set<String> bannedFetchedFor;
+    private boolean bannedExpanded;
 
     @Nullable
     @Override
@@ -47,6 +56,7 @@ public class RoomParticipantsFragment extends Fragment {
         binding = DataBindingUtil.inflate(inflater, R.layout.room_tab_participants, container, false);
         binding.list.setAdapter(userAdapter);
         userAdapter.setOnSelfClickedListener(this::editNick);
+        binding.bannedHeader.setOnClickListener(v -> toggleBannedExpanded());
         return binding.getRoot();
     }
 
@@ -65,6 +75,7 @@ public class RoomParticipantsFragment extends Fragment {
         super.onDestroyView();
         binding.list.setAdapter(null);
         binding = null;
+        bannedFetchedFor = null;
     }
 
     public UserAdapter getUserAdapter() {
@@ -82,6 +93,127 @@ public class RoomParticipantsFragment extends Fragment {
             binding.fab.setVisibility(mucOptions.canInvite() ? View.VISIBLE : View.GONE);
         }
         submitFilteredList(lastSearch);
+        if (self.ranks(Affiliation.ADMIN)) {
+            final Set<String> users = new HashSet<>();
+            for (final MucOptions.User user : allUsers) {
+                users.add(user.getFullJid() + "|" + user.getRealJid() + "|" + user.getAffiliation());
+            }
+            if (!users.equals(bannedFetchedFor)) {
+                bannedFetchedFor = users;
+                fetchBanned(conversation);
+            }
+        } else {
+            bannedFetchedFor = null;
+            if (binding != null) {
+                binding.bannedSection.setVisibility(View.GONE);
+            }
+        }
+    }
+
+    private void toggleBannedExpanded() {
+        bannedExpanded = !bannedExpanded;
+        if (binding != null) {
+            binding.bannedList.setVisibility(bannedExpanded ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void fetchBanned(final Conversation conversation) {
+        final var activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        final var future =
+                conversation
+                        .getAccount()
+                        .getXmppConnection()
+                        .getManager(MultiUserChatManager.class)
+                        .fetchBanned(conversation);
+        Futures.addCallback(
+                future,
+                new FutureCallback<Collection<MucOptions.User>>() {
+                    @Override
+                    public void onSuccess(final Collection<MucOptions.User> result) {
+                        if (binding == null) {
+                            return;
+                        }
+                        showBanned(conversation, result);
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull final Throwable t) {
+                        Log.d(Config.LOGTAG, "could not fetch banned users", t);
+                    }
+                },
+                ContextCompat.getMainExecutor(activity));
+    }
+
+    private void showBanned(final Conversation conversation, final Collection<MucOptions.User> banned) {
+        if (binding == null) {
+            return;
+        }
+        binding.bannedList.removeAllViews();
+        if (banned.isEmpty()) {
+            binding.bannedSection.setVisibility(View.GONE);
+            return;
+        }
+        if (self == null || !self.ranks(Affiliation.ADMIN)) {
+            binding.bannedSection.setVisibility(View.GONE);
+            return;
+        }
+        binding.bannedSection.setVisibility(View.VISIBLE);
+        binding.bannedHeader.setText(getString(R.string.banned_n, banned.size()));
+        final var context = binding.bannedList.getContext();
+        for (final var user : banned) {
+            final var jid = user.getRealJid();
+            if (jid == null) {
+                continue;
+            }
+            final var row = new LinearLayout(context);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setPadding(16, 8, 16, 8);
+            final var jidView = new TextView(context);
+            jidView.setText(jid.asBareJid().toString());
+            jidView.setLayoutParams(
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            final var unbanButton = new Button(context);
+            unbanButton.setText(R.string.unban);
+            unbanButton.setOnClickListener(v -> unban(conversation, jid));
+            row.addView(jidView);
+            row.addView(unbanButton);
+            binding.bannedList.addView(row);
+        }
+    }
+
+    private void unban(final Conversation conversation, final Jid jid) {
+        final var activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        final var future =
+                conversation
+                        .getAccount()
+                        .getXmppConnection()
+                        .getManager(MultiUserChatManager.class)
+                        .setAffiliation(conversation, Affiliation.NONE, jid, "");
+        Futures.addCallback(
+                future,
+                new FutureCallback<Void>() {
+                    @Override
+                    public void onSuccess(final Void result) {
+                        fetchBanned(conversation);
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull final Throwable t) {
+                        Log.d(Config.LOGTAG, "could not unban user", t);
+                        Toast.makeText(
+                                        activity.getApplicationContext(),
+                                        R.string.could_not_change_rights,
+                                        Toast.LENGTH_SHORT)
+                                .show();
+                    }
+                },
+                ContextCompat.getMainExecutor(activity));
     }
 
     void search(final String query) {

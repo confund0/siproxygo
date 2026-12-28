@@ -9,6 +9,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -105,6 +106,7 @@ public class MediaGalleryFragment extends Fragment implements OnMediaLoaded {
 
     private static final String ARG_ACCOUNT = "account";
     private static final String ARG_JID = "jid";
+    private static final String ARG_TITLE = "title";
     private static final String EXTRA_SELECTION = "selection";
     private static final String EXTRA_APPLIED_FILTER = "applied-filter";
 
@@ -178,6 +180,15 @@ public class MediaGalleryFragment extends Fragment implements OnMediaLoaded {
         return fragment;
     }
 
+    public static MediaGalleryFragment of(
+            final String account, final Jid jid, final String title) {
+        final MediaGalleryFragment fragment = new MediaGalleryFragment();
+        final Bundle args = args(account, jid);
+        args.putString(ARG_TITLE, title);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
     static Bundle args(final String account, final Jid jid) {
         final Bundle args = new Bundle();
         args.putString(ARG_ACCOUNT, account);
@@ -219,6 +230,11 @@ public class MediaGalleryFragment extends Fragment implements OnMediaLoaded {
     public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         final XmppActivity activity = (XmppActivity) requireActivity();
+        final Bundle args = getArguments();
+        final String title = args == null ? null : args.getString(ARG_TITLE);
+        final TextView header = view.findViewById(R.id.header);
+        header.setText(title == null ? "" : getString(R.string.media_of_x, title));
+        header.setVisibility(title == null ? View.GONE : View.VISIBLE);
         this.mMediaAdapter = new MediaAdapter(activity, R.dimen.media_size);
         if (savedInstanceState != null) {
             final String[] selection = savedInstanceState.getStringArray(EXTRA_SELECTION);
@@ -241,7 +257,7 @@ public class MediaGalleryFragment extends Fragment implements OnMediaLoaded {
             toggleSelection(attachment);
             return true;
         });
-        final RecyclerView media = (RecyclerView) view;
+        final RecyclerView media = view.findViewById(R.id.media);
         media.setAdapter(mMediaAdapter);
         GridManager.setupLayoutManager(activity, media, R.dimen.browser_media_size);
         reload();

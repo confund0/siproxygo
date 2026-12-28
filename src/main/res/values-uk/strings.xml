@@ -175,7 +175,6 @@
     <string name="openpgp_messages_found">Знайдено нові повідомлення, зашифровані OpenPGP</string>
     <string name="openpgp_key_id">Ідентифікатор ключа OpenPGP</string>
     <string name="omemo_fingerprint">Цифровий підпис OMEMO</string>
-    <string name="omemo_fingerprint_x509">Цифровий підпис v\\OMEMO</string>
     <string name="trust_omemo_fingerprints">Довіряти цифровим підписам OMEMO</string>
     <string name="fetching_keys">Отримання ключів…</string>
     <string name="done">Зроблено</string>
@@ -327,11 +326,7 @@
     <string name="perform_action_with">Здійснити дію з</string>
     <string name="outcast">Вигнанець</string>
     <string name="member">Учасник</string>
-    <string name="remove_from_room">Вилучити з групи</string>
-    <string name="remove_from_channel">Вилучити з каналу</string>
-    <string name="could_not_change_affiliation">Неможливо змінити статус участі %s</string>
     <string name="ban_now">Заборонити зараз</string>
-    <string name="could_not_change_role">Неможливо змінити роль %s</string>
     <string name="members_only">Приватно, лише для членів</string>
     <string name="you_are_not_participating">Ви не берете участі</string>
     <string name="modified_conference_options">Налаштування групи змінено!</string>
@@ -396,9 +391,6 @@
     <string name="account_status_host_unknown">Не несе відповідальності за домен</string>
     <string name="server_info_broken">Поламано</string>
     <string name="pref_presence_settings">Доступність</string>
-    <string name="pref_show_connection_options">Ім’я вузла і порт</string>
-    <string name="pref_show_connection_options_summary">Показати розширені налаштування з’єднання при налаштуванні облікового запису</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">Налаштування архівації</string>
     <string name="server_side_mam_prefs">Налаштування архівації на стороні сервера</string>
     <string name="fetching_mam_prefs">Отримання налаштувань архівації. Будь ласка, зачекайте…</string>
@@ -409,11 +401,9 @@
     <string name="action_renew_certificate">Оновити сертифікат</string>
     <string name="error_fetching_omemo_key">Помилка отримання ключа OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">Ключ OMEMO звірено з сертифікатом!</string>
-    <string name="pref_connection_options">З’єднання</string>
     <string name="account_settings_hostname">Назва вузла</string>
     <string name="account_settings_port">Порт</string>
     <string name="not_a_valid_port">Це недійсний номер порту</string>
-    <string name="not_valid_hostname">Це недійсне ім’я вузла</string>
     <string name="connected_accounts">%1$d з %2$d облікових записів у мережі</string>
     <plurals name="x_messages">
         <item quantity="one">%d повідомлення</item>
@@ -501,7 +491,6 @@
     <string name="error_message">Повідомлення про помилку</string>
     <string name="data_saver_enabled">Увімкнено заощадження трафіку</string>
     <string name="error_unable_to_create_temporary_file">Не вдалося створити тимчасовий файл</string>
-    <string name="this_device_has_been_verified">Цей пристрій перевірено</string>
     <string name="copy_fingerprint">Копіювати цифровий підпис</string>
     <string name="verified_fingerprints">Перевірені цифрові підписи</string>
     <string name="use_camera_icon_to_scan_barcode">Використайте камеру для сканування QR-коду контакту</string>
@@ -520,9 +509,6 @@
     <string name="verify_omemo_keys">Підтвердити ключі OMEMO</string>
     <string name="show_inactive_devices">Показати неактивні</string>
     <string name="hide_inactive_devices">Приховати неактивні</string>
-    <string name="distrust_omemo_key">Не довіряти пристрою</string>
-    <string name="distrust_omemo_key_text">Ви впевнені, що більше не довіряєте цьому пристрою\?
-\nЦей пристрій і повідомлення з нього будуть позначатися як недовірені.</string>
     <plurals name="seconds">
         <item quantity="one">%d секунда</item>
         <item quantity="few">%d секунди</item>
@@ -661,7 +647,6 @@
     <string name="pref_incoming_call_notification_settings">Налаштування сповіщень про вхідні виклики</string>
     <string name="pref_more_notification_settings_summary">Налаштування пріоритетів, звуку та режиму вібрації</string>
     <string name="video_compression_channel_name">Стиснення відео</string>
-    <string name="view_media">Перегляд медіа</string>
     <string name="group_chat_members">Учасники</string>
     <string name="media_browser">Перегляд файлів</string>
     <string name="security_violation_not_attaching_file">Файл не долучено через порушення безпеки.</string>
@@ -745,7 +730,6 @@
     <string name="channel_already_exists">Цей канал уже існує</string>
     <string name="joined_an_existing_channel">Ви приєдналися до наявного каналу</string>
     <string name="unable_to_set_channel_configuration">Не вдалося зберегти налаштування каналу</string>
-    <string name="manage_permission">Керувати правами</string>
     <string name="search_participants">Шукати учасників</string>
     <string name="file_too_large">Файл надто великий</string>
     <string name="attach">Прикріпити</string>
@@ -858,8 +842,6 @@
 \n%1$s намагатиметься по можливості економити трафік.</string>
     <string name="pref_autojoin_summary">Встановлювати прапорець «autojoin» під час приєднання або виходу з групового чату/каналу та реагувати на зміни, зроблені іншими клієнтами.</string>
     <string name="could_not_correct_message">Не вдалося відредагувати повідомлення</string>
-    <string name="omemo_fingerprint_selected_message">Цифровий підпис OMEMO (джерело повідомлення)</string>
-    <string name="omemo_fingerprint_x509_selected_message">Цифровий підпис v\\OMEMO (джерело повідомлення)</string>
     <string name="continue_btn">Продовжити</string>
     <string name="group_chats">Групові чати</string>
     <string name="pref_autojoin">Синхронізувати закладки</string>
@@ -956,8 +938,6 @@
     <string name="pref_category_e2ee">Наскрізне шифрування</string>
     <string name="pref_title_trust_system_ca_store">Центри сертифікації</string>
     <string name="pref_category_operating_system">Операційна система</string>
-    <string name="pref_connection_summary">Ім’я вузла і порт, Tor</string>
-    <string name="pref_connection_summary_w_cd">Ім’я вузла і порт, Tor, пошук каналів</string>
     <string name="pref_keyboard_options">Клавіатура</string>
     <string name="pref_category_interaction">Взаємодія</string>
     <string name="pref_category_on_this_device">На пристрої</string>
@@ -1082,12 +1062,6 @@
     <string name="muc_user_ban_explainer">Цей користувач більше не зможе бачити нові повідомлення або брати участь у розмові.</string>
     <string name="share_invitation">Поділитися запрошенням</string>
     <string name="server_info_stanzas_rx_tx_push">Станси (rx/tx/push)</string>
-    <string name="give_membership">Надати право участі</string>
-    <string name="remove_membership">Відкликати право участі</string>
-    <string name="make_admin">Призначити адміністратором</string>
-    <string name="make_owner">Призначити власником</string>
-    <string name="dismiss_as_admin">Вилучити з адміністраторів</string>
-    <string name="dismiss_as_owner">Вилучити з власників</string>
     <string name="account_status_airplane_mode">Режим «У літаку»</string>
     <string name="pref_category_backup_storage">Сховище</string>
     <string name="backup_and_restore">Резервне копіювання та відновлення</string>

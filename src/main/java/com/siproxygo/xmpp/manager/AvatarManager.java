@@ -18,6 +18,7 @@ import com.google.common.util.concurrent.MoreExecutors;
 import com.google.common.util.concurrent.SettableFuture;
 import com.siproxygo.Config;
 import com.siproxygo.bisat.BisatLog;
+import com.siproxygo.bisat.GlueException;
 import com.siproxygo.bisat.GoGlue;
 import com.siproxygo.entities.Contact;
 import com.siproxygo.entities.Conversational;
@@ -380,34 +381,51 @@ public class AvatarManager extends AbstractManager {
         return published;
     }
 
-    public ListenableFuture<Void> publishVCard(final Jid address, final Uri image) {
-
-        ListenableFuture<Info> avatarThumbnailFuture =
-                Futures.transformAsync(
-                        hasAlphaChannel(image),
-                        hasAlphaChannel -> {
-                            if (hasAlphaChannel) {
-                                return resizeAndStoreAvatarAsync(
-                                        image, Config.AVATAR_THUMBNAIL_SIZE / 2, ImageFormat.PNG);
-                            } else {
-                                return resizeAndStoreAvatarAsync(
-                                        image,
-                                        Config.AVATAR_THUMBNAIL_SIZE,
-                                        ImageFormat.JPEG,
-                                        Config.AVATAR_THUMBNAIL_CHAR_LIMIT);
-                            }
-                        },
-                        MoreExecutors.directExecutor());
+    public ListenableFuture<Void> publishRoomAvatar(final Jid room, final Uri image) {
         return Futures.transformAsync(
-                avatarThumbnailFuture,
-                info -> {
-                    final var avatar =
-                            Files.asByteSource(FileBackend.getAvatarFile(context, info.getId()))
-                                    .read();
-                    return getManager(VCardManager.class)
-                            .publishPhoto(address, info.getType(), avatar);
-                },
-                AVATAR_COMPRESSION_EXECUTOR);
+                uploadAvatar(image),
+                avatar -> publishRoom(room, avatar),
+                MoreExecutors.directExecutor());
+    }
+
+    private ListenableFuture<Void> publishRoom(final Jid room, final Info avatar) {
+        final var file = FileBackend.getAvatarFile(context, avatar.getId());
+        final SettableFuture<Void> published = SettableFuture.create();
+        connection.call(
+                "SetRoomAvatar",
+                glue -> glue.setRoomAvatar(room.toString(), file.getAbsolutePath(), avatar.getType()),
+                result -> {
+                    if (!result.ok()) {
+                        published.setException(new GlueException(result.error()));
+                        return;
+                    }
+                    final String hash;
+                    try {
+                        hash = new JSONObject(result.value()).getString("hash");
+                    } catch (final JSONException e) {
+                        published.setException(e);
+                        return;
+                    }
+                    setAvatar(room, hash);
+                    published.set(null);
+                });
+        return published;
+    }
+
+    public ListenableFuture<Void> deleteRoomAvatar(final Jid room) {
+        final SettableFuture<Void> deleted = SettableFuture.create();
+        connection.call(
+                "DeleteRoomAvatar",
+                glue -> glue.deleteRoomAvatar(room.toString()),
+                result -> {
+                    if (!result.ok()) {
+                        deleted.setException(new GlueException(result.error()));
+                        return;
+                    }
+                    setAvatar(room, null);
+                    deleted.set(null);
+                });
+        return deleted;
     }
 
     public ListenableFuture<Void> uploadAndPublish(final Uri image, final boolean open) {

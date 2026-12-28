@@ -1,6 +1,7 @@
 package com.siproxygo.bisat;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -714,6 +715,14 @@ public class MessageHandlerTest {
         rig.drain();
         assertEquals("sendEncrypted bob@example.org secret " + id(message), lastCall());
         assertEquals(0, sendCalls());
+    }
+
+    @Test
+    public void storedPgpChoiceFallsBackToDefault() throws Exception {
+        final Conversation conversation =
+                rig.service.findOrCreateConversation(rig.account, BOB, false, false);
+        conversation.setNextEncryption(Message.ENCRYPTION_PGP);
+        assertNotEquals(Message.ENCRYPTION_PGP, conversation.getNextEncryption());
     }
 
     @Test

@@ -122,7 +122,6 @@
     <string name="missing_public_keys">Anúncios de ausência de chave pública</string>
     <string name="openpgp_key_id">ID da chave OpenPGP</string>
     <string name="omemo_fingerprint">Impressão digital OMEMO</string>
-    <string name="omemo_fingerprint_x509">Impressão digital v\\OMEMO</string>
     <string name="trust_omemo_fingerprints">Confiar nas impressões digitais OMEMO</string>
     <string name="fetching_keys">Obtendo as chaves…</string>
     <string name="done">Concluído</string>
@@ -219,10 +218,7 @@
     <string name="perform_action_with">Realizar a ação com</string>
     <string name="outcast">Banido</string>
     <string name="member">Membro</string>
-    <string name="remove_from_room">Remover da conversa em grupo</string>
-    <string name="could_not_change_affiliation">Não foi possível alterar a afiliação de %s</string>
     <string name="ban_now">Banir agora</string>
-    <string name="could_not_change_role">Não foi possível alterar o papel de %s</string>
     <string name="members_only">Privado, apenas membros</string>
     <string name="you_are_not_participating">Não está a participar</string>
     <string name="modified_conference_options">Opções de conversa em grupo modificadas!</string>
@@ -278,9 +274,6 @@
     <string name="download_failed_could_not_write_file">Transferência falhou: Não foi possível escrever o ficheiro</string>
     <string name="server_info_broken">Existe um problema</string>
     <string name="pref_presence_settings">Disponibilidade</string>
-    <string name="pref_show_connection_options">Host &amp; Porta</string>
-    <string name="pref_show_connection_options_summary">Mostrar as definições da configuração extendida ao configurar uma conta</string>
-    <string name="hostname_example">xmpp.exemplo.com</string>
     <string name="mam_prefs">Preferências de arquivamento</string>
     <string name="server_side_mam_prefs">Preferências de arquivamento do servidor</string>
     <string name="fetching_mam_prefs">Obtendo as preferências de arquivamento. Por favor espere…</string>
@@ -288,11 +281,9 @@
     <string name="action_renew_certificate">Renovar certificado</string>
     <string name="error_fetching_omemo_key">Erro ao obter a chave OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">A chave OMEMO foi verificada com o certificado!</string>
-    <string name="pref_connection_options">Conexão</string>
     <string name="account_settings_hostname">Hostname</string>
     <string name="account_settings_port">Porto</string>
     <string name="not_a_valid_port">Este não é um número de porto válido</string>
-    <string name="not_valid_hostname">Este não é um hostname válido</string>
     <string name="connected_accounts">%1$d de %2$d contas conectadas</string>
     <plurals name="x_messages">
         <item quantity="one">%d mensagem</item>
@@ -415,12 +406,10 @@
     <string name="error_security_exception_during_image_copy">A aplicação que usou para selecionar esta imagem não providenciou permissões suficientes para ler o ficheiro.\n\n<small>Use um diferente gestor de ficheiros para escolher uma imagem</small>.</string>
     <string name="account_status_regis_not_sup">Registação não suportada pelo servidor</string>
     <string name="unpublish_pgp_message">Tem a certeza que quer remover a sua chave pública OpenPGP do seu anúncio de presença?\nOs seus contactos não conseguirão mais lhe enviar mensagens encriptadas com OpenPGP.</string>
-    <string name="omemo_fingerprint_x509_selected_message">Impressão digital v\\OMEMO (origem da mensagem)</string>
     <string name="mgmt_account_delete_confirm_text">Tem a certeza que quer apagar a sua conta? Ao apagá-la, o seu histórico de conversa também é apagado</string>
     <string name="contacts_have_read_up_to_this_point">%s leu até aqui</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s+%2$d outros leram até aqui</string>
     <string name="channel_bare_jid_example">canal@conferencia.exemplo.com</string>
-    <string name="omemo_fingerprint_selected_message">Impressão digital OMEMO (origem da mensagem)</string>
     <string name="joining_conference">Entrando no canal de grupo…</string>
     <string name="account_settings_jabber_id">endereço XMPP</string>
     <string name="block_jabber_id">Bloquear endereço XMPP</string>
@@ -467,7 +456,6 @@
     <string name="preparing_file">Preparando para partilhar ficheiro</string>
     <string name="file_deleted">Ficheiro apagado</string>
     <string name="no_application_found_to_open_file">Nenhuma aplicação encontrada para abrir este ficheiro</string>
-    <string name="remove_from_channel">Remover do canal</string>
     <string name="file_transmission_failed">não foi possivel partilhar ficheiro</string>
     <string name="file_transmission_cancelled">transmissão de ficheiro cancelada</string>
     <string name="no_application_found_to_view_contact">Nenhuma aplicação foi encontrada para ver o contacto</string>
@@ -547,7 +535,6 @@
     <string name="pref_clean_private_storage_summary">Limpar armazenamento privado onde ficheiros são mantidos (Podem ser descarregados novamente do servidor)</string>
     <string name="copy_fingerprint">Copiar impressão digital</string>
     <string name="all_omemo_keys_have_been_verified">Verificou todas as chaves OMEMO na sua posse</string>
-    <string name="this_device_has_been_verified">Este dispositivo foi verificado</string>
     <string name="please_wait_for_keys_to_be_fetched">Por favor, espere a obtenção de chaves</string>
     <string name="pref_blind_trust_before_verification">Confiar Cegamente Antes da Verificação</string>
     <string name="pref_delete_omemo_identities_summary">Regenerar as suas chaves OMEMO. Todos os seus contactos terão que verificar novamente. Use só como último recurso.</string>
@@ -568,7 +555,6 @@
     <string name="pref_automatically_delete_messages">Exclusão de mensagens automático</string>
     <string name="encrypting_message">Encriptando mensagem</string>
     <string name="continue_btn">Continuar</string>
-    <string name="distrust_omemo_key_text">Tem a certeza que quer remover a verificação deste dispositivo? \nO dispositivo e as mensagens do mesmo serão marcadas como \"Não confiável\".</string>
     <plurals name="days">
         <item quantity="one">%d dia</item>
         <item quantity="many">%d de dias</item>
@@ -593,7 +579,6 @@
     <string name="verify_omemo_keys">Verificar chaves OMEMO</string>
     <string name="show_inactive_devices">Mostrar inativos</string>
     <string name="hide_inactive_devices">Esconder inativos</string>
-    <string name="distrust_omemo_key">Remover confiança do dispositivo</string>
     <string name="pref_automatically_delete_messages_description">Excluir automaticamente mensagens deste dispositivo que são mais antigas do que o tempo definido.</string>
     <string name="not_fetching_history_retention_period">As mensagens não foram obtidas devido ao período de retenção local.</string>
     <string name="transcoding_video">Comprimindo vídeo</string>
@@ -688,7 +673,6 @@
     <string name="notification_group_messages">Mensagens</string>
     <string name="yes">Sim</string>
     <string name="group_chat_members">Participantes</string>
-    <string name="view_media">Ver galeria</string>
     <string name="pref_video_compression">Qualidade de Vídeo</string>
     <string name="already_drafting_message">Já está a rascunhar uma mensagem.</string>
     <string name="feature_not_implemented">Funcionalidade não implementada</string>
@@ -793,7 +777,6 @@
     <string name="unable_to_set_channel_configuration">Não foi possível salvar configuração do canal</string>
     <string name="creating_channel">Criando canal público…</string>
     <string name="file_too_large">Ficheiro demasiado grande</string>
-    <string name="manage_permission">Gerir privilégios</string>
     <string name="discover_channels">Descobrir canais</string>
     <string name="search_participants">Pesquisar participantes</string>
     <string name="please_enter_name">Por favor forneça um nome para o canal</string>
@@ -976,8 +959,6 @@
     <string name="empty_conversations_list_hint">Quando começar uma nova conversa, ela estará aqui</string>
     <string name="pref_category_operating_system">Sistema Operativo</string>
     <string name="pref_privacy_summary">Notificações de escrita, Última vez visto, Relays P2P</string>
-    <string name="pref_connection_summary">Nome do Host &amp; Porta, Tor</string>
-    <string name="pref_connection_summary_w_cd">Nome do Host &amp; Porta, Tor, Descoberta de Canais</string>
     <string name="pref_category_engagement_notifications">Notificações de participação</string>
     <string name="pref_category_on_this_device">No dispositivo</string>
     <string name="pref_large_font">Fonte grande</string>
@@ -1042,12 +1023,6 @@
         <item quantity="other">Eliminar %d mensagens</item>
     </plurals>
     <string name="share_invitation">Partilhar convite</string>
-    <string name="give_membership">Encarregar de membro</string>
-    <string name="remove_membership">Revogar privilégios de membro</string>
-    <string name="make_admin">Encarregar de administrador</string>
-    <string name="dismiss_as_admin">Desencarregar de administrador</string>
-    <string name="make_owner">Encarregar de dono</string>
-    <string name="dismiss_as_owner">Desencarregar de dono</string>
     <string name="account_status_airplane_mode">Modo Avião</string>
     <string name="account_status_regis_invalid_captcha">CAPTCHA inválida</string>
     <string name="its_time_for_contact">São ^1 para ^2</string>

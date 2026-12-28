@@ -181,9 +181,6 @@
     <string name="openpgp_messages_found">Đã tìm thấy các tin nhắn được mã hoá bằng OpenPGP mới</string>
     <string name="openpgp_key_id">ID khoá OpenPGP</string>
     <string name="omemo_fingerprint">Dấu vân tay OMEMO</string>
-    <string name="omemo_fingerprint_x509">Dấu vân tay v\\OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Mã vân tay OMEMO (nguồn gốc tin nhắn)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\Mã vân tay OMEMO (nguồn gốc tin nhắn)</string>
     <string name="trust_omemo_fingerprints">Tin tưởng các dấu vân tay OMEMO</string>
     <string name="fetching_keys">Đang nhận khoá…</string>
     <string name="done">Xong</string>
@@ -325,11 +322,7 @@
     <string name="perform_action_with">Thực hiện thao tác với</string>
     <string name="outcast">Kẻ bị ruồng bỏ</string>
     <string name="member">Thành viên</string>
-    <string name="remove_from_room">Xoá khỏi cuộc trò chuyện nhóm</string>
-    <string name="remove_from_channel">Xoá khỏi kênh</string>
-    <string name="could_not_change_affiliation">Không thể đổi mối quan hệ của %s</string>
     <string name="ban_now">Cấm ngay</string>
-    <string name="could_not_change_role">Không thể đổi phận sự của %s</string>
     <string name="members_only">Riêng, chỉ dành cho thành viên</string>
     <string name="you_are_not_participating">Hiện bạn chưa tham gia</string>
     <string name="modified_conference_options">Đã sửa đổi tuỳ chọn cuộc trò chuyện nhóm!</string>
@@ -394,9 +387,6 @@
     <string name="pref_presence_settings">Tính khả dụng</string>
     <string name="pref_away_when_screen_off">Vắng mặt khi đang khóa máy</string>
     <string name="pref_away_when_screen_off_summary">Hiện trạng thái Vắng mặt khi đang khóa máy</string>
-    <string name="pref_show_connection_options">Cài đặt kết nối mở rộng</string>
-    <string name="pref_show_connection_options_summary">Hiện tên máy chủ và cài đặt cổng khi thiết lập tài khoản</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">Cài đặt lưu trữ</string>
     <string name="server_side_mam_prefs">Cài đặt lưu trữ ở phía máy chủ</string>
     <string name="fetching_mam_prefs">Đang lấy cài đặt lưu trữ. Vui lòng đợi…</string>
@@ -407,11 +397,9 @@
     <string name="action_renew_certificate">Gia hạn chứng nhận</string>
     <string name="error_fetching_omemo_key">Lỗi nhập khoá OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">Khoá OMEMO đã xác minh với chứng nhận!</string>
-    <string name="pref_connection_options">Kết nối</string>
     <string name="account_settings_hostname">Tên máy chủ</string>
     <string name="account_settings_port">Cổng</string>
     <string name="not_a_valid_port">Đây không phải là số cổng hợp lệ</string>
-    <string name="not_valid_hostname">Đây không phải là tên máy chủ hợp lệ</string>
     <string name="connected_accounts">%1$d trên %2$d tài khoản đã kết nối</string>
     <plurals name="x_messages">
         <item quantity="other">%dv tin nhắn</item>
@@ -507,7 +495,6 @@
     <string name="data_saver_enabled_explained">Hệ điều hành của bạn đang giới hạn %1$s truy cập Internet trong nền. Để nhận các thông báo tin nhắn mới, bạn nên cho phép %1$s truy cập không giới hạn khi \"Trình tiết kiệm dữ liệu\" đang bật.\n%1$s vẫn sẽ nỗ lực tiết kiệm dữ liệu khi có thể.</string>
     <string name="device_does_not_support_data_saver">Thiết bị của bạn không hỗ trợ việc tắt Trình tiết kiệm dữ liệu cho %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Không thể tạo tệp tạm</string>
-    <string name="this_device_has_been_verified">Thiết bị này đã được xác thực</string>
     <string name="copy_fingerprint">Sao chép mã vân tay</string>
     <string name="all_omemo_keys_have_been_verified">Bạn đã xác minh tất cả mã khoá OMEMO mà bạn đang sở hữu</string>
     <string name="verified_fingerprints">Mã vân tay đã xác minh</string>
@@ -527,8 +514,6 @@
     <string name="verify_omemo_keys">Xác minh các mã khoá OMEMO</string>
     <string name="show_inactive_devices">Hiện không hoạt động</string>
     <string name="hide_inactive_devices">Ẩn không hoạt động</string>
-    <string name="distrust_omemo_key">Huỷ tin tưởng thiết bị</string>
-    <string name="distrust_omemo_key_text">Bạn có chắc bạn muốn bỏ xác minh thiết bị này không?\nThiết bị này và các tin nhắn từ nỏ sẽ được đánh dấu là \"Chưa tin tưởng\".</string>
     <plurals name="seconds">
         <item quantity="other">%d giây</item>
     </plurals>
@@ -653,7 +638,6 @@
     <string name="pref_incoming_call_notification_settings">Cài đặt thông báo cuộc gọi đến</string>
     <string name="pref_more_notification_settings_summary">Sự quan trọng, âm thanh, rung</string>
     <string name="video_compression_channel_name">Nén video</string>
-    <string name="view_media">Xem phương tiện</string>
     <string name="group_chat_members">Thành viên</string>
     <string name="media_browser">Trình duyệt phương tiện</string>
     <string name="security_violation_not_attaching_file">Tệp đã bị bỏ vì vi phạm bảo mật.</string>
@@ -737,7 +721,6 @@
     <string name="channel_already_exists">Kênh này đã tồn tại</string>
     <string name="joined_an_existing_channel">Bạn đã tham gia một kênh đang tồn tại</string>
     <string name="unable_to_set_channel_configuration">Không thể lưu thiết lập kênh</string>
-    <string name="manage_permission">Quản lý đặc quyền</string>
     <string name="search_participants">Tìm kiếm thành viên</string>
     <string name="file_too_large">Tệp quá lớn</string>
     <string name="attach">Đính kèm</string>

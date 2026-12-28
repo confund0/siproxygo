@@ -31,7 +31,7 @@ public class OmemoHandlerTest {
     private static final String TWO =
             "[{\"id\":7,\"fingerprint\":\"aabbccdd 00112233\",\"trust\":\"verified\",\"active\":true},"
                     + "{\"id\":9,\"fingerprint\":\"ffeeddcc 44556677\",\"trust\":\"undecided\","
-                    + "\"active\":false}]";
+                    + "\"active\":false,\"label\":\"Gajim on laptop\"}]";
 
     private Rig rig;
 
@@ -51,9 +51,11 @@ public class OmemoHandlerTest {
         final var devices = omemo().devices(BOB);
         assertEquals(2, devices.size());
         assertEquals(
-                new OmemoHandler.Device(7, "05aabbccdd00112233", "verified", true), devices.get(7));
+                new OmemoHandler.Device(7, "05aabbccdd00112233", "verified", true, ""),
+                devices.get(7));
         assertEquals(
-                new OmemoHandler.Device(9, "05ffeeddcc44556677", "undecided", false),
+                new OmemoHandler.Device(
+                        9, "05ffeeddcc44556677", "undecided", false, "Gajim on laptop"),
                 devices.get(9));
     }
 
@@ -80,16 +82,27 @@ public class OmemoHandlerTest {
         assertEquals("undecided", omemo().devices(BOB).get(9).trust());
         rig.emit("result", "{\"id\":\"req-" + from + "\",\"op\":\"SetTrust\"}");
         assertEquals("trusted", omemo().devices(BOB).get(9).trust());
+        assertEquals("Gajim on laptop", omemo().devices(BOB).get(9).label());
         assertTrue(rig.account.getAxolotlService().getFingerprintTrust("05ffeeddcc44556677").isTrusted());
     }
 
     @Test
-    public void distrustSetsUntrusted() throws Exception {
+    public void offAndVerifiedChoicesSendTheirWords() throws Exception {
         rig.emit("devices", "{\"jid\":\"bob@example.org\",\"devices\":" + TWO + "}");
         final int from = rig.glue().calls.size();
-        rig.account.getAxolotlService().distrustFingerprint("05aabbccdd00112233");
+        final var service = rig.account.getAxolotlService();
+        service.setFingerprintTrust(
+                "05aabbccdd00112233",
+                FingerprintStatus.of(FingerprintStatus.Trust.UNTRUSTED, true));
+        service.setFingerprintTrust(
+                "05ffeeddcc44556677",
+                FingerprintStatus.of(FingerprintStatus.Trust.VERIFIED, true));
         rig.drain();
-        assertEquals(List.of("setTrust bob@example.org 7 untrusted"), rig.callsAfter(from));
+        assertEquals(
+                List.of(
+                        "setTrust bob@example.org 7 untrusted",
+                        "setTrust bob@example.org 9 verified"),
+                rig.callsAfter(from));
     }
 
     @Test

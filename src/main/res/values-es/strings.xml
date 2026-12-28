@@ -184,9 +184,6 @@
     <string name="openpgp_messages_found">Encontrado un nuevo mensaje cifrado con OpenPGP</string>
     <string name="openpgp_key_id">Identificador de la clave OpenPGP</string>
     <string name="omemo_fingerprint">Huella digital OMEMO</string>
-    <string name="omemo_fingerprint_x509">Huella digital v\\OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Huella digital OMEMO (origen del mensaje)</string>
-    <string name="omemo_fingerprint_x509_selected_message">Huella digital v\\OMEMO (origen del mensaje)</string>
     <string name="trust_omemo_fingerprints">Huellas digitales OMEMO de confianza</string>
     <string name="fetching_keys">Descargando claves…</string>
     <string name="done">Hecho</string>
@@ -331,11 +328,7 @@
     <string name="perform_action_with">Realizar acción con</string>
     <string name="outcast">Rechazado</string>
     <string name="member">Miembro</string>
-    <string name="remove_from_room">Expulsar de la conversación</string>
-    <string name="remove_from_channel">Eliminar del canal</string>
-    <string name="could_not_change_affiliation">No se puede cambiar la afiliación de %s</string>
     <string name="ban_now">Prohibir ahora</string>
-    <string name="could_not_change_role">No se puede cambiar el rol de %s</string>
     <string name="members_only">Privada, solo miembros</string>
     <string name="you_are_not_participating">No estás participando</string>
     <string name="modified_conference_options">¡Modificadas las opciones de la conversación!</string>
@@ -404,9 +397,6 @@
     <string name="pref_presence_settings">Disponibilidad</string>
     <string name="pref_away_when_screen_off">Ausente cuando el dispositivo esté bloqueado</string>
     <string name="pref_away_when_screen_off_summary">Mostrar como Ausente cuando el dispositivo esté bloqueado</string>
-    <string name="pref_show_connection_options">Nombre del host y puerto</string>
-    <string name="pref_show_connection_options_summary">Mostrar la configuración de conexión extendida al configurar una cuenta</string>
-    <string name="hostname_example">xmpp.ejemplo.com</string>
     <string name="mam_prefs">Preferencias de archivado</string>
     <string name="server_side_mam_prefs">Preferencias de archivado en servidor</string>
     <string name="fetching_mam_prefs">Recuperando la configuración del archivo. Espere por favor…</string>
@@ -417,11 +407,9 @@
     <string name="action_renew_certificate">Renovar certificado</string>
     <string name="error_fetching_omemo_key">¡Error buscando clave OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">¡Clave OMEMO con certificado verificada!</string>
-    <string name="pref_connection_options">Conexión</string>
     <string name="account_settings_hostname">Hostname</string>
     <string name="account_settings_port">Puerto</string>
     <string name="not_a_valid_port">Éste no es un número de puerto válido</string>
-    <string name="not_valid_hostname">Éste no es un hostame válido</string>
     <string name="connected_accounts">%1$d de %2$d cuentas conectadas</string>
     <plurals name="x_messages">
         <item quantity="one">%d mensaje</item>
@@ -515,7 +503,6 @@
     <string name="data_saver_enabled_explained">Tu sistema operativo está restringiendo a %1$s el acceso a Internet cuando está en segundo plano. Para recibir notificaciones de nuevos mensajes deberías permitir a %1$s un acceso sin restricciones cuando la “optimización de datos” está habilitada.\n%1$s se esforzará igualmente en ahorrar datos cuando sea posible.</string>
     <string name="device_does_not_support_data_saver">Su dispositivo no admite la desactivación de la optimización de datos para %1$s.</string>
     <string name="error_unable_to_create_temporary_file">No se ha podido crear el archivo temporal </string>
-    <string name="this_device_has_been_verified">Este dispositivo ha sido verificado</string>
     <string name="copy_fingerprint">Copiar huella digital</string>
     <string name="all_omemo_keys_have_been_verified">Has verificado todas las huellas digitales OMEMO en tu posesión</string>
     <string name="verified_fingerprints">Huellas digitales verificadas</string>
@@ -537,8 +524,6 @@
     <string name="verify_omemo_keys">Verificar claves OMEMO</string>
     <string name="show_inactive_devices">Mostrar inactivos</string>
     <string name="hide_inactive_devices">Ocultar inactivos</string>
-    <string name="distrust_omemo_key">Desconfiar de este dispositivo</string>
-    <string name="distrust_omemo_key_text">¿Estás seguro de que quieres eliminar la verificación de este dispositivo?\nEste dispositivo y los mensajes que lleguen desde allí serán marcados como \"No confiables\". </string>
     <plurals name="seconds">
         <item quantity="one">%d segundo</item>
         <item quantity="many">%d segundos</item>
@@ -676,7 +661,6 @@
     <string name="pref_incoming_call_notification_settings">Configuración de notificaciones de llamadas</string>
     <string name="pref_more_notification_settings_summary">Importancia, Sonido, Vibración</string>
     <string name="video_compression_channel_name">Compresión de video</string>
-    <string name="view_media">Ver galería</string>
     <string name="group_chat_members">Participantes</string>
     <string name="media_browser">Galería</string>
     <string name="security_violation_not_attaching_file">El archivo se omitió debido a una violación de seguridad.</string>
@@ -760,7 +744,6 @@
     <string name="channel_already_exists">Esta canal ya existe</string>
     <string name="joined_an_existing_channel">Te has unido a un canal existente</string>
     <string name="unable_to_set_channel_configuration">No se ha podido guardar la configuración del canal</string>
-    <string name="manage_permission">Gestionar privilegios</string>
     <string name="search_participants">Buscar participantes</string>
     <string name="file_too_large">Archivo demasiado grande</string>
     <string name="attach">Adjuntar</string>
@@ -913,8 +896,6 @@
     <string name="pref_category_engagement_notifications">Notificaciones de participación</string>
     <string name="pref_category_application">Solicitud</string>
     <string name="pref_category_interaction">Interacción</string>
-    <string name="pref_connection_summary">Nombre del host y puerto, Tor</string>
-    <string name="pref_connection_summary_w_cd">Nombre de host y puerto, Tor, detección de canales</string>
     <string name="pref_summary_security">Cifrado E2E, confianza ciega antes de la verificación, detección de MITM</string>
     <string name="pref_up_long_summary">Al actuar como un Distribuidor de UnifiedPush la conexión XMPP persistente, fiable y de bajo consumo de batería se utilizará para despertar a otras aplicaciones compatibles con UnifiedPush como Tusky, Ltt.rs, FluffyChat y más.</string>
     <string name="send_encrypted_message">Enviar mensaje cifrado</string>
@@ -1050,12 +1031,6 @@
     <string name="server_info_stanzas_rx_tx_push">Estanzas (rx/tx/push)</string>
     <string name="share_invitation">Compartir invitación</string>
     <string name="account_status_airplane_mode">Modo avión</string>
-    <string name="give_membership">Otorgar membresía</string>
-    <string name="remove_membership">Quitar membresía</string>
-    <string name="make_admin">Hacer admin</string>
-    <string name="dismiss_as_admin">Quitar rol de admin</string>
-    <string name="make_owner">Hacer propietario</string>
-    <string name="dismiss_as_owner">Quitar rol de propietario</string>
     <string name="account_status_regis_invalid_captcha">CAPTCHA inválido</string>
     <string name="backup_and_restore">Respaldo y Restauración</string>
     <string name="pref_import_backup_summary">Selecciona un archivo de respaldo para restaurar tus datos</string>

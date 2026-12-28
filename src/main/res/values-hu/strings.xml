@@ -180,7 +180,6 @@
     <string name="openpgp_messages_found">Új OpenPGP titkosítású üzenetek találhatók</string>
     <string name="openpgp_key_id">OpenPGP kulcsazonosító</string>
     <string name="omemo_fingerprint">OMEMO ujjlenyomat</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO ujjlenyomat</string>
     <string name="trust_omemo_fingerprints">Megbízás az OMEMO ujjlenyomatokban</string>
     <string name="fetching_keys">Kulcsok lekérése…</string>
     <string name="done">Kész</string>
@@ -317,11 +316,7 @@
     <string name="perform_action_with">Művelet végrehajtása ezzel</string>
     <string name="outcast">Kiközösített</string>
     <string name="member">Tag</string>
-    <string name="remove_from_room">Eltávolítás a csoportos csevegésből</string>
-    <string name="remove_from_channel">Eltávolítás a csatornából</string>
-    <string name="could_not_change_affiliation">Nem sikerült %s hovatartozását megváltoztatni</string>
     <string name="ban_now">Kitiltás most</string>
-    <string name="could_not_change_role">Nem sikerült %s szerepét megváltoztatni</string>
     <string name="members_only">Személyes, csak tagoknak</string>
     <string name="you_are_not_participating">Ön nem résztvevő</string>
     <string name="modified_conference_options">Csoportos csevegés beállításai módosítva!</string>
@@ -386,9 +381,6 @@
     <string name="pref_presence_settings">Elérhetőség</string>
     <string name="pref_away_when_screen_off">Távol, ha az eszköz le van zárva</string>
     <string name="pref_away_when_screen_off_summary">Mutasson „Távoli”-ként, ha az eszköz le van zárva</string>
-    <string name="pref_show_connection_options">Gépnév és port</string>
-    <string name="pref_show_connection_options_summary">Gépnév és port beállításainak megjelenítése egy fiók beállításakor</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">Archiválási beállítások</string>
     <string name="server_side_mam_prefs">Kiszolgáló oldali archiválási beállítások</string>
     <string name="fetching_mam_prefs">Archiválási beállítások lekérése. Kérem várjon…</string>
@@ -399,11 +391,9 @@
     <string name="action_renew_certificate">Tanúsítvány megújítása</string>
     <string name="error_fetching_omemo_key">Hiba történt az OMEMO kulcs lekérésekor!</string>
     <string name="verified_omemo_key_with_certificate">Ellenőrzött OMEMO kulcs tanúsítvánnyal!</string>
-    <string name="pref_connection_options">Kapcsolat</string>
     <string name="account_settings_hostname">Gépnév</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">Ez nem érvényes portszám</string>
-    <string name="not_valid_hostname">Ez nem érvényes gépnév</string>
     <string name="connected_accounts">%1$d/%2$d fiók kapcsolódott</string>
     <plurals name="x_messages">
         <item quantity="one">%d üzenet</item>
@@ -484,7 +474,6 @@
     <string name="error_message">Hibaüzenet</string>
     <string name="data_saver_enabled">Adatsporolás engedélyezve</string>
     <string name="error_unable_to_create_temporary_file">Nem sikerült létrehozni átmeneti fájlt</string>
-    <string name="this_device_has_been_verified">Ez a készülék ellenőrizve lett</string>
     <string name="copy_fingerprint">Ujjlenyomat másolása</string>
     <string name="verified_fingerprints">Ellenőrzött ujjlenyomatok</string>
     <string name="use_camera_icon_to_scan_barcode">Használja a kamerát egy partner vonalkódjának beolvasásához</string>
@@ -502,7 +491,6 @@
     <string name="verify_omemo_keys">OMEMO kulcsok ellenőrzése</string>
     <string name="show_inactive_devices">Inaktívak megjelenítése</string>
     <string name="hide_inactive_devices">Inaktívak elrejtése</string>
-    <string name="distrust_omemo_key">Ne bízzon meg az eszközben</string>
     <plurals name="seconds">
         <item quantity="one">%d másodperc</item>
         <item quantity="other">%d másodperc</item>
@@ -628,7 +616,6 @@
     <string name="pref_incoming_call_notification_settings">Bejövő hívások értesítésnek beállításai</string>
     <string name="pref_more_notification_settings_summary">Fontosság, hang, rezgés</string>
     <string name="video_compression_channel_name">Videó tömörítése</string>
-    <string name="view_media">Média megtekintése</string>
     <string name="group_chat_members">Résztvevők</string>
     <string name="media_browser">Médiaböngésző</string>
     <string name="security_violation_not_attaching_file">A fájl ki lett hagyva a biztonság megsértése miatt.</string>
@@ -712,7 +699,6 @@
     <string name="channel_already_exists">Ez a csatorna már létezik</string>
     <string name="joined_an_existing_channel">Csatlakozott egy meglévő csatornához</string>
     <string name="unable_to_set_channel_configuration">Nem sikerült elmenteni a csatorna beállításait</string>
-    <string name="manage_permission">Jogosultságok kezelése</string>
     <string name="search_participants">Résztvevők keresése</string>
     <string name="file_too_large">A fájl túl nagy</string>
     <string name="attach">Csatolás</string>
@@ -813,7 +799,6 @@
     <string name="magic_create_text">A conversations.im oldalon talál egy útmutatót a fiók létrehozásához.\nHa a conversations.im-et választja kiszolgálóként, akkor más kiszolgálóként felhasználóival is kommunikálhat, ha megadja nekik a teljes XMPP-címét.</string>
     <string name="device_does_not_support_data_saver">Az Ön készüléke nem támogatja az Adatkímélő kikapcsolását %1$s esetében.</string>
     <string name="verifying_omemo_keys_trusted_source_account">Ön most fogja ellenőrizni a saját fiókjának OMEMO kulcsait. Ez csak akkor biztonságos, ha megbízható forrásból származó linket követett és ha maga tette azt közzé.</string>
-    <string name="distrust_omemo_key_text">Biztos, hogy el akarja távolítani az eszköz hitelesítését?\nEz az eszköz és az általa küldött üzenetek nem megbízható jelölést kapnak.</string>
     <string name="corresponding_chats_closed">A megfelelő beszélgetések archiválva.</string>
     <string name="foreground_service_channel_description">Ez az értesítési kategória egy állandó értesítés megjelenítésére szolgál, hogy %1$s fut továbbra is.</string>
     <string name="outdated_backup_file_format">Ön egy elavult biztonsági mentési fájlformátumot próbál importálni</string>
@@ -869,7 +854,6 @@
     <string name="detect_mim_summary">A csatorna összekapcsolás képes felismerni néhány machine-in-the-middle támadást</string>
     <string name="pref_category_server_connection">Szerver kapcsolat</string>
     <string name="pref_category_operating_system">Operációs rendszer</string>
-    <string name="pref_connection_summary">Hostnév és port, Tor</string>
     <plurals name="n_missed_calls_from_m_contacts">
         <item quantity="one">%1$d nem fogadott hívás %2$d partnertől</item>
         <item quantity="other">%1$d nem fogadott hívás %2$d partnertől</item>
@@ -902,7 +886,6 @@
     <string name="pref_create_backup_one_off_summary">Egyszeri biztonsági mentés létrehozása</string>
     <string name="unsupported_operation">Nem támogatott művelet</string>
     <string name="call_is_using_earpiece">A hívás a fülhallgatót használja.</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO ujjlenyomat (üzenet eredete)</string>
     <string name="pref_dynamic_colors">Dinamikus színek</string>
     <string name="pref_dynamic_colors_summary">Rendszerszínek (Material You)</string>
     <string name="no_microphone_permission">%1$s hozzáférése a mikrofonhoz</string>
@@ -924,7 +907,6 @@
     <string name="report_spam">Spam jelentése</string>
     <string name="pref_category_e2ee">Végponttól-végpontig titkosítás</string>
     <string name="pref_privacy_summary">Írás, olvasás és elérhetőség kijelzése</string>
-    <string name="pref_connection_summary_w_cd">Hostnév és port, Tor, Channel Discovery</string>
     <string name="pref_keyboard_options">Billentyűzet</string>
     <string name="pref_category_engagement_notifications">Interakciós értesítések</string>
     <string name="pref_category_application">Alkalmazás</string>
@@ -954,7 +936,6 @@
     <string name="backup_started_message">A biztonsági mentés elindult. A mentés befejezése után értesítést fog kapni.</string>
     <string name="pref_backup_summary">Egyszeri, ismétlődő ütemezés létrehozása</string>
     <string name="pref_fullscreen_notification_summary">Engedélyezze, hogy ez az alkalmazás a bejövő hívásokról teljes képernyős értesítéseket jelenítse meg amikor a készülék le van zárva.</string>
-    <string name="omemo_fingerprint_x509_selected_message">vOMEMO ujjlenyomat (üzenet eredete)</string>
     <string name="request_presence_updates">Először kérjen a partnertől jelenlétfrissítéseket.\n\n<small>Ez alapján határozzuk meg, hogy a partnere milyen csevegőalkalmazást használ.</small>.</string>
     <string name="without_mutual_presence_updates"><b>Figyelem:</b> Ha kölcsönös jelenlétfrissítések nélküli küldi ezt el, akkor az váratlan problémákat okozhat.\n\n<small>Menjen a „Partner részletei” menüpontba, hogy ellenőrizze a jelenlétfrissítéseket.</small></string>
     <string name="all_omemo_keys_have_been_verified">Az összes birtokában lévő OMEMO-kulcs ellenőrizve</string>

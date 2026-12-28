@@ -401,11 +401,15 @@ public class RoomHandlerTest {
                 "kicked",
                 "\"codes\":[307,110],\"actor\":\"mod\",\"reason\":\"spam\"",
                 MucOptions.Error.KICKED);
+        assertEquals("mod", muc().getLeftActor());
+        assertEquals("spam", muc().getLeftReason());
     }
 
     @Test
     public void roomLeftBanned() throws Exception {
         assertLeft("banned", "\"codes\":[301,110]", MucOptions.Error.BANNED);
+        assertEquals("", muc().getLeftActor());
+        assertEquals("", muc().getLeftReason());
     }
 
     @Test

@@ -53,7 +53,6 @@ public class AppSettings {
     public static final String NOTIFICATION_HEADS_UP = "notification_headsup";
     public static final String NOTIFICATION_VIBRATE = "vibrate_on_notification";
     public static final String NOTIFICATION_LED = "led";
-    public static final String SHOW_CONNECTION_OPTIONS = "show_connection_options";
     public static final String USE_RELAYS = "use_relays";
     public static final String SEND_CRASH_REPORTS = "send_crash_reports";
     public static final String COLORFUL_CHAT_BUBBLES = "use_green_background";
@@ -276,11 +275,6 @@ public class AppSettings {
 
     public boolean isEntityTime() {
         return getBooleanPreference(ENTITY_TIME, R.bool.entity_time);
-    }
-
-    public boolean isExtendedConnectionOptions() {
-        return getBooleanPreference(
-                        AppSettings.SHOW_CONNECTION_OPTIONS, R.bool.show_connection_options);
     }
 
     public boolean isAcceptInvitesFromStrangers() {

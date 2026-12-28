@@ -179,9 +179,6 @@
     <string name="openpgp_messages_found">Nalezeny nové OpenPGP šifrované zprávy</string>
     <string name="openpgp_key_id">OpenPGP ID klíče</string>
     <string name="omemo_fingerprint">OMEMO otisk</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO otisk</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO otisk (původce zprávy)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO otisk (původce zprávy)</string>
     <string name="trust_omemo_fingerprints">Věřit OMEMO otiskům</string>
     <string name="fetching_keys">Získávání klíčů…</string>
     <string name="done">Hotovo</string>
@@ -325,11 +322,7 @@
     <string name="perform_action_with">Provést akci s</string>
     <string name="outcast">Vyloučený</string>
     <string name="member">Člen</string>
-    <string name="remove_from_room">Odebrat ze skupinového chatu</string>
-    <string name="remove_from_channel">Odebrat z kanálu</string>
-    <string name="could_not_change_affiliation">Nelze změnit připojení uživatele %s</string>
     <string name="ban_now">Vypovědět</string>
-    <string name="could_not_change_role">Nelze změnit roli uživatele %s</string>
     <string name="members_only">Soukromé, pouze pro členy</string>
     <string name="you_are_not_participating">Neúčastníte se</string>
     <string name="modified_conference_options">Nastavení skupinového chatu změněno!</string>
@@ -396,9 +389,6 @@
     <string name="pref_presence_settings">Dostupnost</string>
     <string name="pref_away_when_screen_off">Pryč při uzamčení zařízení</string>
     <string name="pref_away_when_screen_off_summary">Při uzamčeném zařízení nastaví váš stav na \"pryč\"</string>
-    <string name="pref_show_connection_options">Jméno hostitele a port</string>
-    <string name="pref_show_connection_options_summary">Zobrazit rozšířené možnosti připojení při nastavování účtu</string>
-    <string name="hostname_example">xmpp.server.cz</string>
     <string name="mam_prefs">Nastavení archivace</string>
     <string name="server_side_mam_prefs">Nastavení archivace na serveru</string>
     <string name="fetching_mam_prefs">Získávání nastavení archivace. Chvíli strpení…</string>
@@ -408,11 +398,9 @@
     <string name="action_renew_certificate">Obnovit certifikát</string>
     <string name="error_fetching_omemo_key">Chyba získání OMEMO klíče!</string>
     <string name="verified_omemo_key_with_certificate">OMEMO klíč ověřen certifikátem!</string>
-    <string name="pref_connection_options">Připojení</string>
     <string name="account_settings_hostname">Hostname</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">Toto není platné číslo portu</string>
-    <string name="not_valid_hostname">Toto není platné hostname</string>
     <string name="connected_accounts">%1$d z %2$d účtů připojeno</string>
     <plurals name="x_messages">
         <item quantity="one">%d zpráva</item>
@@ -508,7 +496,6 @@
     <string name="data_saver_enabled_explained">Váš operační systém zabraňuje aplikaci %1$s v přístupu na Internet, pokud tato běží na pozadí. Pro příjem upozornění na nové zprávy musíte %1$s povolit neomezený přístup při zapnuté úspoře dat.\n%1$s se bude i přesto snažit omezovat přenos dat.</string>
     <string name="device_does_not_support_data_saver">Tento přístroj nepodporuje vypnutí úspory dat pro aplikaci %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Nebylo možné vytvořit dočasný soubor</string>
-    <string name="this_device_has_been_verified">Tento přístroj byl ověřen</string>
     <string name="copy_fingerprint">Kopírovat identifikátor</string>
     <string name="all_omemo_keys_have_been_verified">Oveřil(a) jste všechny OMEMO klíče, které vlastníte</string>
     <string name="verified_fingerprints">Ověřené otisky</string>
@@ -527,8 +514,6 @@
     <string name="verify_omemo_keys">Ověřit OMEMO klíče</string>
     <string name="show_inactive_devices">Zobrazit neaktivní</string>
     <string name="hide_inactive_devices">Skrýt neaktivní</string>
-    <string name="distrust_omemo_key">Odebrat z důvěryhodných</string>
-    <string name="distrust_omemo_key_text">Jste si jisti, že chcete odebrat ověření tomuto zařízení?\nZařízení a příchozí zprávy z něj budou označeny jako \"Nedůvěryhodné\".</string>
     <plurals name="seconds">
         <item quantity="one">%d vteřina</item>
         <item quantity="few">%d vteřiny</item>
@@ -668,7 +653,6 @@
     <string name="pref_incoming_call_notification_settings">Nastavení upozornění na příchozí hovory</string>
     <string name="pref_more_notification_settings_summary">Důležitost, Zvuk, Vibrace</string>
     <string name="video_compression_channel_name">Komprese videa</string>
-    <string name="view_media">Zobrazit média</string>
     <string name="group_chat_members">Účastníci</string>
     <string name="media_browser">Prohlížeč médií</string>
     <string name="security_violation_not_attaching_file">Soubor byl vynechán kvůli porušení bezpečnosti.</string>
@@ -748,7 +732,6 @@
     <string name="channel_already_exists">Tento kanál již existuje</string>
     <string name="joined_an_existing_channel">Připojil(a) jste se k existujícímu kanálu</string>
     <string name="unable_to_set_channel_configuration">Nebylo možné uložit nastavení kanálu</string>
-    <string name="manage_permission">Spravovat oprávnění</string>
     <string name="search_participants">Hledat účastníky</string>
     <string name="file_too_large">Soubor je příliš velký</string>
     <string name="attach">Přiložit</string>
@@ -943,8 +926,6 @@
     <string name="title_undo_swipe_out_chat">Chat archivován</string>
     <string name="invalid_user_input">Neplatný uživatelský vstup</string>
     <string name="call_integration_not_available">Integrace hovorů není k dispozici!</string>
-    <string name="pref_connection_summary_w_cd">Název hostitele a port, Tor, objevování kanálů</string>
-    <string name="pref_connection_summary">Název hostitele a port, Tor</string>
     <string name="pref_backup_summary">Vytvořit jednorázově, naplánovat pravidelné zálohy</string>
     <string name="pref_up_long_summary">Pokud je funkce distribuce UnifiedPush povolena, spolehlivé a na baterii nenáročné XMPP spojení bude využíváno k probouzení jiných aplikací kompatibilních s UnifiedPush, jako jsou např. Tusky, Ltt.rs, FluffyChat a další.</string>
     <string name="pref_category_application">Aplikace</string>

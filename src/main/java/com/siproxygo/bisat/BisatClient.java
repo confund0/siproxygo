@@ -172,6 +172,16 @@ public final class BisatClient implements GoGlue, mobile.Listener {
     }
 
     @Override
+    public String setRoomAvatar(final String room, final String path, final String mediaType) {
+        return client.setRoomAvatar(room, path, mediaType);
+    }
+
+    @Override
+    public String deleteRoomAvatar(final String room) {
+        return client.deleteRoomAvatar(room);
+    }
+
+    @Override
     public String avatarMetadata(final String jid) {
         return client.avatarMetadata(jid);
     }
@@ -262,6 +272,11 @@ public final class BisatClient implements GoGlue, mobile.Listener {
     public String setRole(
             final String room, final String nick, final String role, final String reason) {
         return client.setRole(room, nick, role, reason);
+    }
+
+    @Override
+    public String requestVoice(final String room) {
+        return client.requestVoice(room);
     }
 
     @Override

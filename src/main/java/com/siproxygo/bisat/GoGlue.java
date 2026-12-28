@@ -60,6 +60,10 @@ public interface GoGlue {
 
     String deleteAvatar();
 
+    String setRoomAvatar(String room, String path, String mediaType);
+
+    String deleteRoomAvatar(String room);
+
     String avatarMetadata(String jid);
 
     void cancel(String reqId);
@@ -95,6 +99,8 @@ public interface GoGlue {
     String directInvite(String room, String to, String password, String reason);
 
     String setRole(String room, String nick, String role, String reason);
+
+    String requestVoice(String room);
 
     String moderateMessage(String room, String target, String reason);
 

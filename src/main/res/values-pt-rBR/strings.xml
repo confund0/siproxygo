@@ -180,9 +180,6 @@
     <string name="openpgp_messages_found">Foram encontradas novas mensagens criptografadas via OpenPGP</string>
     <string name="openpgp_key_id">ID da chave OpenPGP</string>
     <string name="omemo_fingerprint">Impressão digital OMEMO</string>
-    <string name="omemo_fingerprint_x509">Impressão digital v\\OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Impressão digital OMEMO (origem da mensagem)</string>
-    <string name="omemo_fingerprint_x509_selected_message">Impressão digital v/OMEMO (origem da mensagem)</string>
     <string name="trust_omemo_fingerprints">Confiar impressões digitais OMEMO</string>
     <string name="fetching_keys">Buscando as chaves…</string>
     <string name="done">Pronto</string>
@@ -327,11 +324,7 @@
     <string name="perform_action_with">Realizar a ação com</string>
     <string name="outcast">Excluído</string>
     <string name="member">Membro</string>
-    <string name="remove_from_room">Remover do grupo</string>
-    <string name="remove_from_channel">Remover do canal</string>
-    <string name="could_not_change_affiliation">Não foi possível alterar a filiação de %s</string>
     <string name="ban_now">Banir agora</string>
-    <string name="could_not_change_role">Não foi possível alterar o cargo de %s</string>
     <string name="members_only">Privado, somente para membros</string>
     <string name="you_are_not_participating">Você não está participando</string>
     <string name="modified_conference_options">As opções do grupo foram modificadas!</string>
@@ -400,9 +393,6 @@
     <string name="pref_presence_settings">Disponibilidade</string>
     <string name="pref_away_when_screen_off">\"Afastado\" no bloqueio</string>
     <string name="pref_away_when_screen_off_summary">Mostrar como Afastado quando o dispositivo estiver bloqueado</string>
-    <string name="pref_show_connection_options">Servidor e porta</string>
-    <string name="pref_show_connection_options_summary">Mostrar configurações de conexão estendidas ao configurar uma conta</string>
-    <string name="hostname_example">xmpp.exemplo.com</string>
     <string name="mam_prefs">Preferências de arquivamento</string>
     <string name="server_side_mam_prefs">Preferências de arquivamento no servidor</string>
     <string name="fetching_mam_prefs">Buscando as preferências de arquivamento. Aguarde…</string>
@@ -413,11 +403,9 @@
     <string name="action_renew_certificate">Renovar certificado</string>
     <string name="error_fetching_omemo_key">Ocorreu um erro ao buscar a chave OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">A chave OMEMO foi verificada com o certificado!</string>
-    <string name="pref_connection_options">Conexão</string>
     <string name="account_settings_hostname">Nome do servidor</string>
     <string name="account_settings_port">Porta</string>
     <string name="not_a_valid_port">Isto não é um número de porta válido</string>
-    <string name="not_valid_hostname">Isto não é um nome de servidor válido</string>
     <string name="connected_accounts">%1$d contas conectadas das %2$d</string>
     <plurals name="x_messages">
         <item quantity="one">%d mensagem</item>
@@ -509,7 +497,6 @@
     <string name="data_saver_enabled_explained">O seu sistema operacional está limitando o acesso à internet do %1$s, quando ele está em segundo plano. Para receber notificações de novas mensagens você deve permitir que o %1$s tenha acesso irrestrito quando a economia de dados estiver ativada.\nO %1$s se esforçará para economizar dados sempre que possível.</string>
     <string name="device_does_not_support_data_saver">O seu dispositivo não permite que a economia de dados seja desativada para o %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Não foi possível criar arquivo temporário</string>
-    <string name="this_device_has_been_verified">Este dispositivo foi verificado</string>
     <string name="copy_fingerprint">Copiar impressão digital</string>
     <string name="all_omemo_keys_have_been_verified">Você verificou todas as chaves OMEMO em sua posse</string>
     <string name="verified_fingerprints">Impressões digitais verificadas</string>
@@ -531,8 +518,6 @@
     <string name="verify_omemo_keys">Verificar chaves OMEMO</string>
     <string name="show_inactive_devices">Mostrar inativos</string>
     <string name="hide_inactive_devices">Ocultar inativos</string>
-    <string name="distrust_omemo_key">Desconfiar o dispositivo</string>
-    <string name="distrust_omemo_key_text">Tem certeza que deseja remover a verificação deste dispositivo?\nEste dispositivo e as mensagens vindo dele serão marcadas como \"não confiadas\".</string>
     <plurals name="seconds">
         <item quantity="one">%d segundo</item>
         <item quantity="many">%d de segundos</item>
@@ -669,7 +654,6 @@
     <string name="pref_incoming_call_notification_settings">Configurações das notificações de chamadas recebidas</string>
     <string name="pref_more_notification_settings_summary">Importância, som, vibração</string>
     <string name="video_compression_channel_name">Compressão de vídeo</string>
-    <string name="view_media">Visualizar mídia</string>
     <string name="group_chat_members">Participantes</string>
     <string name="media_browser">Navegador de mídia</string>
     <string name="security_violation_not_attaching_file">Arquivo omitido devido à uma violação de segurança.</string>
@@ -753,7 +737,6 @@
     <string name="channel_already_exists">Este canal já existe</string>
     <string name="joined_an_existing_channel">Você entrou em um canal existente</string>
     <string name="unable_to_set_channel_configuration">Não foi possível salvar a configuração do canal</string>
-    <string name="manage_permission">Gerenciar privilégios</string>
     <string name="search_participants">Pesquisar participantes</string>
     <string name="file_too_large">Arquivo muito grande</string>
     <string name="attach">Anexar</string>
@@ -955,8 +938,6 @@
     <string name="detect_mim">Exigir vínculo do canal</string>
     <string name="detect_mim_summary">A vinculação de canal pode detectar alguns ataques de máquina-no-meio</string>
     <string name="pref_privacy_summary">Indicadores de digitação, visto por último, relays P2P</string>
-    <string name="pref_connection_summary">Nome do servidor e porta, Tor</string>
-    <string name="pref_connection_summary_w_cd">Nome do servidor e porta, Tor, descoberta de canais</string>
     <string name="pref_keyboard_options">Teclado</string>
     <string name="pref_category_engagement_notifications">Notificações de engajamento</string>
     <string name="pref_category_application">Aplicativo</string>
@@ -1040,12 +1021,6 @@
     <string name="qr_code_contains_link_text">Este código QR é para um site. Verifique o endereço abaixo antes de abri-lo em um navegador:</string>
     <string name="open_browser">Abrir navegador</string>
     <string name="muc_user_ban_explainer">O usuário não vai mais poder ver mensagens novas ou participar da conversa.</string>
-    <string name="give_membership">Dar status de membro</string>
-    <string name="remove_membership">Remover status de membro</string>
-    <string name="make_admin">Tornar admin</string>
-    <string name="dismiss_as_admin">Remover admin</string>
-    <string name="make_owner">Tornar dono</string>
-    <string name="dismiss_as_owner">Remover dono</string>
     <string name="pref_import_backup_summary">Selecione um arquivo de backup para restaurar seus dados</string>
     <string name="pref_category_backup_storage">Armazenamento</string>
     <string name="pref_entity_time_summary">Compartilhe o seu horário atual com os contatos para ver seus horários locais também.</string>

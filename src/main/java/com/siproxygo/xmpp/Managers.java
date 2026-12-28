@@ -31,7 +31,6 @@ import com.siproxygo.xmpp.manager.ReactionManager;
 import com.siproxygo.xmpp.manager.RosterManager;
 import com.siproxygo.xmpp.manager.ServerInfoManager;
 import com.siproxygo.xmpp.manager.StanzaIdManager;
-import com.siproxygo.xmpp.manager.VCardManager;
 
 public class Managers {
 
@@ -73,7 +72,6 @@ public class Managers {
                 .put(RosterManager.class, new RosterManager(context, connection))
                 .put(ServerInfoManager.class, new ServerInfoManager(context, connection))
                 .put(StanzaIdManager.class, new StanzaIdManager(context, connection))
-                .put(VCardManager.class, new VCardManager(context, connection))
                 .build();
     }
 }

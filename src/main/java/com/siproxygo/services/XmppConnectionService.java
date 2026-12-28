@@ -2710,7 +2710,22 @@ public class XmppConnectionService extends Service {
         final var future =
                 connection
                         .getManager(AvatarManager.class)
-                        .publishVCard(conversation.getAddress().asBareJid(), image);
+                        .publishRoomAvatar(conversation.getAddress().asBareJid(), image);
+        addRoomAvatarCallback(future, callback);
+    }
+
+    public void deleteMucAvatar(
+            final Conversation conversation, final OnAvatarPublication callback) {
+        final var connection = conversation.getAccount().getXmppConnection();
+        final var future =
+                connection
+                        .getManager(AvatarManager.class)
+                        .deleteRoomAvatar(conversation.getAddress().asBareJid());
+        addRoomAvatarCallback(future, callback);
+    }
+
+    private static void addRoomAvatarCallback(
+            final ListenableFuture<Void> future, final OnAvatarPublication callback) {
         Futures.addCallback(
                 future,
                 new FutureCallback<>() {
@@ -2721,9 +2736,14 @@ public class XmppConnectionService extends Service {
 
                     @Override
                     public void onFailure(@NonNull Throwable t) {
-                        Log.d(Config.LOGTAG, "could not publish MUC avatar", t);
+                        Log.d(Config.LOGTAG, "could not change MUC avatar", t);
+                        final boolean forbidden =
+                                t instanceof GlueException ge
+                                        && "forbidden".equals(ge.error().condition());
                         callback.onAvatarPublicationFailed(
-                                R.string.error_publish_avatar_server_reject);
+                                forbidden
+                                        ? R.string.only_the_owner_can_change_group_chat_avatar
+                                        : R.string.error_publish_avatar_server_reject);
                     }
                 },
                 MoreExecutors.directExecutor());

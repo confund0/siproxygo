@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <ScrollView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent">
+
+        <LinearLayout
+            android:id="@+id/details_main_layout"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/activity_horizontal_margin"
+                android:layout_marginTop="@dimen/activity_vertical_margin"
+                android:layout_marginRight="@dimen/activity_horizontal_margin"
+                android:layout_marginBottom="@dimen/activity_vertical_margin">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/card_padding_regular">
+
+                    <LinearLayout
+                        android:id="@+id/header_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentTop="true"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/details_avatar"
+                            android:layout_width="@dimen/contact_header_avatar_size"
+                            android:layout_height="@dimen/contact_header_avatar_size"
+                            android:scaleType="centerCrop"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearance.RoundedCornersMedium" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/details_contact_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/account_settings_example_jabber_id"
+                                android:textAppearance="?textAppearanceTitleLarge" />
+
+                            <TextView
+                                android:id="@+id/details_contact_nick"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?textAppearanceBodyMedium"
+                                android:visibility="gone"
+                                tools:text="nickname" />
+
+                            <TextView
+                                android:id="@+id/details_contact_xmpp_address"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4sp"
+                                android:text="@string/account_settings_example_jabber_id"
+                                android:textAppearance="?textAppearanceBodyMedium" />
+
+                            <TextView
+                                android:id="@+id/status_message"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4sp"
+                                android:textAppearance="?textAppearanceBodyMedium"
+                                tools:text="Hey there! I’m using Conversations" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/button_box"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/header_row"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/add_contact_button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="8dp"
+                            android:text="@string/add_contact" />
+
+                        <Button
+                            android:id="@+id/add_address_book"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="8dp"
+                            android:text="@string/save_to_contact"
+                            app:icon="@drawable/ic_contacts_24dp" />
+                    </LinearLayout>
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/tags"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/button_box"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="16sp"
+                        android:visibility="gone">
+
+                        <androidx.constraintlayout.helper.widget.Flow
+                            android:id="@+id/flow_widget"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            app:flow_horizontalBias="0"
+                            app:flow_horizontalGap="8sp"
+                            app:flow_horizontalStyle="packed"
+                            app:flow_verticalGap="4sp"
+                            app:flow_wrapMode="chain"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <LinearLayout
+                        android:id="@+id/status_message_subscription_box"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tags"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginTop="8sp"
+                        android:orientation="vertical">
+
+                        <CheckBox
+                            android:id="@+id/details_send_presence"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/send_presence_updates" />
+
+                        <CheckBox
+                            android:id="@+id/details_receive_presence"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/receive_presence_updates" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/details_account"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/status_message_subscription_box"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginTop="16sp"
+                        android:text="@string/using_account"
+                        android:textAppearance="?textAppearanceLabelMedium" />
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</layout>

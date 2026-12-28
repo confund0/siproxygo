@@ -180,8 +180,6 @@
     <string name="openpgp_messages_found">Nouveaux messages chiffrés avec OpenPGP détectés</string>
     <string name="openpgp_key_id">Identifiant de clé OpenPGP</string>
     <string name="omemo_fingerprint">Empreinte OMEMO</string>
-    <string name="omemo_fingerprint_x509">v\\Empreinte OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Empreinte OMEMO (origine du message)</string>
     <string name="trust_omemo_fingerprints">Faire confiance aux empreintes OMEMO</string>
     <string name="fetching_keys">Récupération des clés…</string>
     <string name="done">Terminé</string>
@@ -327,11 +325,7 @@
     <string name="perform_action_with">Faire une action avec</string>
     <string name="outcast">Banni·e</string>
     <string name="member">Membre</string>
-    <string name="remove_from_room">Supprimer du groupe</string>
-    <string name="remove_from_channel">Supprimer du salon</string>
-    <string name="could_not_change_affiliation">Impossible de changer l\'affiliation de %s</string>
     <string name="ban_now">Bannir immédiatement</string>
-    <string name="could_not_change_role">Impossible de changer le rôle de %s</string>
     <string name="members_only">Privé, membres uniquement</string>
     <string name="you_are_not_participating">Vous ne participez pas</string>
     <string name="modified_conference_options">Options du groupe modifiées !</string>
@@ -398,9 +392,6 @@
     <string name="pref_presence_settings">Disponibilité</string>
     <string name="pref_away_when_screen_off">Absent quand l\'appareil est verrouillé</string>
     <string name="pref_away_when_screen_off_summary">Afficher comme étant absent lorsque l\'appareil est verrouillé</string>
-    <string name="pref_show_connection_options">Nom d\'hôte et port</string>
-    <string name="pref_show_connection_options_summary">Montrer les paramètres étendus de connexion lors du paramétrage d\'un compte</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">Paramètres d\'archivage</string>
     <string name="server_side_mam_prefs">Paramètres d\'archivage du serveur</string>
     <string name="fetching_mam_prefs">Récupération des paramètres d\'archivage en cours…</string>
@@ -411,11 +402,9 @@
     <string name="action_renew_certificate">Renouveler le certificat</string>
     <string name="error_fetching_omemo_key">Erreur lors de la récupération de la clé OMEMO !</string>
     <string name="verified_omemo_key_with_certificate">Clé OMEMO vérifiée avec un certificat !</string>
-    <string name="pref_connection_options">Connexion</string>
     <string name="account_settings_hostname">Nom d\'hôte</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">Ce numéro de port n\'est pas valide</string>
-    <string name="not_valid_hostname">Ce nom d\'hôte n\'est pas valide</string>
     <string name="connected_accounts">%1$d compte(s) sur %2$d connecté(s)</string>
     <plurals name="x_messages">
         <item quantity="one">%d message</item>
@@ -507,7 +496,6 @@
     <string name="data_saver_enabled">Économiseur de données activé</string>
     <string name="device_does_not_support_data_saver">Votre appareil ne prend pas en charge la désactivation de l\'Économiseur de données pour %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Impossible de créer un fichier temporaire</string>
-    <string name="this_device_has_been_verified">Cet appareil a été vérifié</string>
     <string name="copy_fingerprint">Copier l\'empreinte</string>
     <string name="all_omemo_keys_have_been_verified">Vous avez vérifié toutes les clés OMEMO en votre possession</string>
     <string name="verified_fingerprints">Empreintes vérifiées</string>
@@ -528,8 +516,6 @@
     <string name="verify_omemo_keys">Vérifier les clés OMEMO</string>
     <string name="show_inactive_devices">Afficher les comptes inactifs</string>
     <string name="hide_inactive_devices">Cacher les comptes inactifs</string>
-    <string name="distrust_omemo_key">Ne plus faire confiance à cet appareil</string>
-    <string name="distrust_omemo_key_text">Êtes-vous sûr de vouloir retirer la vérification pour cet appareil ?\nCet appareil et les messages qui en proviennent seront marqués comme « indignes de confiance ».</string>
     <plurals name="seconds">
         <item quantity="one">%d seconde</item>
         <item quantity="many">%d secondes</item>
@@ -665,7 +651,6 @@
     <string name="pref_incoming_call_notification_settings">Paramètres de notification d\'appels entrants</string>
     <string name="pref_more_notification_settings_summary">Importance, Son, Vibration</string>
     <string name="video_compression_channel_name">Compression vidéo</string>
-    <string name="view_media">Voir les média</string>
     <string name="group_chat_members">Participant·es</string>
     <string name="media_browser">Navigateur de média</string>
     <string name="security_violation_not_attaching_file">Fichier omis en raison d\'une violation de sécurité.</string>
@@ -749,7 +734,6 @@
     <string name="channel_already_exists">Ce salon existe déjà</string>
     <string name="joined_an_existing_channel">Vous avez rejoint un salon existant</string>
     <string name="unable_to_set_channel_configuration">Impossible de sauvegarder la configuration du salon</string>
-    <string name="manage_permission">Gérer les privilèges</string>
     <string name="search_participants">Rechercher des participant·es</string>
     <string name="file_too_large">Fichier trop volumineux</string>
     <string name="attach">Joindre</string>
@@ -839,7 +823,6 @@
         <item quantity="many">%d appels manqués</item>
         <item quantity="other">%d appels manqués</item>
     </plurals>
-    <string name="omemo_fingerprint_x509_selected_message">v\\Empreinte OMEMO (origine du message)</string>
     <string name="pref_prevent_screenshots_summary">Masquer le contenu de l\'application dans le sélecteur d\'applications et bloquer les captures d\'écran</string>
     <string name="account_status_incompatible_client">Client incompatible</string>
     <string name="switch_to_video">Passer en vidéo</string>
@@ -950,8 +933,6 @@
     <string name="appearance">Apparence</string>
     <string name="pref_category_server_connection">Connection au serveur</string>
     <string name="pref_privacy_summary">Notifications d\'écriture, dernière connexion, relais pair-à-pair</string>
-    <string name="pref_connection_summary">Nom d\'hôte et port, Tor</string>
-    <string name="pref_connection_summary_w_cd">Nom d\'hôte et port, Tor et découverte des salons</string>
     <string name="pref_category_application">Application</string>
     <string name="pref_category_interaction">Interaction</string>
     <string name="pref_category_on_this_device">Sur l\'appareil</string>
@@ -1053,12 +1034,6 @@
         <item quantity="other">Supprimer %d messages</item>
     </plurals>
     <string name="account_status_airplane_mode">Mode avion</string>
-    <string name="give_membership">Rendre membre</string>
-    <string name="remove_membership">Retirer le status de membre</string>
-    <string name="make_admin">Rendre admin</string>
-    <string name="dismiss_as_admin">Retirer le status d\'admin</string>
-    <string name="make_owner">Rendre propriétaire</string>
-    <string name="dismiss_as_owner">Retirer le status de propriétaire</string>
     <string name="video_480p">Moyenne (480p)</string>
     <string name="video_1080p">Très haute (1080p)</string>
     <string name="start_group_chat">Commencer une discussion de groupe</string>

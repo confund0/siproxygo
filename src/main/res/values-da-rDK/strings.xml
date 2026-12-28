@@ -179,9 +179,6 @@
     <string name="openpgp_messages_found">Ny OpenPGP krypteret beskeder fundet</string>
     <string name="openpgp_key_id">OpenPGP nøgle ID</string>
     <string name="omemo_fingerprint">OMEMO-fingeraftryk</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO-fingeraftryk</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO-fingeraftryk (beskedoprindelse)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO-fingeraftryk (beskedoprindelse)</string>
     <string name="trust_omemo_fingerprints">Stol på OMEMO-fingeraftryk</string>
     <string name="fetching_keys">Henter nøgler…</string>
     <string name="done">Færdig</string>
@@ -326,11 +323,7 @@
     <string name="perform_action_with">Udfør handling med</string>
     <string name="outcast">Udstødt</string>
     <string name="member">Medlem</string>
-    <string name="remove_from_room">Fjern fra gruppechat</string>
-    <string name="remove_from_channel">Fjern fra kanal</string>
-    <string name="could_not_change_affiliation">Kunne ikke ændre tilknytning til %s</string>
     <string name="ban_now">Forbyd nu</string>
-    <string name="could_not_change_role">Kunne ikke ændre rollen for %s</string>
     <string name="members_only">Privat, kun medlemmer</string>
     <string name="you_are_not_participating">Du deltager ikke</string>
     <string name="modified_conference_options">Ændrede gruppechat valg!</string>
@@ -398,9 +391,6 @@
     <string name="pref_presence_settings">Tilgængelighed</string>
     <string name="pref_away_when_screen_off">Ude når enhed er låst</string>
     <string name="pref_away_when_screen_off_summary">Vis som Ude når enheden er låst</string>
-    <string name="pref_show_connection_options">Værtsnavn og Port</string>
-    <string name="pref_show_connection_options_summary">Vis udvidede forbindelsesindstillinger, når du opretter en konto</string>
-    <string name="hostname_example">xmpp.domæne.dk</string>
     <string name="mam_prefs">Arkiveringsindstillinger</string>
     <string name="server_side_mam_prefs">Arkiveringsindstillinger på serversiden</string>
     <string name="fetching_mam_prefs">Henter arkiveringsindstillinger. Vent venligst…</string>
@@ -411,11 +401,9 @@
     <string name="action_renew_certificate">Forny certifikat</string>
     <string name="error_fetching_omemo_key">Fejl ved hentning af OMEMO-nøgle!</string>
     <string name="verified_omemo_key_with_certificate">Bekræftet OMEMO-nøgler med certifikat!</string>
-    <string name="pref_connection_options">Forbindelse</string>
     <string name="account_settings_hostname">Værtsnavn</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">Dette er ikke en gyldigt port-nummer</string>
-    <string name="not_valid_hostname">Dette er ikke et gyldigt værtsnavn</string>
     <string name="connected_accounts">%1$d af %2$d konti forbundet</string>
     <plurals name="x_messages">
         <item quantity="one">%d besked</item>
@@ -510,7 +498,6 @@
     <string name="data_saver_enabled_explained">Dit operativsystem begrænser %1$s adgangen til Internettet i baggrunden. For at modtage notifikationer om nye beskeder, skal du tillade %1$s ubegrænset adgang, når \"Datasparer\" er aktiveret. \n%1$s vil stadig gøre en indsats for at gemme data, når det er muligt.</string>
     <string name="device_does_not_support_data_saver">Din enhed understøtter ikke deaktivering af Databesparelse for %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Kunne ikke oprette midlertidig fil </string>
-    <string name="this_device_has_been_verified">Den enhed er blevet bekræftet</string>
     <string name="copy_fingerprint">Kopier fingeraftryk</string>
     <string name="all_omemo_keys_have_been_verified">Du har bekræftet alle OMEMO-nøglerne i din besiddelse</string>
     <string name="verified_fingerprints">Bekræft fingeraftryk</string>
@@ -532,8 +519,6 @@
     <string name="verify_omemo_keys">Beskræft OMEMO-nøgler</string>
     <string name="show_inactive_devices">Vis inaktive</string>
     <string name="hide_inactive_devices">Skjul inaktive</string>
-    <string name="distrust_omemo_key">Stol ikke på enhed</string>
-    <string name="distrust_omemo_key_text">Er du sikker på, at du vil fjerne bekræftelsen på denne enhed?\nDenne enhed og meddelelser fra den vil blive markeret som \"upålidelig\".</string>
     <plurals name="seconds">
         <item quantity="one">%d sekund</item>
         <item quantity="other">%d sekunder</item>
@@ -664,7 +649,6 @@
     <string name="pref_incoming_call_notification_settings">Notifikationsindstilling for indgående opkald</string>
     <string name="pref_more_notification_settings_summary">Vigtighed, lyd, vibrere</string>
     <string name="video_compression_channel_name">Video kompression</string>
-    <string name="view_media">Vis medie</string>
     <string name="group_chat_members">Deltagere</string>
     <string name="media_browser">Mediebrowser</string>
     <string name="security_violation_not_attaching_file">Fil udeladt på grund af sikkerhedsovertrædelse.</string>
@@ -748,7 +732,6 @@
     <string name="channel_already_exists">Denne kanal eksister allerede</string>
     <string name="joined_an_existing_channel">Du sluttede dig til en eksisterende kanal</string>
     <string name="unable_to_set_channel_configuration">Kunne ikke gemme kanalkonfiguration</string>
-    <string name="manage_permission">Administrer rettigheder</string>
     <string name="search_participants">Find deltagere</string>
     <string name="file_too_large">Fil for stor</string>
     <string name="attach">Vedhæft</string>
@@ -938,8 +921,6 @@
     <string name="pref_category_server_connection">Serverforbindelse</string>
     <string name="pref_category_operating_system">Operativsystem</string>
     <string name="pref_privacy_summary">Skriveindikatorer, sidst set, P2P-relæer</string>
-    <string name="pref_connection_summary">Værtsnavn og Port, Tor</string>
-    <string name="pref_connection_summary_w_cd">Værtsnavn og port, Tor, kanalsøgning</string>
     <string name="pref_keyboard_options">Tastatur</string>
     <string name="pref_category_engagement_notifications">Meddelelser om engagement</string>
     <string name="pref_category_application">Program</string>
@@ -1054,12 +1035,6 @@
     <string name="qr_code_contains_link_text">Denne QR-kode henviser til et websted. Kontrollér adressen nedenfor, før du åbner den i din browser:</string>
     <string name="open_browser">Åbn browseren</string>
     <string name="muc_user_ban_explainer">Denne bruger vil ikke længere kunne se nye beskeder eller deltage i samtalen.</string>
-    <string name="give_membership">Tildel medlemskab</string>
-    <string name="remove_membership">Fjern medlemskab</string>
-    <string name="make_admin">Gør til administrator</string>
-    <string name="dismiss_as_admin">Fratag administratorrettigheder</string>
-    <string name="make_owner">Gør til ejer</string>
-    <string name="dismiss_as_owner">Fratag ejerskabet</string>
     <string name="pref_import_backup_summary">Vælg en sikkerhedskopifil for at gendanne dine data</string>
     <string name="pref_category_backup_storage">Lagerplads</string>
     <string name="pref_entity_time_summary">Del dit aktuelle klokkeslæt med dine kontakter, så du til gengæld kan se deres lokale klokkeslæt.</string>

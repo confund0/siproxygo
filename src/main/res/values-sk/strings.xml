@@ -171,9 +171,6 @@
     <string name="server_info_push">XEP-0357: Oznámenia</string>
     <string name="missing_public_keys">Chýba oznámenie o verejnom kľúči</string>
     <string name="omemo_fingerprint">OMEMO identifikátor</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO odtlačok</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO odtlačok (pôvod správy)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO odtlačok (pôvod správy)</string>
     <string name="trust_omemo_fingerprints">Dôverovať OMEMO identifikátoru</string>
     <string name="fetching_keys">Načítavam kľúče...</string>
     <string name="done">Dokončený</string>
@@ -305,9 +302,7 @@
     <string name="perform_action_with">Uskutočniť akciu s</string>
     <string name="outcast">Vylúčený</string>
     <string name="member">Člen</string>
-    <string name="could_not_change_affiliation">Nepodarilo sa zmeniť pripojenie užívateľa %s</string>
     <string name="ban_now">Vylúčiť</string>
-    <string name="could_not_change_role">Nepodarilo sa zmeniť úlohu %s</string>
     <string name="you_are_not_participating">Nezúčastňujete sa</string>
     <string name="never">Nikdy</string>
     <string name="until_further_notice">Až do odvolania</string>

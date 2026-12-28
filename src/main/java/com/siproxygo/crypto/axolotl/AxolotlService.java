@@ -56,9 +56,9 @@ public class AxolotlService {
         return omemo().ownDeviceId();
     }
 
-    public int getDeviceId(final String fingerprint) {
+    public OmemoHandler.Device getDevice(final String fingerprint) {
         final var found = omemo().find(fingerprint);
-        return found == null ? 0 : found.getValue().id();
+        return found == null ? null : found.getValue();
     }
 
     public FingerprintStatus getFingerprintTrust(final String fingerprint) {
@@ -79,10 +79,6 @@ public class AxolotlService {
     public boolean isVerified(final Message message) {
         final var now = getFingerprintTrust(message.getFingerprint());
         return now == null ? message.getOmemoTrust() == Message.OMEMO_VERIFIED : now.isVerified();
-    }
-
-    public void distrustFingerprint(final String fingerprint) {
-        setTrust(fingerprint.replaceAll("\\s", ""), "untrusted");
     }
 
     private void setTrust(final String fingerprint, final String trust) {

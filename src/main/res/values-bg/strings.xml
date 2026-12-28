@@ -180,9 +180,6 @@
     <string name="openpgp_messages_found">Открити са нови съобщения, шифровани чрез OpenPGP</string>
     <string name="openpgp_key_id">Ид. на OpenPGP ключа</string>
     <string name="omemo_fingerprint">Отпечатък OMEMO</string>
-    <string name="omemo_fingerprint_x509">Отпечатък v\\OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Отпечатък OMEMO (източник на съобщението)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\Отпечатък OMEMO (източник на съобщението)</string>
     <string name="trust_omemo_fingerprints">Доверяване на отпечатъци OMEMO</string>
     <string name="fetching_keys">Изтегляне на ключове…</string>
     <string name="done">Готово</string>
@@ -324,11 +321,7 @@
     <string name="perform_action_with">Изпълнение на действието с</string>
     <string name="outcast">Отхвърлен</string>
     <string name="member">Член</string>
-    <string name="remove_from_room">Премахване от груповия разговор</string>
-    <string name="remove_from_channel">Премахване от канала</string>
-    <string name="could_not_change_affiliation">Принадлежността на %s не може да бъде променена </string>
     <string name="ban_now">Забраняване на достъпа сега</string>
-    <string name="could_not_change_role">Ролята на %s не може да бъде променена</string>
     <string name="members_only">Частно, само за членове</string>
     <string name="you_are_not_participating">Вие не участвате</string>
     <string name="modified_conference_options">Настройките на груповия разговор бяха променени!</string>
@@ -394,9 +387,6 @@
     <string name="pref_presence_settings">Присъствие</string>
     <string name="pref_away_when_screen_off">Отсъстващ при заключено устройство</string>
     <string name="pref_away_when_screen_off_summary">Показване като „отсъстващ“, когато устройството е заключено</string>
-    <string name="pref_show_connection_options">Разширени настройки за връзката</string>
-    <string name="pref_show_connection_options_summary">Показване на настройките за сървър и порт при установка на профил</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">Настройки за архивирането</string>
     <string name="server_side_mam_prefs">Настройки за архивирането на сървъра</string>
     <string name="fetching_mam_prefs">Получаване на настройките за архивирането. Моля, изчакайте…</string>
@@ -407,11 +397,9 @@
     <string name="action_renew_certificate">Подновяване на сертификата</string>
     <string name="error_fetching_omemo_key">Грешка при получаването на ключа за OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">Ключът за OMEMO беше потвърден със сертификат!</string>
-    <string name="pref_connection_options">Връзка</string>
     <string name="account_settings_hostname">Име на сървър</string>
     <string name="account_settings_port">Порт</string>
     <string name="not_a_valid_port">Това не е правилен номер на порт</string>
-    <string name="not_valid_hostname">Това не е правилно име на сървър</string>
     <string name="connected_accounts">%1$d от %2$d свързани профила</string>
     <plurals name="x_messages">
         <item quantity="one">%d съобщение</item>
@@ -507,7 +495,6 @@
     <string name="data_saver_enabled_explained">Операционната Ви система не позволява на %1$s да се свързва с Интернет когато работи на заден фон. За да получавате известия за новите съобщения, трябва да дадете на %1$s неограничен достъп когато пестенето на данни е включено.\n%1$s ще продължи да се опитва да записва данните когато е възможно.</string>
     <string name="device_does_not_support_data_saver">Устройството Ви не поддържа изключването на пестенето на данни за %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Не може да се създаде временен файл</string>
-    <string name="this_device_has_been_verified">Това устройство е потвърдено</string>
     <string name="copy_fingerprint">Копиране на отпечатъка</string>
     <string name="all_omemo_keys_have_been_verified">Потвърдили сте всички ключове OMEMO, които притежавате</string>
     <string name="verified_fingerprints">Потвърдени отпечатъци</string>
@@ -527,8 +514,6 @@
     <string name="verify_omemo_keys">Потвърждаване на ключове OMEMO</string>
     <string name="show_inactive_devices">Показване на неактивните</string>
     <string name="hide_inactive_devices">Скриване на неактивните</string>
-    <string name="distrust_omemo_key">Сваляне на доверието</string>
-    <string name="distrust_omemo_key_text">Наистина ли искате да заличите потвърждението на това устройство?\nТова устройство и съобщенията от него ще бъдат отбелязани като „недоверени“.</string>
     <plurals name="seconds">
         <item quantity="one">%d секунда</item>
         <item quantity="other">%d секунди</item>
@@ -659,7 +644,6 @@
     <string name="pref_incoming_call_notification_settings">Настройки на известията за обаждания</string>
     <string name="pref_more_notification_settings_summary">Важност, звук, вибрация</string>
     <string name="video_compression_channel_name">Компресия на видеото</string>
-    <string name="view_media">Преглед на медийното съдържание</string>
     <string name="group_chat_members">Участници</string>
     <string name="media_browser">Разглеждане на медийното съдържание</string>
     <string name="security_violation_not_attaching_file">Файлът е пропуснат поради нарушение на сигурността.</string>
@@ -743,7 +727,6 @@
     <string name="channel_already_exists">Този канал вече съществува</string>
     <string name="joined_an_existing_channel">Присъединихте се към съществуващ канал</string>
     <string name="unable_to_set_channel_configuration">Настройката на канала не може да бъде запазена</string>
-    <string name="manage_permission">Управление на правомощията</string>
     <string name="search_participants">Търсене на участници</string>
     <string name="file_too_large">Файлът е твърде голям</string>
     <string name="attach">Прикачане</string>

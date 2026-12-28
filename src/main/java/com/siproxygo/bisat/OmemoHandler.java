@@ -19,7 +19,7 @@ import org.json.JSONObject;
 
 public final class OmemoHandler {
 
-    public record Device(int id, String fingerprint, String trust, boolean active) {}
+    public record Device(int id, String fingerprint, String trust, boolean active, String label) {}
 
     private final XmppConnectionService service;
     private final Account account;
@@ -150,7 +150,14 @@ public final class OmemoHandler {
                     final var device = old.get(id);
                     if (device != null) {
                         final var next = new HashMap<>(old);
-                        next.put(id, new Device(id, device.fingerprint(), trust, device.active()));
+                        next.put(
+                                id,
+                                new Device(
+                                        id,
+                                        device.fingerprint(),
+                                        trust,
+                                        device.active(),
+                                        device.label()));
                         devices.put(bare, ImmutableMap.copyOf(next));
                     }
                     service.updateAccountUi();
@@ -253,7 +260,8 @@ public final class OmemoHandler {
                             id,
                             fingerprint(d.optString("fingerprint")),
                             d.optString("trust"),
-                            d.optBoolean("active")));
+                            d.optBoolean("active"),
+                            d.optString("label")));
         }
         final var devs = next.buildKeepingLast();
         final var old = devices.put(jid, devs);

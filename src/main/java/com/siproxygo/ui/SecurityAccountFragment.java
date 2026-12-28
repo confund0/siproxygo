@@ -23,7 +23,6 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
     private FragmentAccountSecurityBinding binding;
     private final AccountHighlightAnimator highlightAnimator = new AccountHighlightAnimator();
 
-    private boolean showFullFingerprint = false;
 
     @Nullable
     @Override
@@ -151,16 +150,15 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
             return;
         }
         binding.axolotlFingerprintBox.setVisibility(View.VISIBLE);
+        final int ownId = account.getAxolotlService().getOwnDeviceId();
+        if (ownId != 0) {
+            binding.ownDeviceIdPill.setText(getString(R.string.omemo_device_id_pill, ownId));
+            binding.ownDeviceIdPill.setVisibility(View.VISIBLE);
+        } else {
+            binding.ownDeviceIdPill.setVisibility(View.GONE);
+        }
         final String body = fingerprint.substring(2);
-        binding.axolotlFingerprint.setText(
-                showFullFingerprint
-                        ? CryptoHelper.prettifyFingerprint(body)
-                        : CryptoHelper.shortFingerprint(body));
-        binding.axolotlFingerprint.setOnClickListener(
-                v -> {
-                    showFullFingerprint = !showFullFingerprint;
-                    refreshFingerprint(account);
-                });
+        binding.axolotlFingerprint.setText(CryptoHelper.prettifyFingerprint(body));
         binding.axolotlFingerprint.setOnLongClickListener(
                 v -> {
                     if (getActivity() instanceof AccountActivity accountActivity) {
@@ -171,18 +169,14 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
         binding.showQrCodeButton.setOnClickListener(
                 v -> {
                     if (getActivity() instanceof AccountActivity accountActivity) {
-                        accountActivity.showQrCode(account);
+                        accountActivity.showAddressQrDialog(account);
                     }
                 });
     }
 
-    private static void shortenKey(final View row, final String body) {
-        final TextView key = row.findViewById(R.id.key);
-        final String shortForm = CryptoHelper.shortFingerprint(body);
-        final String fullForm = CryptoHelper.prettifyFingerprint(body);
-        key.setText(shortForm);
-        key.setOnClickListener(
-                v -> key.setText(shortForm.contentEquals(key.getText()) ? fullForm : shortForm));
+    private static void markOwnDevice(final View row) {
+        row.findViewById(R.id.yours_pill).setVisibility(View.VISIBLE);
+        row.findViewById(R.id.key_type_row).setVisibility(View.VISIBLE);
     }
 
     private void refreshOwnDevices(final Account account) {
@@ -199,10 +193,10 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
             if (!trust.isCompromised()) {
                 final boolean highlight = session.getFingerprint().equals(messageFingerprint);
                 accountActivity.addFingerprintRow(binding.otherDeviceKeys, session, highlight);
-                shortenKey(
+                final View row =
                         binding.otherDeviceKeys.getChildAt(
-                                binding.otherDeviceKeys.getChildCount() - 1),
-                        session.getFingerprint().substring(2));
+                                binding.otherDeviceKeys.getChildCount() - 1);
+                markOwnDevice(row);
                 hasKeys = true;
             }
             if (trust.isUnverified()) {
@@ -217,6 +211,7 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
             binding.otherDeviceKeysCard.setVisibility(View.GONE);
         }
         binding.scanButton.setOnClickListener(v -> accountActivity.requestPermissionAndScanQrCode());
+        binding.enterLinkButton.setOnClickListener(v -> accountActivity.showEnterOmemoLinkDialog());
         binding.clearDevices.setOnClickListener(v -> accountActivity.showWipePepDialog(account));
     }
 }

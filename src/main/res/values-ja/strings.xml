@@ -182,9 +182,6 @@
     <string name="openpgp_messages_found">新規の OpenPGP で暗号化されたメッセージが見つかりました</string>
     <string name="openpgp_key_id">OpenPGP 鍵 ID</string>
     <string name="omemo_fingerprint">OMEMO 指紋</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO 指紋</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO 指紋 (メッセージ起源)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO 指紋 (メッセージ起源)</string>
     <string name="trust_omemo_fingerprints">OMEMO 指紋を信頼</string>
     <string name="fetching_keys">暗号鍵の取得中…</string>
     <string name="done">完了</string>
@@ -328,11 +325,7 @@
     <string name="perform_action_with">アクションを実行...</string>
     <string name="outcast">追放</string>
     <string name="member">メンバー</string>
-    <string name="remove_from_room">グループチャットから削除</string>
-    <string name="remove_from_channel">談話室から削除</string>
-    <string name="could_not_change_affiliation">%s の所属を変更できません</string>
     <string name="ban_now">今すぐ出禁にする</string>
-    <string name="could_not_change_role">%s の役割を変更できません</string>
     <string name="members_only">非公開、メンバーのみ</string>
     <string name="you_are_not_participating">あなたは参加していません</string>
     <string name="modified_conference_options">グループチャットの設定が変更されました!</string>
@@ -399,9 +392,6 @@
     <string name="pref_presence_settings">在席状況</string>
     <string name="pref_away_when_screen_off">デバイスがロックされているときは離席</string>
     <string name="pref_away_when_screen_off_summary">デバイスがロックされているときは離席と表示します</string>
-    <string name="pref_show_connection_options">ホスト名とポート番号</string>
-    <string name="pref_show_connection_options_summary">アカウントを設定するときに、拡張設定項目を表示します</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">保管の設定</string>
     <string name="server_side_mam_prefs">サーバー側の保管の設定</string>
     <string name="fetching_mam_prefs">保管の設定を取得しています。しばらくお待ちください…</string>
@@ -412,11 +402,9 @@
     <string name="action_renew_certificate">証明書を更新</string>
     <string name="error_fetching_omemo_key">OMEMO 鍵の取得中にエラー!</string>
     <string name="verified_omemo_key_with_certificate">証明書付きの OMEMO 鍵を検証しました!</string>
-    <string name="pref_connection_options">接続</string>
     <string name="account_settings_hostname">ホスト名</string>
     <string name="account_settings_port">ポート</string>
     <string name="not_a_valid_port">有効なポート番号ではありません</string>
-    <string name="not_valid_hostname">有効なホスト名ではありません</string>
     <string name="connected_accounts">%2$d個中%1$d個のアカウントが接続しました</string>
     <plurals name="x_messages">
         <item quantity="other">%d件のメッセージ</item>
@@ -509,7 +497,6 @@
     <string name="data_saver_enabled_explained">お使いのオペレーティングシステムは、%1$s がバックグラウンドのときにインターネットにアクセスすることを制限しています。新着メッセージの通知を受信するには、“データセーバー”がオンならば、%1$s に無制限のアクセスを許可する必要があります。\n%1$s は可能なときにデータを保存するための努力をします。</string>
     <string name="device_does_not_support_data_saver">お使いのデバイスは、%1$s のデータセーバーを無効にできません。</string>
     <string name="error_unable_to_create_temporary_file">一時ファイルを作成できません</string>
-    <string name="this_device_has_been_verified">このデバイスは検証済です</string>
     <string name="copy_fingerprint">指紋をコピー</string>
     <string name="all_omemo_keys_have_been_verified">所有するすべての OMEMO 鍵を検証しました</string>
     <string name="verified_fingerprints">指紋を検証しました</string>
@@ -531,9 +518,6 @@
     <string name="verify_omemo_keys">OMEMO 鍵を検証</string>
     <string name="show_inactive_devices">非アクティブを表示</string>
     <string name="hide_inactive_devices">非アクティブを非表示</string>
-    <string name="distrust_omemo_key">信頼できないデバイス</string>
-    <string name="distrust_omemo_key_text">このデバイスの検証を削除してよろしいですか?
-\nこのデバイスとそのデバイスからのメッセージは、“信頼されていない”とマークされます。</string>
     <plurals name="seconds">
         <item quantity="other">%d秒</item>
     </plurals>
@@ -658,7 +642,6 @@
     <string name="pref_incoming_call_notification_settings">着信通話の通知設定</string>
     <string name="pref_more_notification_settings_summary">重要性、音、バイブレーション</string>
     <string name="video_compression_channel_name">ビデオの圧縮</string>
-    <string name="view_media">メディアを表示</string>
     <string name="group_chat_members">参加者</string>
     <string name="media_browser">メディアブラウザー</string>
     <string name="security_violation_not_attaching_file">セキュリティ違反のため、ファイルが省略されています。</string>
@@ -742,7 +725,6 @@
     <string name="channel_already_exists">この談話室はすでに存在しています</string>
     <string name="joined_an_existing_channel">存在している談話室に参加しています</string>
     <string name="unable_to_set_channel_configuration">談話室の環境設定を保存できませんでした</string>
-    <string name="manage_permission">権限を管理</string>
     <string name="search_participants">参加者を検索</string>
     <string name="file_too_large">ファイルが大きすぎます</string>
     <string name="attach">添付</string>
@@ -878,7 +860,6 @@
     <string name="delete_and_close">削除して会話をアーカイブ</string>
     <string name="pref_send_crash_reports">クラッシュ報告を送信</string>
     <string name="corresponding_chats_closed">対応する会話はアーカイブされました。</string>
-    <string name="pref_connection_summary">ホスト名とポート番号、Tor</string>
     <string name="pref_category_on_this_device">このデバイスで</string>
     <string name="pref_notifications_summary">猶予期間、着信音、バイブレーション、見知らぬ人</string>
     <string name="pref_summary_security">端末間暗号化、検証前の無条件の信頼、MITM検出</string>
@@ -910,7 +891,6 @@
     <string name="pref_keyboard_options">キーボード</string>
     <string name="pref_category_server_connection">サーバー接続</string>
     <string name="pref_title_trust_system_ca_store_summary">システムの CA を信頼します</string>
-    <string name="pref_connection_summary_w_cd">ホスト名とポート番号、Tor、チャンネル探索</string>
     <string name="pref_accept_invites_from_strangers_summary">見知らぬ人からのグループチャットへの招待を受け入れます</string>
     <string name="pref_accept_invites_from_strangers">見知らぬ人からの招待</string>
     <string name="pref_use_colorful_bubbles_summary">送受信メッセージの個別の背景色</string>

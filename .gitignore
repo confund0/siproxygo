@@ -44,3 +44,6 @@ import-summary.txt
 /tmp/
 
 __pycache__/
+
+/release-artifacts/
+libs/*-sources.jar

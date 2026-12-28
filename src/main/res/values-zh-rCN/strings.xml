@@ -178,9 +178,6 @@
     <string name="openpgp_messages_found">发现新的 OpenPGP 加密消息</string>
     <string name="openpgp_key_id">OpenPGP 密钥 ID</string>
     <string name="omemo_fingerprint">OMEMO 指纹</string>
-    <string name="omemo_fingerprint_x509">v\\OMEMO 指纹</string>
-    <string name="omemo_fingerprint_selected_message">OMEMO 指纹（消息来源）</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\OMEMO 指纹（消息来源）</string>
     <string name="trust_omemo_fingerprints">信任 OMEMO 指纹</string>
     <string name="fetching_keys">正在获取密钥…</string>
     <string name="done">完成</string>
@@ -327,11 +324,7 @@
     <string name="perform_action_with">执行操作方式</string>
     <string name="outcast">被驱逐者</string>
     <string name="member">成员</string>
-    <string name="remove_from_room">从群聊移除</string>
-    <string name="remove_from_channel">从频道移除</string>
-    <string name="could_not_change_affiliation">无法更改 %s 的从属关系</string>
     <string name="ban_now">立即封禁</string>
-    <string name="could_not_change_role">无法更改 %s 的角色</string>
     <string name="members_only">私人，仅成员</string>
     <string name="you_are_not_participating">您没有发言权</string>
     <string name="modified_conference_options">群聊配置修改成功！</string>
@@ -398,9 +391,6 @@
     <string name="pref_presence_settings">在线状态</string>
     <string name="pref_away_when_screen_off">设备锁定时离开</string>
     <string name="pref_away_when_screen_off_summary">当设备锁定时显示为离开</string>
-    <string name="pref_show_connection_options">主机名和端口</string>
-    <string name="pref_show_connection_options_summary">设置账号时显示扩展连接设置</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">归档首选项</string>
     <string name="server_side_mam_prefs">服务器端归档首选项</string>
     <string name="fetching_mam_prefs">正在获取归档首选项。请稍候…</string>
@@ -411,11 +401,9 @@
     <string name="action_renew_certificate">续订证书</string>
     <string name="error_fetching_omemo_key">获取 OMEMO 密钥时出错！</string>
     <string name="verified_omemo_key_with_certificate">OMEMO 密钥已通过证书验证！</string>
-    <string name="pref_connection_options">连接</string>
     <string name="account_settings_hostname">主机名</string>
     <string name="account_settings_port">端口</string>
     <string name="not_a_valid_port">此端口号无效</string>
-    <string name="not_valid_hostname">此主机名无效</string>
     <string name="connected_accounts">已连接 %1$d 个账号（共 %2$d 个）</string>
     <plurals name="x_messages">
         <item quantity="other">%d 条消息</item>
@@ -505,7 +493,6 @@
     <string name="data_saver_enabled_explained">您的操作系统正在限制 %1$s 在后台时访问互联网。要接收新消息通知，应当在“流量节省程序”开启时允许 %1$s 无限制访问。\n%1$s 仍会在可能的情况下尽可能节省数据。</string>
     <string name="device_does_not_support_data_saver">您的设备不支持为 %1$s 禁用流量节省程序。</string>
     <string name="error_unable_to_create_temporary_file">无法创建临时文件</string>
-    <string name="this_device_has_been_verified">此设备已通过验证</string>
     <string name="copy_fingerprint">复制指纹</string>
     <string name="all_omemo_keys_have_been_verified">您已验证您拥有的所有 OMEMO 密钥</string>
     <string name="verified_fingerprints">已通过验证的指纹</string>
@@ -527,8 +514,6 @@
     <string name="verify_omemo_keys">验证 OMEMO 密钥</string>
     <string name="show_inactive_devices">显示非活动设备</string>
     <string name="hide_inactive_devices">隐藏非活动设备</string>
-    <string name="distrust_omemo_key">不信任设备</string>
-    <string name="distrust_omemo_key_text">您确定要移除此设备的验证状态吗？\n此设备及其发送的消息将被标记为“不受信任”。</string>
     <plurals name="seconds">
         <item quantity="other">%d 秒</item>
     </plurals>
@@ -653,7 +638,6 @@
     <string name="pref_incoming_call_notification_settings">来电通知设置</string>
     <string name="pref_more_notification_settings_summary">重要程度、声音、振动</string>
     <string name="video_compression_channel_name">视频压缩</string>
-    <string name="view_media">查看媒体</string>
     <string name="group_chat_members">参与者</string>
     <string name="media_browser">媒体浏览器</string>
     <string name="security_violation_not_attaching_file">由于违反安全规定，文件已被删除。</string>
@@ -737,7 +721,6 @@
     <string name="channel_already_exists">此频道已存在</string>
     <string name="joined_an_existing_channel">您已加入现有频道</string>
     <string name="unable_to_set_channel_configuration">无法保存频道配置</string>
-    <string name="manage_permission">管理权限</string>
     <string name="search_participants">搜索参与者</string>
     <string name="file_too_large">文件太大</string>
     <string name="attach">附加</string>
@@ -900,8 +883,6 @@
     <string name="pref_summary_appearance">主题、配色、截屏、输入</string>
     <string name="pref_category_sending">发送</string>
     <string name="pref_category_receiving">接收</string>
-    <string name="pref_connection_summary">主机名和端口、Tor</string>
-    <string name="pref_connection_summary_w_cd">主机名和端口、Tor、频道发现</string>
     <string name="pref_keyboard_options">键盘</string>
     <string name="pref_category_application">应用程序</string>
     <string name="pref_category_interaction">互动</string>
@@ -1014,12 +995,6 @@
     <string name="muc_user_ban_explainer">此用户将无法再查看新消息，也无法再参与对话。</string>
     <string name="server_info_stanzas_rx_tx_push">节（接收/发送/推送）</string>
     <string name="share_invitation">分享邀请</string>
-    <string name="give_membership">授予成员资格</string>
-    <string name="remove_membership">移除成员资格</string>
-    <string name="make_admin">设为管理员</string>
-    <string name="dismiss_as_admin">撤销管理员</string>
-    <string name="make_owner">设为所有者</string>
-    <string name="dismiss_as_owner">撤销所有者</string>
     <string name="account_status_airplane_mode">飞行模式</string>
     <string name="account_status_regis_invalid_captcha">验证码无效</string>
     <string name="backup_and_restore">备份和恢复</string>

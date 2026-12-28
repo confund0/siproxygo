@@ -178,9 +178,6 @@
     <string name="openpgp_messages_found">Βρέθηκαν νέα μηνύματα κρυπτογραφημένα με OpenPGP</string>
     <string name="openpgp_key_id">Ταυτότητα κλειδιού OpenPGP</string>
     <string name="omemo_fingerprint">Αποτύπωμα OMEMO</string>
-    <string name="omemo_fingerprint_x509">v\\Αποτύπωμα OMEMO</string>
-    <string name="omemo_fingerprint_selected_message">Αποτύπωμα OMEMO (πηγή μηνύματος)</string>
-    <string name="omemo_fingerprint_x509_selected_message">v\\Αποτύπωμα OMEMO (πηγή μηνύματος)</string>
     <string name="trust_omemo_fingerprints">Επαλήθευση των αποτυπωμάτων OMEMO</string>
     <string name="fetching_keys">Ανάκτηση κλειδιών…</string>
     <string name="done">Έγινε</string>
@@ -322,11 +319,7 @@
     <string name="perform_action_with">Εκτέλεση ενέργειας με</string>
     <string name="outcast">Απόκληρος</string>
     <string name="member">Μέλος</string>
-    <string name="remove_from_room">Αφαίρεση από την ομάδική συζήτηση</string>
-    <string name="remove_from_channel">Αφαίρεση από το κανάλι</string>
-    <string name="could_not_change_affiliation">Δεν ήταν δυνατή η αλλαγή του δεσμού της επαφής %s</string>
     <string name="ban_now">Αποκλεισμός τώρα</string>
-    <string name="could_not_change_role">Δεν ήταν δυνατή η αλλαγή ρόλου της επαφής %s</string>
     <string name="members_only">Ιδιωτική, μόνο για μέλη</string>
     <string name="you_are_not_participating">Δεν συμμετέχετε</string>
     <string name="modified_conference_options">Μεταβολή των επιλογών ομαδικής συζήτησης!</string>
@@ -392,9 +385,6 @@
     <string name="pref_presence_settings">Διαθεσιμότητα</string>
     <string name="pref_away_when_screen_off">Εκτός χρήσης όταν η οθόνη είναι κλειδωμένη</string>
     <string name="pref_away_when_screen_off_summary">Εμφάνιση παρουσίας ως εκτός χρήσης όταν η συσκευή κλειδώνεται</string>
-    <string name="pref_show_connection_options">Όνομα κεντρικού υπολογιστή &amp; θύρα</string>
-    <string name="pref_show_connection_options_summary">Εμφάνιση εκτεταμένων ρυθμίσεων σύνδεσης κατά τη δημιουργία λογαριασμού</string>
-    <string name="hostname_example">xmpp.example.com</string>
     <string name="mam_prefs">Επιλογές αρχειοθέτησης</string>
     <string name="server_side_mam_prefs">Επιλογές αρχειοθέτησης στον διακομιστή</string>
     <string name="fetching_mam_prefs">Ανάκτηση προτιμήσεων αρχειοθέτησης. Παρακαλώ περιμένετε…</string>
@@ -405,11 +395,9 @@
     <string name="action_renew_certificate">Ανανέωση πιστοποιητικού</string>
     <string name="error_fetching_omemo_key">Σφάλμα μεταφόρτωσης κλειδιού OMEMO!</string>
     <string name="verified_omemo_key_with_certificate">Επαληθεύτηκε το κλειδί OMEMO με πιστοποιητικό!</string>
-    <string name="pref_connection_options">Σύνδεση</string>
     <string name="account_settings_hostname">Όνομα μηχανήματος</string>
     <string name="account_settings_port">Θύρα</string>
     <string name="not_a_valid_port">Ο αριθμός θύρας δεν είναι έγκυρος</string>
-    <string name="not_valid_hostname">Μη έγκυρο όνομα μηχανήματος</string>
     <string name="connected_accounts">Συνδέθηκαν %1$d από %2$d λογαριασμοί</string>
     <plurals name="x_messages">
         <item quantity="one">%d μήνυμα</item>
@@ -500,7 +488,6 @@
     <string name="data_saver_enabled_explained">Το λειτουργικό σας σύστημα περιορίζει το %1$s από το να συνδέεται στο Internet όταν βρίσκεται στο παρασκήνιο. Για να λαμβάνετε ειδοποιήσεις νέων μηνυμάτων πρέπει να επιτρέψετε στο %1$s να έχει απεριόριστη πρόσβαση όταν ενεργοποιείται η μείωση χρήσης δεδομένων.\nΤο %1$s θα προσπαθεί να περιορίσει τη χρήση δεδομένων όταν είναι δυνατό.</string>
     <string name="device_does_not_support_data_saver">Η συσκευή σας δεν υποστηρίζει την απενεργοποίηση μείωσης χρήσης δεδομένων για το %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Αδυναμία δημιουργίας προσωρινού αρχείου</string>
-    <string name="this_device_has_been_verified">Αυτή η συσκευή έχει επαληθευτεί</string>
     <string name="copy_fingerprint">Αντιγραφή αποτυπώματος</string>
     <string name="all_omemo_keys_have_been_verified">Έχετε επαληθεύσει όλα τα κλειδιά OMEMO που κατέχετε</string>
     <string name="verified_fingerprints">Επαληθευμένα αποτυπώματα</string>
@@ -522,8 +509,6 @@
     <string name="verify_omemo_keys">Επιβεβαίωση κλειδιών OMEMO</string>
     <string name="show_inactive_devices">Εμφάνιση ανενεργών</string>
     <string name="hide_inactive_devices">Απόκρυψη ανενεργών</string>
-    <string name="distrust_omemo_key">Αναίρεση εμπιστοσύνης συσκευής</string>
-    <string name="distrust_omemo_key_text">Είστε βέβαιοι ότι θέλετε να αφαιρέσετε την επαλήθευση για αυτή τη συσκευή;\nΑυτή η συσκευή και μηνύματα που έρχονται από αυτή τη συσκευή θα σημειωθούν ως μη έμπιστα.</string>
     <plurals name="seconds">
         <item quantity="one">%d δευτερόλεπτο</item>
         <item quantity="other">%d δευτερόλεπτα</item>
@@ -654,7 +639,6 @@
     <string name="pref_incoming_call_notification_settings">Ρυθμίσεις ειδοποίησης εισερχόμενων κλήσεων</string>
     <string name="pref_more_notification_settings_summary">Σημασία, Ήχος, Δόνηση</string>
     <string name="video_compression_channel_name">Συμπίεση βίντεο</string>
-    <string name="view_media">Εμφάνιση μέσου</string>
     <string name="group_chat_members">Συμμετέχοντες</string>
     <string name="media_browser">Περιηγητης μέσων</string>
     <string name="security_violation_not_attaching_file">Το αρχείο παραλείπεται λόγω παραβίασης ασφάλειας.</string>
@@ -738,7 +722,6 @@
     <string name="channel_already_exists">Αυτό το κανάλι υπάρχει ήδη</string>
     <string name="joined_an_existing_channel">Έχετε εισέρθει σε ένα προϋπάρχον κανάλι</string>
     <string name="unable_to_set_channel_configuration">Αδυναμία ορισμού ρυθμίσεων καναλιού</string>
-    <string name="manage_permission">Διαχείριση δικαιωμάτων</string>
     <string name="search_participants">Αναζήτηση συμμετεχόντων</string>
     <string name="file_too_large">Το αρχείο είναι πολύ μεγάλο</string>
     <string name="attach">Επισύναψη</string>
@@ -942,8 +925,6 @@
     <string name="pref_category_server_connection">Σύνδεση διακομιστή</string>
     <string name="pref_category_operating_system">Λειτουργικό σύστημα</string>
     <string name="pref_privacy_summary">Ειδοποιήσεις πληκτρολόγησης, Τελευταία εμφάνιση, Αναμεταδότες P2P</string>
-    <string name="pref_connection_summary">Όνομα κεντρικού υπολογιστή και θύρα, Tor</string>
-    <string name="pref_connection_summary_w_cd">Όνομα κεντρικού υπολογιστή και Θύρα, Tor, Ανακάλυψη Καναλιών</string>
     <string name="pref_keyboard_options">Πληκτρολόγιο</string>
     <string name="pref_category_engagement_notifications">Ειδοποιήσεις δέσμευσης</string>
     <string name="pref_category_application">Εφαρμογή</string>
@@ -968,7 +949,6 @@
     <string name="pref_fullscreen_notification">Ειδοποιήσεις πλήρης οθόνης</string>
     <string name="pref_fullscreen_notification_summary">Επιτρέψτε στην εφαρμογή αυτή να δείχνει ειδοποιήσεις εισερχόμενων κλήσεων που καταλαμβάνουν όλη την οθόνη όταν η συσκευή είναι κλειδωμένη.</string>
     <string name="unsupported_operation">Μη υποστηριζόμενη λειτουργεία</string>
-    <string name="remove_membership">Αφαίρεση συνδρομής</string>
     <string name="call_is_using_bluetooth">Η κλήση χρησιμοποιεί bluetooth.</string>
     <string name="flip_camera">Αλλαγή κάμερας</string>
     <string name="could_not_add_reaction">Αποτυχία προσθήκης αντίδρασης</string>
@@ -1052,11 +1032,6 @@
     <string name="qr_code_contains_link_text">Αυτός ο κωδικός QR οδηγεί σε έναν ιστότοπο. Παρακαλείται να επαληθεύσετε την παρακάτω διεύθυνση πριν την ανοίξετε στο πρόγραμμα περιήγησής σας:</string>
     <string name="open_browser">Άνοιγμα προγράμματος περιήγησης</string>
     <string name="muc_user_ban_explainer">Αυτός ο χρήστης δεν θα μπορεί πλέον να βλέπει νέα μηνύματα ή να συμμετέχει στη συζήτηση.</string>
-    <string name="give_membership">Παροχή συνδρομής</string>
-    <string name="make_admin">Ορισμός ως διαχειριστής</string>
-    <string name="dismiss_as_admin">Απομάκρυνση από διαχειριστής</string>
-    <string name="make_owner">Ορισμός ως κάτοχος</string>
-    <string name="dismiss_as_owner">Απομάκρυνση από κάτοχος</string>
     <string name="pref_import_backup_summary">Επιλέξτε ένα αρχείο αντιγράφου ασφαλείας για την επαναφορά των δεδομένων σας</string>
     <string name="pref_category_backup_storage">Χώρος αποθήκευσης</string>
     <string name="pref_entity_time_summary">Κοινοποιήστε την τρέχουσα ώρα σας με τις επαφές σας, ώστε να βλέπετε κι εσείς τη δική τους τοπική ώρα.</string>
