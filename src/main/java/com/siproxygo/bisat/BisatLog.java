@@ -3,6 +3,7 @@ package com.siproxygo.bisat;
 import android.content.Context;
 import android.util.Log;
 import androidx.preference.PreferenceManager;
+import com.siproxygo.BuildConfig;
 import com.siproxygo.R;
 import java.io.File;
 import java.io.FileWriter;
@@ -31,7 +32,10 @@ public final class BisatLog {
 
     public static void init(final Context context) {
         final Context app = context.getApplicationContext();
-        dir = new File(app.getExternalFilesDir(null), "logs");
+        dir =
+                new File(
+                        BuildConfig.DEBUG ? app.getExternalFilesDir(null) : app.getFilesDir(),
+                        "logs");
         if (!dir.exists() && !dir.mkdirs()) {
             Log.w(TAG, "could not create log directory " + dir);
         }

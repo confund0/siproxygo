@@ -52,7 +52,6 @@
     <string name="contacts">Kōntakty</string>
     <string name="contact">Kōntakt</string>
     <string name="cancel">Pociep</string>
-    <string name="set">Nasztaluj</string>
     <string name="add">Przidej</string>
     <string name="edit">Edytuj</string>
     <string name="delete">Wymaż</string>
@@ -67,13 +66,9 @@
     <string name="problem_connecting_to_account">Niy idzie połōnczyć z kōntym</string>
     <string name="problem_connecting_to_accounts">Niy idzie połōnczyć z mockōm kōnt</string>
     <string name="touch_to_fix">Tyknij, coby sztelować swoje kōnta</string>
-    <string name="attach_file">Przidej zbiōr</string>
     <string name="not_in_roster">Przidać tyn kōntakt do twojij listy kōntaktōw\?</string>
     <string name="add_contact">Przidej kōntakt</string>
-    <string name="send_failed">wysyłanie sie niy podarziło</string>
     <string name="preparing_image">Rychtowanie do wysłanio ôbrozka</string>
-    <string name="preparing_images">Rychtowanie do wysłanio ôbrozkōw</string>
-    <string name="sharing_files_please_wait">Udostympnianie zbiorōw. Czekej…</string>
     <string name="action_clear_history">Wymaż historyjo</string>
     <string name="clear_conversation_history">Wymaż historyjo kōnwersacyje</string>
     <string name="clear_histor_msg">Chcesz wymazać wszyjske wiadōmości we tyj godce? 
@@ -91,9 +86,6 @@
     <string name="openkeychain_required_long"><![CDATA[%1$s używo <b>OpenKeychain</b>, żeby szyfrować i ôdszyfrowować wiadōmości i zarzōndzać twojimi publicznymi kluczami.<br><br>OpenKeychain je na licyncyji GPLv3+ i je dostympny we F-Droid abo Google Play.<br><br><small>(Puść %1$s na nowo po zainstalowaniu.)</small>]]></string>
     <string name="restart">Zresztartuj</string>
     <string name="install">Zainstaluj</string>
-    <string name="openkeychain_not_installed">Zainstaluj OpenKeychain</string>
-    <string name="offering">ôferowanie…</string>
-    <string name="waiting">czekanie…</string>
     <string name="no_pgp_key">Niy szło znojś klucza OpenPGP</string>
     <string name="contact_has_no_pgp_key">Niy idzie zaszyfrować twojij wiadōmości, bo tyn kōntakt niy ôgłoszo swojigo publicznego klucza.
 \n
@@ -102,9 +94,6 @@
     <string name="contacts_have_no_pgp_keys">Niy idzie zaszyfrować twojij wiadōmości bo twoje kōntakty niy ôgłoszajōm swojich kluczy publicznych.
 \n
 \n<small>Poproś, żeby nasztalowały OpenPGP.</small></string>
-    <string name="pref_general">Bazowe</string>
-    <string name="pref_accept_files">Akceptuj zbiory</string>
-    <string name="pref_accept_files_summary">Autōmatycznie akceptuj zbiory myńsze niż…</string>
     <string name="pref_attachments">Przidowki</string>
     <string name="pref_notification_settings">Powiadōmiynie</string>
     <string name="pref_vibrate">Wibracyje</string>
@@ -117,19 +106,11 @@
     <string name="pref_call_ringtone_summary">Zwōnek przi przichodzōncych połōnczyniach</string>
     <string name="pref_notification_grace_period">Czas bez powiadōmiyń</string>
     <string name="pref_notification_grace_period_summary">Dugość czasu, kej powiadōmiynia sōm wyciszōne po wykryciu aktywności na jednyj z twojich inkszych maszin.</string>
-    <string name="pref_advanced_options">Rozszyrzōne</string>
     <string name="pref_never_send_crash_summary">Jak wysyłosz sztreki sztapla, to pōmogosz przi budowaniu</string>
     <string name="pref_confirm_messages">Potwierdzynia wiadōmości</string>
     <string name="pref_confirm_messages_summary">Przizwōl na wysyłanie do ôsōb ze listy kōntaktōw informacyje ô twojim dostaniu i przeczytaniu wiadōmości ôd nich</string>
-    <string name="pref_prevent_screenshots">Blokuj zopisy ekranu</string>
-    <string name="pref_prevent_screenshots_summary">Skryj zawartość aplikacyje we szaltrze aplikacyji i zablokuj zopisy ekranu</string>
-    <string name="pref_ui_options">UI</string>
     <string name="openpgp_error">OpenKeychain zgłosiyło błōnd.</string>
-    <string name="bad_key_for_encryption">Zły klucz szyfrowanio.</string>
     <string name="accept">Akceptować</string>
-    <string name="error">Doszło do błyndu</string>
-    <string name="recording_error">Błōnd</string>
-    <string name="your_account">Twoje kōnto</string>
     <string name="send_presence_updates">Wysyłej powiadōmiynia ôbecności</string>
     <string name="receive_presence_updates">Dostowej powiadōmiynia ôbecności</string>
     <string name="ask_for_presence_updates">Poproś ô powiadōmiynia ôbecności</string>
@@ -166,14 +147,8 @@
     <string name="encryption_choice_pgp">OpenPGP</string>
     <string name="encryption_choice_omemo">OMEMO</string>
     <string name="mgmt_account_delete">Wymaż kōnto</string>
-    <string name="mgmt_account_disable">Zastow tymczasowo</string>
     <string name="mgmt_account_publish_avatar">Publikuj awatar</string>
-    <string name="mgmt_account_publish_pgp">Udostympnij klucz publiczny OpenPGP</string>
-    <string name="unpublish_pgp">Wymaż klucz publiczny OpenPGP</string>
-    <string name="unpublish_pgp_message">Na zicher chcesz wymazać klucz publiczny OpenPGP ze swojij propagacyje ôbecności\?
-\nTwoje kōntakty niy bydōm już mogły wysyłać ci wiadōmości zaszyfrowanych OpenPGP.</string>
     <string name="openpgp_has_been_published">Klucz publiczny OpenPGP ôstoł ôpublikowany.</string>
-    <string name="mgmt_account_enable">Włōncz kōnto</string>
     <string name="mgmt_account_delete_confirm_text">Wymazanie kōnta wymazuje cołko historyjo godek</string>
     <string name="account_settings_jabber_id">Adresa XMPP</string>
     <string name="block_jabber_id">Zablokuj adresa XMPP</string>
@@ -182,7 +157,6 @@
     <string name="invalid_jid">To niyma noleżno adresa XMPP</string>
     <string name="error_out_of_memory">Brak pamiyńci. Ôbroz je za srogi</string>
     <string name="add_phone_book_text">Chcesz przidać %s do listy kōntaktōw\?</string>
-    <string name="server_info_push">XEP-0357: Push</string>
     <string name="missing_public_keys">Brak informacyje ô kluczu publicznym</string>
     <string name="install_openkeychain">Wiadōmość zaszyfrowano. Zainstaluj OpenKeychain, coby ôdszyfrować.</string>
     <string name="openpgp_messages_found">Znojdziōne nowe wiadōmości zaszyfrowane we OpenPGP</string>
@@ -200,7 +174,6 @@
     <string name="unblock_contact">Ôdblokuj kōntakt</string>
     <string name="create">Stwōrz</string>
     <string name="select">Ôbier</string>
-    <string name="contact_already_exists">Kōntakt już istniyje</string>
     <string name="join">Prziwstōń</string>
     <string name="channel_bare_jid_example">kanal@konferyncyje.prziklod.com</string>
     <string name="save_as_bookmark">Przidej za zokłodka</string>
@@ -215,8 +188,6 @@
 \n<b>Pozōr:</b> Tyn kanał bydzie doimyntnie wymazany ze serwera.</string>
     <string name="could_not_destroy_room">Niy szło wymazać kōnferyncyje</string>
     <string name="could_not_destroy_channel">Niy szło wymazać kanału</string>
-    <string name="action_edit_subject">Edytuj tytuł kōnferyncyje</string>
-    <string name="topic">Tymat</string>
     <string name="joining_conference">Przistympowanie do kōnferyncyje…</string>
     <string name="leave">Ôpuść izba</string>
     <string name="contact_added_you">Kōntakt przidoł cie do listy kōntaktōw</string>
@@ -251,17 +222,8 @@
     <string name="without_mutual_presence_updates"><b>Pozōr:</b> Wysyłanie bez powiadōmiyń ô ôbecności ze ôbōch strōn może prziniyś niyôczekowane problymy.
 \n
 \n<small>Idź do „Informacyji ô kōntakcie” i wejzdrzij do subskrypcyji ôbecności.</small></string>
-    <string name="pref_security_settings">Bezpieczyństwo</string>
     <string name="pref_allow_message_correction_summary">Przizwōl swojim kōntaktōm poprowiać wiadōmości</string>
-    <string name="pref_expert_options">Sztelōnki eksperta</string>
-    <string name="pref_expert_options_summary">Modyfikuj je pozornie</string>
     <string name="title_activity_about_x">Ô %s</string>
-    <string name="title_pref_quiet_hours">Godziny cisze</string>
-    <string name="title_pref_quiet_hours_start_time">Poczōntek</string>
-    <string name="title_pref_quiet_hours_end_time">Kōniec</string>
-    <string name="title_pref_enable_quiet_hours">Włōncz godziny cisze</string>
-    <string name="pref_quiet_hours_summary">Powiadōmiynia bydōm wyciszōne we ôbranych godzinach</string>
-    <string name="pref_expert_options_other">Inksze</string>
     <string name="toast_message_omemo_fingerprint">Ôdcisk klucza OMEMO bōł skopiowany do skrytki</string>
     <string name="conference_banned">Ôd tyj grupy mosz wykluczynie</string>
     <string name="conference_members_only">Kōnferyncyjo ino dlo czōnkōw</string>
@@ -292,14 +254,6 @@
     <string name="try_again">Sprōbuj zaś</string>
     <string name="pref_keep_foreground_service">Usuga na piyrszym planie</string>
     <string name="pref_keep_foreground_service_summary">Niy zwolo systymowi na przerwanie połōnczynio</string>
-    <string name="pref_create_backup">Stwōrz kopijo ibryczno</string>
-    <string name="pref_create_backup_summary">Kopijo ibryczno bydzie spamiyntano we %s</string>
-    <string name="notification_create_backup_title">Tworzynie kopije ibrycznyj</string>
-    <string name="notification_backup_created_title">Kopijo ibryczno stworzōno</string>
-    <string name="notification_backup_created_subtitle">Kopijo ibryczno spamiyntano we %s</string>
-    <string name="restoring_backup">Prziwrocanie ze kopije ibrycznyj</string>
-    <string name="notification_restored_backup_title">Prziwrocanie ze kopije ibrycznyj gotowe</string>
-    <string name="notification_restored_backup_subtitle">Niy zapōmnij ô aktywacyji tego kōnta.</string>
     <string name="receiving_x_file">Ôdbiyranie %1$s (skōńczōne %2$d%%)</string>
     <string name="download_x_file">Pobier %s</string>
     <string name="delete_x_file">Wymaż %s</string>
@@ -318,17 +272,13 @@
     <string name="pref_show_dynamic_tags">Dynamiczne tagi</string>
     <string name="pref_show_dynamic_tags_summary">Pokazuj etykety pod kōntaktami</string>
     <string name="enable_notifications">Włōncz powiadōmiynia</string>
-    <string name="no_conference_server_found">Niy szło znojś serwera kōnferyncyje</string>
     <string name="conference_creation_failed">Niy szło stworzić kōnferyncyje</string>
     <string name="account_image_description">Awatar kōnta</string>
-    <string name="copy_omemo_clipboard_description">Skopiuj ôdcisk klucza OMEMO do skrytki</string>
     <string name="error_no_keys_to_trust_server_error">Niy ma dostympnych kluczy dlo tego kōntaktu.
 \nNiy szło pobrać nowych kluczy ze serwera. Możno je coś niy tak ze serwerym ôd twojigo kōntaktu\?</string>
     <string name="error_no_keys_to_trust_presence">Brak dostympnych kluczy dlo tego kōntaktu.
 \nDej pozōr, czy wzajymnie powiadōmiocie sie ô ôbecności.</string>
     <string name="error_trustkeys_title">Coś poszło źle</string>
-    <string name="fetching_history_from_server">Pobiyranie historyje z serwera</string>
-    <string name="no_more_history_on_server">Kōniec historyje na serwerze</string>
     <string name="updating">Aktualizowanie…</string>
     <string name="password_changed">Hasło było zmiyniōne!</string>
     <string name="could_not_change_password">Niy szło zmiynić hasła</string>
@@ -339,8 +289,6 @@
     <string name="perform_action_with">Użyj</string>
     <string name="outcast">Wykluczōny</string>
     <string name="member">Czōnek</string>
-    <string name="ban_now">Wyklucz teroz</string>
-    <string name="members_only">Prywatne, ino dlo czōnkōw</string>
     <string name="you_are_not_participating">Niy bieresz udziału</string>
     <string name="modified_conference_options">Sztalōnki kōnferyncyje były zmiyniōne!</string>
     <string name="could_not_modify_conference_options">Niy idzie zmiynić sztelōnkōw kōnferyncyje</string>
@@ -376,8 +324,6 @@
     <string name="location">Lokalizacyjo</string>
     <string name="title_undo_swipe_out_group_chat">Ôpuś prywatno kōnferyncyjo</string>
     <string name="title_undo_swipe_out_channel">Ôpuś publiczny kanał</string>
-    <string name="pref_dont_trust_system_cas_title">Niy dufej certyfikatōm systymowym</string>
-    <string name="pref_dont_trust_system_cas_summary">Wymogej ryncznego potwiyrdzanio certyfikatōw</string>
     <string name="pref_remove_trusted_certificates_title">Wymaż certyfikaty</string>
     <string name="pref_remove_trusted_certificates_summary">Ôbier zadufane certyfikaty do wymazanio</string>
     <string name="toast_no_trusted_certs">Brak ryncznie zadufanych certyfikatōw</string>
@@ -396,14 +342,12 @@
     <string name="username">Miano ôd używocza</string>
     <string name="username_hint">Miano ôd używocza</string>
     <string name="invalid_username">Niynolezne miano ôd używocza</string>
-    <string name="download_failed_server_not_found">Pobiyranie niyudane: Niy szło znojś serwera</string>
     <string name="download_failed_file_not_found">Pobiyranie niyudane: Niy szło znojś zbioru</string>
     <string name="download_failed_could_not_connect">Pobiyranie niyudane: Niy szło połōnczyć z hostym</string>
     <string name="download_failed_could_not_write_file">Pobiyranie niyudane: Niy szło spamiyntać zbioru</string>
     <string name="download_failed_invalid_file">Pobiyranie niypodarzōne: Niynoleżny zbiōr</string>
     <string name="account_status_bind_failure">Błōnd połōnczynio</string>
     <string name="account_status_host_unknown">Serwer niy ôdpado dōmynie</string>
-    <string name="server_info_broken">Zepsute</string>
     <string name="pref_presence_settings">Dostympność</string>
     <string name="pref_away_when_screen_off">Status „W ôddali”, kej ekran je zastawiōny</string>
     <string name="pref_away_when_screen_off_summary">Ôznaczo twōj zasōb za „W ôddali”, kej ekran je zastawiōny</string>
@@ -411,12 +355,9 @@
     <string name="server_side_mam_prefs">Preferyncyje archiwizacyje po strōnie serwera</string>
     <string name="fetching_mam_prefs">Pobiyranie preferyncyji archiwizacyje. Czekej…</string>
     <string name="unable_to_fetch_mam_prefs">Niy idzie pobrać preferyncyji archiwizacyje</string>
-    <string name="captcha_hint">Wkludź tekst z ôbrozka wyżyj</string>
     <string name="certificate_chain_is_not_trusted">Lyńcuch certyfikatōw niyma zadufany</string>
     <string name="jid_does_not_match_certificate">Adresa XMPP niy pasuje do certyfikatu</string>
     <string name="action_renew_certificate">Ôdnōw certyfikat</string>
-    <string name="error_fetching_omemo_key">Błōnd pobiyranio klucza OMEMO!</string>
-    <string name="verified_omemo_key_with_certificate">Klucz OMEMO zweryfikowany certyfikatym!</string>
     <string name="account_settings_hostname">Miano hosta</string>
     <string name="account_settings_port">Port</string>
     <string name="not_a_valid_port">To niyma noleżny numer portu</string>
@@ -427,10 +368,6 @@
         <item quantity="other">%d wiadōmości</item>
     </plurals>
     <string name="load_more_messages">Zaladuj wiyncyj wiadōmości</string>
-    <string name="shared_file_with_x">Zbiōr dzielōny ze %s</string>
-    <string name="shared_image_with_x">Ôbroz dzielōny ze %s</string>
-    <string name="shared_images_with_x">Ôbrazy dzielōne ze %s</string>
-    <string name="shared_text_with_x">Tekst dzielōny ze %s</string>
     <string name="no_storage_permission">Przizwōl %1$s na dostymp do zewnyntrznego składu</string>
     <string name="no_camera_permission">Przizwōl %1$s na dostymp do aparatu</string>
     <string name="sync_with_contacts">Synchrōnizuj z kōntaktami</string>
@@ -442,28 +379,20 @@
     <string name="notify_only_when_highlighted">Powiadōmiej ino w przipodku spōmniynio ô mie</string>
     <string name="notify_never">Powiadōmiynia zastawiōne</string>
     <string name="pref_picture_compression">Kōmpresyjo ôbrazōw</string>
-    <string name="pref_picture_compression_summary">Podpowiydź: Użyj “Wybier zbiōr” zamiast “Wybier ôbroz”, coby wysłać pojedyncze ôbrozki bez kōmpresyje bez zglyndu na tyn sztalōnek.</string>
     <string name="always">Dycki</string>
     <string name="large_images_only">Ino sroge ôbrozki</string>
     <string name="battery_optimizations_enabled">Ôptymalizacyje używanio bateryje włōnczōne</string>
     <string name="battery_optimizations_enabled_dialog">Twoja maszina mo włōnczōne agresywne szporowanie bateryje, bez co %1$s może ôdbiyrać wiadōmości z ôpōźniyniym.
 \n
 \nTeroz pojawi sie prośba ô jejich zastawiynie.</string>
-    <string name="selection_too_large">Zaznaczōne przestrzyństwo je za sroge</string>
     <string name="this_field_is_required">To pole je wymogane</string>
     <string name="correct_message">Poprow wiadōmość</string>
     <string name="send_corrected_message">Wyślij poprawiōno wiadōmość</string>
     <string name="no_keys_just_confirm">Tyn kōntakt już bōł ôd ciebie zweryfikowany. Bez wybranie “Gotowe” ino potwiyrdzosz, że %s noleży do tyj grupowyj godki.</string>
     <string name="this_account_is_disabled">To kōnto było ôd ciebie zastawiōne</string>
-    <string name="security_error_invalid_file_access">Feler bezpieczyństwa: niynoleżny dostymp do zbioru!</string>
     <string name="no_application_to_share_uri">Niy szło znojś aplikacyje do udostympniynio URI</string>
     <string name="share_uri_with">Udostympnij URI ze pōmocōm…</string>
-    <string name="magic_create_text">Pokludzymy cie bez proces tworzynio kōnta na conversations.im.¹
-\nKej ôbieresz conversations.im za liferanta, to poradzisz kōmunikować sie ze używoczami inkszych liferantōw, jeźli podosz im swoja połno adresa XMPP.</string>
-    <string name="your_full_jid_will_be">Twoja połno adresa XMPP to: %s</string>
     <string name="create_account">Stwōrz kōnto</string>
-    <string name="use_own_provider">Użyj inkszego serwera</string>
-    <string name="pick_your_username">Ôbier miano ôd używocza</string>
     <string name="pref_manually_change_presence">Regyruj dostympnościōm ryncznie</string>
     <string name="pref_manually_change_presence_summary">Sztaluj dostympność we ôknie edytowanio wiadōmości statusu.</string>
     <string name="status_message">Status</string>
@@ -472,7 +401,6 @@
     <string name="presence_away">Fōrt</string>
     <string name="presence_xa">Niy ma</string>
     <string name="presence_dnd">Zajynte</string>
-    <string name="secure_password_generated">Bezpieczne hasło je wygynerowane</string>
     <string name="device_does_not_support_battery_op">Twoja maszina niy przizwolo na zastawiynie ôptymalizacyje bateryje</string>
     <string name="registration_please_wait">Registracyjo niy podarziła sie: sprōbuj niyskorzij</string>
     <string name="registration_password_too_weak">Registracyjo niy podarziła sie: hasło za słabe</string>
@@ -486,8 +414,6 @@
     <string name="pref_broadcast_last_activity">Roznajmuj użycie</string>
     <string name="pref_broadcast_last_activity_summary">Informuje twoje kōntakty ô tym, kedy używosz Conversations</string>
     <string name="pref_privacy">Prywatność</string>
-    <string name="pref_theme_options">Tymat</string>
-    <string name="pref_theme_options_summary">Wybier paleta farbōw</string>
     <string name="pref_theme_automatic">Autōmatycznie</string>
     <string name="pref_theme_light">Jasny</string>
     <string name="pref_theme_dark">Ciymny</string>
@@ -507,16 +433,9 @@
     <string name="remote_server_timeout">Brak ôdpowiedzi ôd zdalnego serwera</string>
     <string name="unable_to_update_account">Niy szło zaktualizować kōnta</string>
     <string name="report_jid_as_spammer">Zgłoś ta adresa XMPP za spamowanie.</string>
-    <string name="pref_delete_omemo_identities">Wymaż tożsamości OMEMO</string>
-    <string name="pref_delete_omemo_identities_summary">Wygyneruj jeszcze roz klucze OMEMO. Wszyske twoje kōntakty bydōm musiały cie zaś zweryfikować. Użyj tego ino w ôstateczności.</string>
-    <string name="delete_selected_keys">Wymaż zaznaczōne klucze</string>
     <string name="error_publish_avatar_offline">Potrzebne połōnczynie, coby ôpublikować twōj awatar.</string>
     <string name="show_error_message">Pokoż kōmunikaty felerōw</string>
     <string name="error_message">Kōmunikat ô felerze</string>
-    <string name="data_saver_enabled">Szporowanie danych je włōnczōne</string>
-    <string name="data_saver_enabled_explained">Twōj systym ôperacyjny blokuje dostymp do internetu %1$s, jak ôn funguje we zadku. Coby dostować powiadōmiynia ô nowych wiadōmościach, trzeba dać %1$s niyôgraniczōny dostymp do internetu, kedy szporowanie danych je włōnczōne.
-\n%1$s bydzie durch ôgraniczoł transfer danych, kedy ino to je możliwe.</string>
-    <string name="device_does_not_support_data_saver">Twoja maszina niy spiyro zastawianio szporowanio danych dlo %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Niy szło stworzić tymczasowego zbioru</string>
     <string name="copy_fingerprint">Skopiyruj ôdcisk</string>
     <string name="all_omemo_keys_have_been_verified">Wszyske twoje klucze OMEMO sōm zweryfikowane</string>
@@ -525,15 +444,9 @@
     <string name="please_wait_for_keys_to_be_fetched">Czekej na ściōngniyńcie kluczy</string>
     <string name="share_as_uri">Udostympnij bez URI XMPP</string>
     <string name="pref_blind_trust_before_verification">Ôd Razu Ufej Przed Weryfikacyjōm</string>
-    <string name="blindly_trusted_omemo_keys">Ôd razu zaufane klucze OMEMO, to znaczy mogōm noleżeć do kogoś inkszego abo ftoś może sie podepnōńć.</string>
     <string name="not_trusted">Niezaufane</string>
     <string name="invalid_barcode">Niynoleżny kod kryskowy 2D</string>
-    <string name="pref_clean_cache_summary">Wypucuj cache (używane ôd fotoaparatu)</string>
-    <string name="pref_clean_cache">Wysnoż cache</string>
-    <string name="pref_clean_private_storage">Wysnoż prywatny skłod</string>
-    <string name="pref_clean_private_storage_summary">Wysnoż prywatny skłod, kaj sōm trzimane zbiory (mogōm być pobrane zaś z serwera)</string>
     <string name="i_followed_this_link_from_a_trusted_source">Trefiōłch tyn link we zaufanym zdrzōdle</string>
-    <string name="verifying_omemo_keys_trusted_source">Zaroz zweryfikujesz klucz OMEMO %1$s bez klikniyńcie w link. To je bezpiecznie ino, kej link je ze zaufanego zdrzōdła, kaj ino %2$s mōg go ôpublikować.</string>
     <string name="verifying_omemo_keys_trusted_source_account">Zaroz zweryfikujesz klucze OMEMO swojego kōnta. To je bezpieczne ino jeźli ôtwiyrosz tyn link ze zaufanego zdrzōdła, kaj ino ty możesz ôpublikować tyn link.</string>
     <string name="continue_btn">Dalij</string>
     <string name="verify_omemo_keys">Zweryfikuj klucze OMEMO</string>
@@ -571,8 +484,6 @@
     </plurals>
     <string name="pref_automatically_delete_messages">Autōmatyczne wymazowanie wiadōmości</string>
     <string name="pref_automatically_delete_messages_description">Autōmatycznie wymazuj z tyj masziny wiadōmości starsze aniżeli skōnfigurowany ôkres czasu.</string>
-    <string name="encrypting_message">Szyfrowanie wiadōmości</string>
-    <string name="not_fetching_history_retention_period">Bez pobiyranio wiadōmości bez lokalny ôkres retyncyje.</string>
     <string name="transcoding_video">Kōmpresowanie filmu</string>
     <string name="contact_blocked_past_tense">Kōntakt zablokowany.</string>
     <string name="pref_notifications_from_strangers">Powiadōmiynia ôd cudzych ludzi</string>
@@ -580,7 +491,6 @@
     <string name="received_message_from_stranger">Prziszła widōmość ôd kogoś cudzego</string>
     <string name="block_stranger">Zablokuj cudzo ôsoba</string>
     <string name="block_entire_domain">Zablokuj cołko dōmyna</string>
-    <string name="online_right_now">teroz online</string>
     <string name="retry_decryption">Sprōbuj zaś ôdszyfrować</string>
     <string name="session_failure">Feler sesyje</string>
     <string name="sasl_downgrade">Starszy mechanizm SASL</string>
@@ -590,18 +500,12 @@
     <string name="pref_headsup_notifications_summary">Pokazuj powiadōmiynia Heads-up</string>
     <string name="today">Dzisiej</string>
     <string name="yesterday">Wczorej</string>
-    <string name="pref_validate_hostname">Potwiyrdź miano ôd hosta ze pōmocōm DNSSEC</string>
-    <string name="pref_validate_hostname_summary">Certyfikaty serwera, co posiadajōm noleżne miano ôd hosta, sōm uznowane za zweryfikowane</string>
     <string name="certificate_does_not_contain_jid">Certyfikat niy zawiyro adresy XMPP</string>
-    <string name="server_info_partial">czyńściowo</string>
     <string name="copy_to_clipboard">Skopiyruj do skrytki</string>
     <string name="message_copied_to_clipboard">Wiadōmość skopiyrowano do skrytki</string>
     <string name="message">Wiadōmość</string>
-    <string name="private_messages_are_disabled">Prywatne wiadōmości sōm zastawiōne</string>
     <string name="mtm_accept_cert">Zaakceptować niyznōmy certyfikat\?</string>
     <string name="mtm_trust_anchor">Certyfikat ôd serwera niy ma podpisany ôd znōmego Amtu Certyfikacyje.</string>
-    <string name="mtm_accept_servername">Zaakceptować niypasujōnce miano ôd serwera\?</string>
-    <string name="mtm_hostname_mismatch">Niy idzie potwiyrdzić serwera za “%s. Certyfikat je ważny ino dlo:</string>
     <string name="mtm_connect_anyway">Chcesz kōntynuować połōnczynie\?</string>
     <string name="mtm_cert_details">Informacyje certyfikatu:</string>
     <string name="once">Roz</string>
@@ -632,7 +536,6 @@
     <string name="action_unfix_from_location">Ôdblokuj pozycyjo</string>
     <string name="action_copy_location">Skopiyruj lokalizacyjo</string>
     <string name="action_share_location">Udostympnij lokalizacyjo</string>
-    <string name="action_directions">Kerōnki</string>
     <string name="title_activity_share_location">Udostympniej lokalizacyjo</string>
     <string name="title_activity_show_location">Pokazuj lokalizacyjo</string>
     <string name="share">Udostympnij</string>
@@ -642,11 +545,8 @@
     <string name="search_messages">Szukej we widōmościach</string>
     <string name="gif">GIF</string>
     <string name="view_conversation">Pokoż kōnwersacyjo</string>
-    <string name="pref_use_share_location_plugin">Przidowek Udostympnianio Lokalizacyje</string>
-    <string name="pref_use_share_location_plugin_summary">Użyj Przidowka Udostympnianio Lokalizacyje zamiast wbudowanyj karty</string>
     <string name="copy_link">Skopiyruj URL</string>
     <string name="copy_jabber_id">Skopiyruj adresa XMPP</string>
-    <string name="p1_s3_filetransfer">Udostympnianie zbiorōw bez HTTP S3</string>
     <string name="pref_start_search">Bezpostrzednie wyszukowanie</string>
     <string name="pref_start_search_summary">Na ekranie “Zacznij kōnwersacyjo” ôtwōrz tastatura i wraź kursōr w polu wyszukowanio</string>
     <string name="group_chat_avatar">Awatar kōnwersacyje</string>
@@ -672,62 +572,19 @@
     <string name="silent_messages_channel_description">Ta kategoryjo powiadōmiyń je używano coby pokazować powiadōmiynia, co niy powodujōm żodnych klangōw. Bez tyn przikłod w czasie aktywności na inkszyj maszinie (ôkres karyncyje).</string>
     <string name="delivery_failed_channel_name">Niypodarzōne wysyłki</string>
     <string name="pref_message_notification_settings">Sztalōnki powiadōmiyń wiadōmości</string>
-    <string name="pref_incoming_call_notification_settings">Sztalōnki powiadōmiyń dlo połōnczyń, co przichodzōm</string>
     <string name="pref_more_notification_settings_summary">Ważność, Klang, Wibracyjo</string>
     <string name="video_compression_channel_name">Kōmpresyjo wideo</string>
-    <string name="group_chat_members">Uczestnicy</string>
     <string name="media_browser">Przeglōndarka mediōw</string>
     <string name="security_violation_not_attaching_file">Zbiōr pōminiynty skirz naruszynio bezpiyczyństwa.</string>
     <string name="pref_video_compression">Jakość wideo</string>
-    <string name="pref_video_compression_summary">Niższo jakość gwarantuje myńszo srogość</string>
     <string name="video_360p">Postrzednio (360p)</string>
     <string name="video_720p">Wysoko (720p)</string>
-    <string name="cancelled">pociepniynte</string>
     <string name="already_drafting_message">Już tworzisz nowo wiadōmość.</string>
     <string name="feature_not_implemented">Funkcyjo niyzaimplymyntowano</string>
-    <string name="invalid_country_code">Niynoleżny kod kraju</string>
-    <string name="choose_a_country">Ôbier kroj</string>
-    <string name="phone_number">numer telefōnu</string>
-    <string name="verify_your_phone_number">Zweryfikuj swōj numer telefōnu</string>
-    <string name="enter_country_code_and_phone_number">Quicksy wyśle SMS (mogōm być naliczane płaty) coby zweryfikować numer telefōnu. Wpisz kod ôd kraju i numer telefōnu:</string>
-    <string name="we_will_be_verifying"><![CDATA[Zweryfikujymy numer telefōnu <br/><br/><b>%s</b><br/><br/>Zgodzo sie wszysko, abo chcesz zmiynić numer?]]></string>
-    <string name="not_a_valid_phone_number">%s to niy ma noleżny numer telefōnu.</string>
-    <string name="please_enter_your_phone_number">Wkludź swōj numer telefōnu.</string>
-    <string name="search_countries">Przeszukej kraje</string>
-    <string name="verify_x">Zweryfikuj %s</string>
-    <string name="we_have_sent_you_an_sms_to_x"><![CDATA[Wysłali my SMS do <b>%s</b>.]]></string>
-    <string name="we_have_sent_you_another_sms">Wysłali my dalszy SMS z 6 cyfrowym kodym.</string>
-    <string name="please_enter_pin_below">Wkludź 6-cyfrowy kod PIN niżyj.</string>
-    <string name="resend_sms">Wyślij SMS zaś</string>
-    <string name="resend_sms_in">Wyślij SMS zaś (%s)</string>
-    <string name="wait_x">Czekej (%s)</string>
     <string name="back">nazod</string>
-    <string name="possible_pin">Autōmatycznie bōł wrażōny prowdopodobny PIN ze skrytki.</string>
-    <string name="please_enter_pin">Wkludź 6-cyfrowy PIN.</string>
-    <string name="abort_registration_procedure">Na zicher chcesz przerwać procedura registracyje\?</string>
     <string name="yes">Ja</string>
     <string name="no">Niy</string>
-    <string name="verifying">Weryfikowanie…</string>
-    <string name="requesting_sms">Żōndanie SMS…</string>
-    <string name="incorrect_pin">Wkludzōny PIN je niynoleżny.</string>
-    <string name="pin_expired">Wysłany ôd nos PIN straciōł ważność.</string>
-    <string name="unknown_api_error_network">Niyznōmy feler necu.</string>
-    <string name="unknown_api_error_response">Niyznōmo ôdpowiydź serwera.</string>
-    <string name="unable_to_connect_to_server">Niy idzie sie połōnczyć z serwerym.</string>
-    <string name="unable_to_establish_secure_connection">Niy idzie dostać bezpiecznego połōnczynio.</string>
-    <string name="unable_to_find_server">Niy szło znojś serwera.</string>
-    <string name="something_went_wrong_processing_your_request">Coś poszło źle przi przetworzaniu twojigo żōndanio.</string>
-    <string name="invalid_user_input">Niynoleżny wert używocza</string>
-    <string name="temporarily_unavailable">Tymczasowo niydostympne. Sprōbuj niyskorzij.</string>
-    <string name="no_network_connection">Brak połōnczynio z necym.</string>
-    <string name="try_again_in_x">Sprōbuj zaś za %s</string>
-    <string name="rate_limited">Limit pytań spotrzebowany</string>
     <string name="too_many_attempts">Za moc prōb</string>
-    <string name="the_app_is_out_of_date">Używosz zastarzałyj wersyje aplikacyje.</string>
-    <string name="update">Aktualizuj</string>
-    <string name="logged_in_with_another_device">Twōj numer telefōnu je aktualnie wlogowany na inkszyj maszinie.</string>
-    <string name="enter_your_name_instructions">Wkludź swoje miano, coby ludzie, co cie majōm we kōntaktach, wiedzieli, fto żeś je.</string>
-    <string name="enter_your_name">Wkludź swoje miano</string>
     <string name="reject_request">Ôdciepżōndanie</string>
     <string name="install_orbot">Zainstaluj Orbot</string>
     <string name="start_orbot">Puść Orbot</string>
@@ -738,15 +595,7 @@
     <string name="open_with">Ôtwōrz ze pōmocōm…</string>
     <string name="set_profile_picture">Profilowy ôbrozek Conversations</string>
     <string name="choose_account">Ôbier kōnto</string>
-    <string name="restore_backup">Prziwrōć kopijo ibryczno</string>
-    <string name="restore">Prziwrōć</string>
-    <string name="enter_password_to_restore">Wkludź swoje hasło do kōnta %s coby prziwrōcić kopijo ibryczno.</string>
-    <string name="restore_warning">Niy używej kopije ibrycznyj, coby klōnować (puszczać rōwnolygle) instalacyjo. Prziwrocanie kopije je przeznaczōne ino do migracyje abo kedy maszina była stracōno.</string>
-    <string name="unable_to_restore_backup">Niy idzie prziwrōcić kopije ibrycznyj.</string>
-    <string name="unable_to_decrypt_backup">Niy idzie ôdszyfrować kopije ibrycznyj. Je hasło noleżne\?</string>
     <string name="backup_channel_name">Kopijo i Prziwrocanie</string>
-    <string name="enter_jabber_id">Wkludź adresa XMPP</string>
-    <string name="create_group_chat">Nowo grupowo godka</string>
     <string name="create_private_group_chat">Nowo prywatno grupowo godka</string>
     <string name="create_public_channel">Nowy publiczny kanał</string>
     <string name="create_dialog_channel_name">Miano ôd kanału</string>
@@ -756,7 +605,6 @@
     <string name="this_is_an_xmpp_address">To je adresa XMPP. Podej miano.</string>
     <string name="creating_channel">Tworzynie kanału publicznego…</string>
     <string name="channel_already_exists">Tyn kanał już istniyje</string>
-    <string name="joined_an_existing_channel">Przistympujesz do istniyjōncego kanału</string>
     <string name="unable_to_set_channel_configuration">Niy szło spamiyntać kōnfiguracyje ôd kanału</string>
     <string name="search_participants">Wyszukej uczestnikōw</string>
     <string name="file_too_large">Zbiōr je za srogi</string>
@@ -764,23 +612,13 @@
     <string name="discover_channels">Ôdkryj kanały</string>
     <string name="search_channels">Wyszukej kanał</string>
     <string name="i_already_have_an_account">Już mōm kōnto</string>
-    <string name="add_existing_account">Przidej kōnto, co juz istniyje</string>
-    <string name="register_new_account">Zaregistruj nowe kōnto</string>
     <string name="this_looks_like_a_domain">To wyglōndo jak miano ôd dōmyny</string>
     <string name="add_anway">Przidej tak by tak</string>
     <string name="this_looks_like_channel">To wyglōndo jak adresa ôd kanału</string>
-    <string name="share_backup_files">Udostympnij zbiory kopiji ibrycznych</string>
-    <string name="conversations_backup">Kopijo ibryczno Conversations</string>
     <string name="event">Zdarzynie</string>
-    <string name="open_backup">Ôtwōrz kopijo ibryczno</string>
-    <string name="not_a_backup_file">Wybrany zbiōr to niy ma zbiōr kopije ibrycznyj Conversations</string>
-    <string name="account_already_setup">To kōnto już je nasztalowane</string>
-    <string name="please_enter_password">Podej hasło dlo tego kōnta</string>
     <string name="unable_to_perform_this_action">Niy idzie wykōnać tyj akcyje</string>
     <string name="open_join_dialog">Przistōmp do publicznego kanału…</string>
     <string name="sharing_application_not_grant_permission">Aplikacyjo, co udostympnio, niy dała zwōle na dostymp do tego zbioru.</string>
-    <string name="backup">Kopijo ibryczno</string>
-    <string name="category_about">Ô aplikacyji</string>
     <string name="make_call">Zazwōń</string>
     <string name="rtp_state_incoming_call">Przichodzi połōnczynie</string>
     <string name="rtp_state_incoming_video_call">Przichodzi połōnczynie wideo</string>
@@ -811,7 +649,6 @@
     <string name="audio_call">Połōnczynie audio</string>
     <string name="video_call">Połōnczynie wideo</string>
     <string name="help">Pōmoc</string>
-    <string name="microphone_unavailable">Twōj mikrofōn je niydostympny</string>
     <string name="only_one_call_at_a_time">Możesz mieć ino jedno połōnczynie w jednyj chwili.</string>
     <string name="return_to_ongoing_call">Wrōć do trwajōncego połōnczynio</string>
     <string name="could_not_switch_camera">Niy idzie zmiynić fotoaparatu</string>
@@ -838,10 +675,6 @@
     <string name="no_application_found">Żodno aplikacyjo niyznojdziōno</string>
     <string name="unable_to_parse_invite">Niy idzie przetworzić zaproszynio</string>
     <string name="server_does_not_support_easy_onboarding_invites">Serwer niy spiyro gynerowanio zaproszyń</string>
-    <string name="no_active_accounts_support_this">Żodne aktywne kōnta niy spiyrajōm tyj funkcyje</string>
-    <string name="backup_started_message">Tworzynie kopije ibrycznyj je puszczōne. Dostaniesz powiadōmiynie, jak bydzie gotowo.</string>
     <string name="unable_to_enable_video">Niy idzie włōnczyć wideo.</string>
     <string name="plain_text_document">Dokumynt ze samym tekstym</string>
-    <string name="account_registrations_are_not_supported">Registracyjo kōnt niy je spiyrano</string>
-    <string name="no_xmpp_adddress_found">Żodno adresa XMPP niyznojdziōno</string>
 </resources>

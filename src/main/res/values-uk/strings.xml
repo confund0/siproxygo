@@ -47,7 +47,6 @@
     <string name="contacts">Контакти</string>
     <string name="contact">Контакт</string>
     <string name="cancel">Скасувати</string>
-    <string name="set">Встановити</string>
     <string name="add">Додати</string>
     <string name="edit">Змінити</string>
     <string name="delete">Вилучити</string>
@@ -60,13 +59,9 @@
     <string name="problem_connecting_to_account">Не вдалося з’єднатися з обліковим записом</string>
     <string name="problem_connecting_to_accounts">Не вдалося з’єднатися з обліковими записами</string>
     <string name="touch_to_fix">Торкніться, щоб керувати обліковими записами</string>
-    <string name="attach_file">Прикріпити файл</string>
     <string name="not_in_roster">Цього контакту немає у Вашому списку. Бажаєте додати його\?</string>
     <string name="add_contact">Додати контакт</string>
-    <string name="send_failed">не вдалося надіслати</string>
     <string name="preparing_image">Підготовка до передачі зображення</string>
-    <string name="preparing_images">Підготовка до передачі зображень</string>
-    <string name="sharing_files_please_wait">Файли надсилаються. Зачекайте, будь ласка…</string>
     <string name="action_clear_history">Стерти історію</string>
     <string name="clear_conversation_history">Стерти історію розмов</string>
     <string name="clear_histor_msg">Дійсно вилучити всі повідомлення цієї розмови?
@@ -83,9 +78,6 @@
     <string name="openkeychain_required">OpenKeychain</string>
     <string name="restart">Перезапустити</string>
     <string name="install">Встановити</string>
-    <string name="openkeychain_not_installed">Будь ласка, встановіть OpenKeychain</string>
-    <string name="offering">пропонування…</string>
-    <string name="waiting">очікування…</string>
     <string name="no_pgp_key">Не знайдено ключа OpenPGP</string>
     <string name="contact_has_no_pgp_key">Не вдалося зашифрувати повідомлення, оскільки контакт не повідомляє свій публічний ключ.
 \n
@@ -94,9 +86,6 @@
     <string name="contacts_have_no_pgp_keys">Не вдалося зашифрувати повідомлення, оскільки контакти не повідомляють свої публічні ключі.
 \n
 \n<small>Будь ласка, попросіть співрозмовників налаштувати OpenPGP.</small></string>
-    <string name="pref_general">Загальне</string>
-    <string name="pref_accept_files">Приймати файли</string>
-    <string name="pref_accept_files_summary">Автоматично приймати файли менші за…</string>
     <string name="pref_attachments">Вкладення</string>
     <string name="pref_notification_settings">Сповіщення</string>
     <string name="pref_vibrate">Вібрувати</string>
@@ -108,17 +97,11 @@
     <string name="pref_notification_sound_summary">Звук сповіщень для нових повідомлень</string>
     <string name="pref_notification_grace_period">Період очікування</string>
     <string name="pref_notification_grace_period_summary">Час, протягом якого сповіщення вимкнені після виявлення активності на іншому пристрої.</string>
-    <string name="pref_advanced_options">Розширені</string>
     <string name="pref_never_send_crash_summary">Надсилаючи звіти про збої, Ви допомагаєте розвивати застосунок</string>
     <string name="pref_confirm_messages">Підтвердження прочитання</string>
     <string name="pref_confirm_messages_summary">Якщо ввімкнено, співрозмовники бачитимуть, коли Ви прочитали їхні повідомлення.</string>
-    <string name="pref_ui_options">Інтерфейс користувача</string>
     <string name="openpgp_error">Програма OpenKeychain повідомила про помилку.</string>
-    <string name="bad_key_for_encryption">Неприйнятний ключ для шифрування.</string>
     <string name="accept">Прийняти</string>
-    <string name="error">Сталася помилка</string>
-    <string name="recording_error">Помилка</string>
-    <string name="your_account">Ваш обліковий запис</string>
     <string name="send_presence_updates">Повідомляти про присутність</string>
     <string name="receive_presence_updates">Отримувати оновлення присутності</string>
     <string name="ask_for_presence_updates">Надіслати запит на оновлення присутності</string>
@@ -153,14 +136,8 @@
     <string name="encryption_choice_pgp">OpenPGP</string>
     <string name="encryption_choice_omemo">OMEMO</string>
     <string name="mgmt_account_delete">Вилучити обліковий запис</string>
-    <string name="mgmt_account_disable">Тимчасово вимкнути</string>
     <string name="mgmt_account_publish_avatar">Опублікувати аватар</string>
-    <string name="mgmt_account_publish_pgp">Опублікувати публічний ключ OpenPGP</string>
-    <string name="unpublish_pgp">Вилучити публічний ключ OpenPGP</string>
-    <string name="unpublish_pgp_message">Ви впевнені, що хочете вилучити свій публічний ключ OpenPGP з оголошення про присутність\?
-\nВаші контакти більше не зможуть надсилати Вам повідомлення, зашифровані OpenPGP.</string>
     <string name="openpgp_has_been_published">Публічний ключ OpenPGP опубліковано.</string>
-    <string name="mgmt_account_enable">Увімкнути обліковий запис</string>
     <string name="mgmt_account_delete_confirm_text">Ви впевнені, що хочете видалити свій обліковий запис? Видалення облікового запису знищить усю Вашу історію спілкування</string>
     <string name="account_settings_jabber_id">Адреса XMPP</string>
     <string name="block_jabber_id">Заблокувати адресу XMPP</string>
@@ -169,7 +146,6 @@
     <string name="invalid_jid">Це недійсна адреса XMPP</string>
     <string name="error_out_of_memory">Пам’ять вичерпано. Завелике зображення</string>
     <string name="add_phone_book_text">Бажаєте додати %s до своєї книги контактів?</string>
-    <string name="server_info_push">XEP-0357: Push-повідомлення</string>
     <string name="missing_public_keys">Бракує інформації про публічний ключ</string>
     <string name="install_openkeychain">Повідомлення зашифровано. Щоб його розшифрувати, будь ласка, встановіть OpenKeychain.</string>
     <string name="openpgp_messages_found">Знайдено нові повідомлення, зашифровані OpenPGP</string>
@@ -187,7 +163,6 @@
     <string name="unblock_contact">Розблокувати контакт</string>
     <string name="create">Створити</string>
     <string name="select">Вибрати</string>
-    <string name="contact_already_exists">Контакт уже існує</string>
     <string name="join">Приєднатися</string>
     <string name="channel_bare_jid_example">channel@conference.example.com</string>
     <string name="save_as_bookmark">Зберегти до закладок</string>
@@ -202,8 +177,6 @@
 \n<b>Увага:</b> Канал буде вилучено, а дані стерто з сервера.</string>
     <string name="could_not_destroy_room">Не вдалося вилучити груповий чат</string>
     <string name="could_not_destroy_channel">Не вдалося закрити канал</string>
-    <string name="action_edit_subject">Редагувати тему групи</string>
-    <string name="topic">Тема</string>
     <string name="joining_conference">Приєднання до групи…</string>
     <string name="leave">Вийти</string>
     <string name="contact_added_you">Контакт додав Вас до свого списку контактів</string>
@@ -238,17 +211,8 @@
     <string name="without_mutual_presence_updates"><b>Попередження:</b> Надсилання без взаємної згоди на оновлення присутності може спричинити неочікувані проблеми.
 \n
 \n<small>Перегляньте деталі контакту та перевірте отримання стану присутності.</small></string>
-    <string name="pref_security_settings">Безпека</string>
     <string name="pref_allow_message_correction_summary">Дозволити контактам редагувати свої повідомлення після надсилання</string>
-    <string name="pref_expert_options">Експертні налаштування</string>
-    <string name="pref_expert_options_summary">Будь ласка, будьте обережними з цим</string>
     <string name="title_activity_about_x">Про %s</string>
-    <string name="title_pref_quiet_hours">Години тиші</string>
-    <string name="title_pref_quiet_hours_start_time">Час початку</string>
-    <string name="title_pref_quiet_hours_end_time">Час завершення</string>
-    <string name="title_pref_enable_quiet_hours">Увімкнути години тиші</string>
-    <string name="pref_quiet_hours_summary">Сповіщення не звучатимуть під час годин тиші</string>
-    <string name="pref_expert_options_other">Інше</string>
     <string name="toast_message_omemo_fingerprint">Цифровий підпис OMEMO скопійовано</string>
     <string name="conference_banned">Вам заборонили доступ до цієї групи</string>
     <string name="conference_members_only">Ця група лише для учасників</string>
@@ -279,14 +243,6 @@
     <string name="try_again">Спробуйте ще</string>
     <string name="pref_keep_foreground_service">Процес на передньому плані</string>
     <string name="pref_keep_foreground_service_summary">Не дозволяє операційній системі переривати Ваше з’єднання</string>
-    <string name="pref_create_backup">Створити резервну копію</string>
-    <string name="pref_create_backup_summary">Резервні копії зберігатимуться до %s</string>
-    <string name="notification_create_backup_title">Створення резервних копій</string>
-    <string name="notification_backup_created_title">Резервну копію створено</string>
-    <string name="notification_backup_created_subtitle">Резервну копію збережено до %s</string>
-    <string name="restoring_backup">Відновлення з резервної копії</string>
-    <string name="notification_restored_backup_title">Відновлено з резервної копії</string>
-    <string name="notification_restored_backup_subtitle">Не забудьте ввімкнути обліковий запис.</string>
     <string name="receiving_x_file">Отримання %1$s (%2$d%% завершено)</string>
     <string name="download_x_file">Завантажити %s</string>
     <string name="delete_x_file">Вилучити %s</string>
@@ -305,17 +261,13 @@
     <string name="pref_show_dynamic_tags">Динамічні позначки</string>
     <string name="pref_show_dynamic_tags_summary">Показувати позначку «лише для читання» під контактами</string>
     <string name="enable_notifications">Увімкнути сповіщення</string>
-    <string name="no_conference_server_found">Не знайдено сервер групи</string>
     <string name="conference_creation_failed">Не вдалося створити групу</string>
     <string name="account_image_description">Зображення облікового запису</string>
-    <string name="copy_omemo_clipboard_description">Копіювати цифровий підпис OMEMO</string>
     <string name="error_no_keys_to_trust_server_error">Немає ключів, які б можна було використати для цього контакту.
 \nНе вдалося отримати нові ключі з сервера. Можливо, щось не так із сервером контактів\?</string>
     <string name="error_no_keys_to_trust_presence">Для цього контакту відсутні потрібні ключі.
 \nПеревірте, що ви обмінялися інформацією про присутність.</string>
     <string name="error_trustkeys_title">Щось пішло не так</string>
-    <string name="fetching_history_from_server">Отримання історії з сервера</string>
-    <string name="no_more_history_on_server">Більше немає історії на сервері</string>
     <string name="updating">Оновлення…</string>
     <string name="password_changed">Пароль змінено!</string>
     <string name="could_not_change_password">Не вдалося змінити пароль</string>
@@ -326,8 +278,6 @@
     <string name="perform_action_with">Здійснити дію з</string>
     <string name="outcast">Вигнанець</string>
     <string name="member">Учасник</string>
-    <string name="ban_now">Заборонити зараз</string>
-    <string name="members_only">Приватно, лише для членів</string>
     <string name="you_are_not_participating">Ви не берете участі</string>
     <string name="modified_conference_options">Налаштування групи змінено!</string>
     <string name="could_not_modify_conference_options">Не вдалося змінити налаштування групи</string>
@@ -362,8 +312,6 @@
     <string name="location">Місцезнаходження</string>
     <string name="title_undo_swipe_out_group_chat">Залишити приватну групу</string>
     <string name="title_undo_swipe_out_channel">Залишити публічний канал</string>
-    <string name="pref_dont_trust_system_cas_title">Не довіряти системним центрам сертифікації</string>
-    <string name="pref_dont_trust_system_cas_summary">Усі сертифікати мають бути підтверджені вручну</string>
     <string name="pref_remove_trusted_certificates_title">Вилучити сертифікати</string>
     <string name="pref_remove_trusted_certificates_summary">Вилучити сертифікати, які було підтверджено вручну</string>
     <string name="toast_no_trusted_certs">Немає сертифікатів, підтверджених вручну</string>
@@ -383,24 +331,19 @@
     <string name="username">Ім’я користувача</string>
     <string name="username_hint">Ім’я користувача</string>
     <string name="invalid_username">Таке ім’я користувача недопустиме</string>
-    <string name="download_failed_server_not_found">Завантаження не вдалося: сервер не знайдено</string>
     <string name="download_failed_file_not_found">Завантаження не вдалося: файл не знайдено</string>
     <string name="download_failed_could_not_connect">Завантаження не вдалося: неможливо з’єднатися з вузлом</string>
     <string name="download_failed_could_not_write_file">Завантаження не вдалося: неможливо записати файл</string>
     <string name="account_status_bind_failure">Прив’язка не спрацювала</string>
     <string name="account_status_host_unknown">Не несе відповідальності за домен</string>
-    <string name="server_info_broken">Поламано</string>
     <string name="pref_presence_settings">Доступність</string>
     <string name="mam_prefs">Налаштування архівації</string>
     <string name="server_side_mam_prefs">Налаштування архівації на стороні сервера</string>
     <string name="fetching_mam_prefs">Отримання налаштувань архівації. Будь ласка, зачекайте…</string>
     <string name="unable_to_fetch_mam_prefs">Не вдалося отримати налаштування архівації</string>
-    <string name="captcha_hint">Уведіть текст із зображення вище</string>
     <string name="certificate_chain_is_not_trusted">Недовірений ланцюжок сертифікатів</string>
     <string name="jid_does_not_match_certificate">Адреса XMPP не відповідає сертифікату</string>
     <string name="action_renew_certificate">Оновити сертифікат</string>
-    <string name="error_fetching_omemo_key">Помилка отримання ключа OMEMO!</string>
-    <string name="verified_omemo_key_with_certificate">Ключ OMEMO звірено з сертифікатом!</string>
     <string name="account_settings_hostname">Назва вузла</string>
     <string name="account_settings_port">Порт</string>
     <string name="not_a_valid_port">Це недійсний номер порту</string>
@@ -412,34 +355,22 @@
         <item quantity="other">%d повідомлень</item>
     </plurals>
     <string name="load_more_messages">Завантажити більше повідомлень</string>
-    <string name="shared_file_with_x">Файл надіслано %s</string>
-    <string name="shared_image_with_x">Зображення надіслано %s</string>
-    <string name="shared_images_with_x">Зображення надіслано %s</string>
-    <string name="shared_text_with_x">Текст надіслано %s</string>
     <string name="sync_with_contacts">Інтеграція зі списком контактів</string>
     <string name="notify_on_all_messages">Сповіщати про всі повідомлення</string>
     <string name="notify_only_when_highlighted">Сповіщати, лише якщо згадують</string>
     <string name="notify_never">Сповіщення вимкнено</string>
     <string name="pref_picture_compression">Стиснення зображень</string>
-    <string name="pref_picture_compression_summary">Підказка: Обирайте «Вибрати файл» замість «Вибрати зображення», щоб надіслати окремі зображення без стиснення в обхід цього налаштування.</string>
     <string name="always">Завжди</string>
     <string name="large_images_only">Лише великі зображення</string>
     <string name="battery_optimizations_enabled">Увімкнено оптимізацію батареї</string>
-    <string name="selection_too_large">Вибрана ділянка завелика</string>
     <string name="this_field_is_required">Це поле обов’язкове</string>
     <string name="correct_message">Редагувати</string>
     <string name="send_corrected_message">Надіслати відредаговане</string>
     <string name="no_keys_just_confirm">Ви вже довіряєте цифровому підпису цієї особи. Вибираючи «Зроблено», Ви лише підтверджуєте, що %s є учасником групи.</string>
     <string name="this_account_is_disabled">Ви вимкнули цей обліковий запис</string>
-    <string name="security_error_invalid_file_access">Помилка безпеки: неправильний доступ до файлу!</string>
     <string name="no_application_to_share_uri">Не знайдено застосунку, щоб поділитися URI</string>
     <string name="share_uri_with">Поділитися URI…</string>
-    <string name="magic_create_text">Ми допоможемо Вам створити обліковий запис на conversations.im.
-\nОбравши conversations.im в якості свого постачальника, Ви зможете спілкуватися з користувачами інших постачальників, для цього повідомте їм свою повну адресу XMPP.</string>
-    <string name="your_full_jid_will_be">Ваша повна адреса XMPP: %s</string>
     <string name="create_account">Створити обліковий запис</string>
-    <string name="use_own_provider">Застосувати дані мого постачальника</string>
-    <string name="pick_your_username">Придумайте ім’я користувача</string>
     <string name="pref_manually_change_presence">Керувати станом вручну</string>
     <string name="pref_manually_change_presence_summary">Показувати доступність під час редагування повідомлення стану.</string>
     <string name="status_message">Повідомлення стану</string>
@@ -448,7 +379,6 @@
     <string name="presence_away">Відійшов</string>
     <string name="presence_xa">Недоступний</string>
     <string name="presence_dnd">Не турбувати</string>
-    <string name="secure_password_generated">Створено надійний пароль</string>
     <string name="device_does_not_support_battery_op">Ваш пристрій не підтримує вимкнення оптимізації батареї</string>
     <string name="registration_please_wait">Реєстрація не вдалася: спробуйте ще раз пізніше</string>
     <string name="registration_password_too_weak">Реєстрація не відбулася: пароль занадто слабкий</string>
@@ -462,8 +392,6 @@
     <string name="pref_broadcast_last_activity">Показувати останню активність</string>
     <string name="pref_broadcast_last_activity_summary">Дозволити контактам бачити час Вашої останньої активності в додатку</string>
     <string name="pref_privacy">Приватність</string>
-    <string name="pref_theme_options">Тема</string>
-    <string name="pref_theme_options_summary">Виберіть колір теми</string>
     <string name="pref_theme_automatic">Автоматично</string>
     <string name="pref_theme_light">Світла</string>
     <string name="pref_theme_dark">Темна</string>
@@ -483,13 +411,9 @@
     <string name="remote_server_timeout">Затримка відповіді сервера</string>
     <string name="unable_to_update_account">Не вдалося оновити обліковий запис</string>
     <string name="report_jid_as_spammer">Надіслати скаргу про спам від цієї адреси XMPP.</string>
-    <string name="pref_delete_omemo_identities">Вилучити ідентифікаційні дані OMEMO</string>
-    <string name="pref_delete_omemo_identities_summary">Створити наново Ваші ключі OMEMO. Всі Ваші контакти будуть змушені підтвердити Вас знову. Використовуйте це, лише якщо немає іншого вибору.</string>
-    <string name="delete_selected_keys">Вилучити вибрані ключі</string>
     <string name="error_publish_avatar_offline">Потрібно підключення, щоб можна було опублікувати аватар.</string>
     <string name="show_error_message">Показати повідомлення про помилку</string>
     <string name="error_message">Повідомлення про помилку</string>
-    <string name="data_saver_enabled">Увімкнено заощадження трафіку</string>
     <string name="error_unable_to_create_temporary_file">Не вдалося створити тимчасовий файл</string>
     <string name="copy_fingerprint">Копіювати цифровий підпис</string>
     <string name="verified_fingerprints">Перевірені цифрові підписи</string>
@@ -497,15 +421,9 @@
     <string name="please_wait_for_keys_to_be_fetched">Зачекайте поки ключі отримуються</string>
     <string name="share_as_uri">Поділитися XMPP URI</string>
     <string name="pref_blind_trust_before_verification">Довіряти наосліп до підтвердження</string>
-    <string name="blindly_trusted_omemo_keys">Ключі OMEMO, яким Ви довіряєте наосліп, тобто співрозмовник може бути не тим, кому Ви довіряєте.</string>
     <string name="not_trusted">Недовірений</string>
     <string name="invalid_barcode">Недійсний QR-код</string>
-    <string name="pref_clean_cache_summary">Очистити теку з кешем (використовується застосунком Камера)</string>
-    <string name="pref_clean_cache">Очистити кеш</string>
-    <string name="pref_clean_private_storage">Очистити приватне сховище</string>
-    <string name="pref_clean_private_storage_summary">Очистити приватне сховище, де зберігаються файли (Їх можна повторно завантажити з сервера)</string>
     <string name="i_followed_this_link_from_a_trusted_source">Я перейшов за цим посиланням від довіреного джерела</string>
-    <string name="verifying_omemo_keys_trusted_source">Ви збираєтеся підтвердити ключі OMEMO для %1$s після переходу за посиланням. Це безпечно, лише якщо Ви отримали посилання з довіреного джерела, де лише %2$s міг опублікувати це посилання.</string>
     <string name="verify_omemo_keys">Підтвердити ключі OMEMO</string>
     <string name="show_inactive_devices">Показати неактивні</string>
     <string name="hide_inactive_devices">Приховати неактивні</string>
@@ -547,8 +465,6 @@
     </plurals>
     <string name="pref_automatically_delete_messages">Автоматичне вилучення повідомлень</string>
     <string name="pref_automatically_delete_messages_description">Автоматично вилучати повідомлення з цього пристрою, старіші за зазначений проміжок часу.</string>
-    <string name="encrypting_message">Шифрування повідомлення</string>
-    <string name="not_fetching_history_retention_period">Повідомлення не завантажуються з огляду на локально встановлений строк зберігання.</string>
     <string name="transcoding_video">Стиснення відео</string>
     <string name="contact_blocked_past_tense">Контакт заблоковано.</string>
     <string name="pref_notifications_from_strangers">Сповіщення від незнайомців</string>
@@ -556,7 +472,6 @@
     <string name="received_message_from_stranger">Отримано повідомлення від незнайомця</string>
     <string name="block_stranger">Заблокувати незнайомців</string>
     <string name="block_entire_domain">Заблокувати весь домен</string>
-    <string name="online_right_now">зараз у мережі</string>
     <string name="retry_decryption">Спробувати знову розшифрувати</string>
     <string name="session_failure">Помилка сесії</string>
     <string name="sasl_downgrade">Застарілий механізм SASL</string>
@@ -566,18 +481,12 @@
     <string name="pref_headsup_notifications_summary">Показувати сповіщення у виринаючих повідомленнях</string>
     <string name="today">Сьогодні</string>
     <string name="yesterday">Учора</string>
-    <string name="pref_validate_hostname">Перевіряти адресу за допомогою DNSSEC</string>
-    <string name="pref_validate_hostname_summary">Сертифікати, які містять підтверджену адресу вузла, вважаються перевіреними</string>
     <string name="certificate_does_not_contain_jid">Сертифікат не містить адреси XMPP</string>
-    <string name="server_info_partial">частково</string>
     <string name="copy_to_clipboard">Копіювати</string>
     <string name="message_copied_to_clipboard">Повідомлення скопійовано</string>
     <string name="message">Повідомлення</string>
-    <string name="private_messages_are_disabled">Приватні повідомлення вимкнено</string>
     <string name="mtm_accept_cert">Прийняти незнайомий сертифікат?</string>
     <string name="mtm_trust_anchor">Сертифікат сервера не підписано відомим центром сертифікації.</string>
-    <string name="mtm_accept_servername">Прийняти сервер із невідповідним ім’ям?</string>
-    <string name="mtm_hostname_mismatch">Серверу не вдалося авторизуватися як «%s». Сертифікат чинний лише для:</string>
     <string name="mtm_connect_anyway">Усе одно бажаєте підключитися?</string>
     <string name="mtm_cert_details">Деталі сертифіката:</string>
     <string name="once">Один раз</string>
@@ -607,7 +516,6 @@
     <string name="action_unfix_from_location">Відкріпити розташування</string>
     <string name="action_copy_location">Копіювати місцезнаходження</string>
     <string name="action_share_location">Поділитися місцезнаходженням</string>
-    <string name="action_directions">Напрямки</string>
     <string name="title_activity_share_location">Поділитися місцезнаходженням</string>
     <string name="title_activity_show_location">Показати місцезнаходження</string>
     <string name="share">Поділитися</string>
@@ -616,11 +524,8 @@
     <string name="search_messages">Шукати в повідомленнях</string>
     <string name="gif">GIF</string>
     <string name="view_conversation">Переглянути розмову</string>
-    <string name="pref_use_share_location_plugin">Додаток поширення місцезнаходження</string>
-    <string name="pref_use_share_location_plugin_summary">Використовувати додаток поширення місцезнаходження замість вбудованої карти</string>
     <string name="copy_link">Копіювати посилання</string>
     <string name="copy_jabber_id">Копіювати адресу XMPP</string>
-    <string name="p1_s3_filetransfer">Доступ до файлів через HTTP для S3</string>
     <string name="pref_start_search">Безпосередній пошук</string>
     <string name="pref_start_search_summary">На екрані «Нова розмова» показувати клавіатуру та розміщувати курсор у полі пошуку</string>
     <string name="group_chat_avatar">Зображення групи</string>
@@ -644,62 +549,19 @@
     <string name="silent_messages_channel_name">Тихі повідомлення</string>
     <string name="silent_messages_channel_description">Ця група сповіщень показує сповіщення, які не повинні супроводжуватися звуком. Наприклад, у разі активності на іншому пристрої (період очікування).</string>
     <string name="pref_message_notification_settings">Налаштування сповіщень про повідомлення</string>
-    <string name="pref_incoming_call_notification_settings">Налаштування сповіщень про вхідні виклики</string>
     <string name="pref_more_notification_settings_summary">Налаштування пріоритетів, звуку та режиму вібрації</string>
     <string name="video_compression_channel_name">Стиснення відео</string>
-    <string name="group_chat_members">Учасники</string>
     <string name="media_browser">Перегляд файлів</string>
     <string name="security_violation_not_attaching_file">Файл не долучено через порушення безпеки.</string>
     <string name="pref_video_compression">Якість відео</string>
-    <string name="pref_video_compression_summary">Менша якість означає менші файли</string>
     <string name="video_360p">Низька (360p)</string>
     <string name="video_720p">Висока (720p)</string>
-    <string name="cancelled">скасовано</string>
     <string name="already_drafting_message">Ви вже маєте чернетку повідомлення.</string>
     <string name="feature_not_implemented">Функція в розробці</string>
-    <string name="invalid_country_code">Недійсний код країни</string>
-    <string name="choose_a_country">Виберіть країну</string>
-    <string name="phone_number">номер телефону</string>
-    <string name="verify_your_phone_number">Перевірте номер телефону</string>
-    <string name="enter_country_code_and_phone_number">Quicksy надішле SMS, щоб перевірити Ваш номер телефону. Тарифами Вашого оператора може бути передбачено плату за отримання SMS. Зазначте код Вашої країни та номер телефону:</string>
-    <string name="we_will_be_verifying"><![CDATA[Ми перевіримо номер телефону<br><br><b>%s</b><br><br>Гаразд чи бажаєте вказати інший номер?]]></string>
-    <string name="not_a_valid_phone_number">%s не є дійсним номером телефону.</string>
-    <string name="please_enter_your_phone_number">Будь ласка, введіть свій номер телефону.</string>
-    <string name="search_countries">Шукати країну</string>
-    <string name="verify_x">Перевірити %s</string>
-    <string name="we_have_sent_you_an_sms_to_x"><![CDATA[SMS надіслано на <b>%s</b>.]]></string>
-    <string name="we_have_sent_you_another_sms">Ми надіслали Вам SMS із 6-цифровим кодом.</string>
-    <string name="please_enter_pin_below">Будь ласка, введіть нижче 6 цифр коду.</string>
-    <string name="resend_sms">Надіслати нове SMS</string>
-    <string name="resend_sms_in">Надіслати нове SMS (%s)</string>
-    <string name="wait_x">Будь ласка, зачекайте (%s)</string>
     <string name="back">Повернутися</string>
-    <string name="possible_pin">Код автоматично вставлений з буфера обміну.</string>
-    <string name="please_enter_pin">Будь ласка, введіть нижче код із 6 цифр.</string>
-    <string name="abort_registration_procedure">Ви впевнені, що хочете припинити процедуру реєстрації\?</string>
     <string name="yes">Так</string>
     <string name="no">Ні</string>
-    <string name="verifying">Перевірка…</string>
-    <string name="requesting_sms">Запит SMS…</string>
-    <string name="incorrect_pin">Код, який Ви ввели, неправильний.</string>
-    <string name="pin_expired">Код, який ми Вам надіслали, застарів.</string>
-    <string name="unknown_api_error_network">Невідома помилка мережі.</string>
-    <string name="unknown_api_error_response">Сервер дав незрозумілу відповідь.</string>
-    <string name="unable_to_connect_to_server">Неможливо підключитися до сервера.</string>
-    <string name="unable_to_establish_secure_connection">Неможливо встановити безпечне з’єднання.</string>
-    <string name="unable_to_find_server">Неможливо знайти сервер.</string>
-    <string name="something_went_wrong_processing_your_request">Щось пішло не так під час обробки Вашого запиту.</string>
-    <string name="invalid_user_input">Користувач зазначив неправильні дані</string>
-    <string name="temporarily_unavailable">Тимчасово недоступний. Будь ласка, спробуйте знову пізніше.</string>
-    <string name="no_network_connection">Відсутнє з’єднання з мережею.</string>
-    <string name="try_again_in_x">Будь ласка, спробуйте ще раз через %s</string>
-    <string name="rate_limited">У вас обмеження частоти звернень</string>
     <string name="too_many_attempts">Забагато спроб</string>
-    <string name="the_app_is_out_of_date">Ви користуєтеся застарілою версією застосунку.</string>
-    <string name="update">Оновити</string>
-    <string name="logged_in_with_another_device">Зараз цей номер телефону авторизований на іншому пристрої.</string>
-    <string name="enter_your_name_instructions">Будь ласка, вкажіть своє ім’я, щоб надати можливість людям, які не мають Вашого контакту, дізнатися, хто Ви є.</string>
-    <string name="enter_your_name">Вкажіть своє ім’я</string>
     <string name="reject_request">Відхилити запит</string>
     <string name="install_orbot">Встановити Orbot</string>
     <string name="start_orbot">Запустити Orbot</string>
@@ -710,15 +572,7 @@
     <string name="open_with">Відкрити…</string>
     <string name="set_profile_picture">Аватар</string>
     <string name="choose_account">Виберіть обліковий запис</string>
-    <string name="restore_backup">Відновити з резервної копії</string>
-    <string name="restore">Відновити</string>
-    <string name="enter_password_to_restore">Уведіть пароль до облікового запису %s, щоб відновити з резервної копії.</string>
-    <string name="restore_warning">Не відновлюйте ключі OMEMO з метою клонування застосунку (запускати одночасно ще один примірник). Відновлення ключів OMEMO призначене виключно для перенесення даних або на випадок втрати оригінального пристрою.</string>
-    <string name="unable_to_restore_backup">Неможливо відновити з резервної копії.</string>
-    <string name="unable_to_decrypt_backup">Не вдалося розшифрувати резервну копію. Чи правильний пароль?</string>
     <string name="backup_channel_name">Створити або відновити резервну копію</string>
-    <string name="enter_jabber_id">Уведіть адресу XMPP</string>
-    <string name="create_group_chat">Створити групу</string>
     <string name="create_private_group_chat">Створити приватну групу</string>
     <string name="create_public_channel">Створити публічний канал</string>
     <string name="create_dialog_channel_name">Назва каналу</string>
@@ -728,7 +582,6 @@
     <string name="this_is_an_xmpp_address">Це адреса XMPP. Будь ласка, надайте назву.</string>
     <string name="creating_channel">Створення публічного каналу…</string>
     <string name="channel_already_exists">Цей канал уже існує</string>
-    <string name="joined_an_existing_channel">Ви приєдналися до наявного каналу</string>
     <string name="unable_to_set_channel_configuration">Не вдалося зберегти налаштування каналу</string>
     <string name="search_participants">Шукати учасників</string>
     <string name="file_too_large">Файл надто великий</string>
@@ -736,23 +589,13 @@
     <string name="discover_channels">Пошук каналів</string>
     <string name="search_channels">Шукати канали</string>
     <string name="i_already_have_an_account">Я вже маю обліковий запис</string>
-    <string name="add_existing_account">Додати наявний обліковий запис</string>
-    <string name="register_new_account">Зареєструвати новий обліковий запис</string>
     <string name="this_looks_like_a_domain">Це схоже на ім’я домену</string>
     <string name="add_anway">Додати все одно</string>
     <string name="this_looks_like_channel">Це схоже на адресу каналу</string>
-    <string name="share_backup_files">Поділитися резервними копіями</string>
-    <string name="conversations_backup">Резервна копія</string>
     <string name="event">Подія</string>
-    <string name="open_backup">Відкрити резервну копію</string>
-    <string name="not_a_backup_file">Вибраний файл не є резервною копією</string>
-    <string name="account_already_setup">Цей обліковий запис уже налаштовано</string>
-    <string name="please_enter_password">Будь ласка, введіть пароль для цього облікового запису</string>
     <string name="unable_to_perform_this_action">Неможливо виконати цю дію</string>
     <string name="open_join_dialog">Приєднатися до відкритого каналу…</string>
     <string name="sharing_application_not_grant_permission">Застосунок для спільного доступу не надав дозволу на доступ до цього файлу.</string>
-    <string name="backup">Резервне копіювання</string>
-    <string name="category_about">Про застосунок</string>
     <string name="make_call">Виклик</string>
     <string name="rtp_state_incoming_call">Вхідний виклик</string>
     <string name="rtp_state_incoming_video_call">Вхідний відеовиклик</string>
@@ -778,7 +621,6 @@
     <string name="audio_call">Голосовий виклик</string>
     <string name="video_call">Відеовиклик</string>
     <string name="help">Допомога</string>
-    <string name="microphone_unavailable">Недоступний мікрофон</string>
     <string name="only_one_call_at_a_time">Водночас можливо здійснювати лише один виклик.</string>
     <string name="return_to_ongoing_call">Назад до активного виклику</string>
     <string name="could_not_switch_camera">Неможливо перемкнути камеру</string>
@@ -791,12 +633,8 @@
     <string name="crash_report_title">Збій %1$s</string>
     <string name="crash_report_message">Надсилаючи зі свого облікового запису XMPP звіти про збої, Ви допомагаєте розвивати %1$s.</string>
     <string name="pref_call_ringtone_summary">Мелодія для вхідних викликів</string>
-    <string name="pref_prevent_screenshots">Заборонити знімки екрана</string>
-    <string name="pref_prevent_screenshots_summary">Ховати вміст застосунку при перемиканні програм і заборонити знімки екрана</string>
     <string name="account_status_incompatible_client">Несумісний клієнт</string>
     <string name="account_status_tls_error_domain">Домен неможливо перевірити</string>
-    <string name="pref_up_push_account_summary">Обліковий запис для отримання push-повідомлень.</string>
-    <string name="pref_up_push_server_title">Сервер push</string>
     <plurals name="n_missed_calls_from_x">
         <item quantity="one">%1$d пропущений виклик від %2$s</item>
         <item quantity="few">%1$d пропущених виклики від %2$s</item>
@@ -820,12 +658,10 @@
         <item quantity="many">%d непрочитаних розмов</item>
         <item quantity="other">%d непрочитаних розмов</item>
     </plurals>
-    <string name="pref_up_push_account_title">Обліковий запис XMPP</string>
     <string name="outgoing_call_timestamp">Вихідний виклик · %s</string>
     <string name="openkeychain_required_long"><![CDATA[%1$s використовує <b>OpenKeychain</b> для шифрування/дешифрування повідомлень і керування публічними ключами.<br><br>OpenKeychain поширюється на умовах ліцензії GPLv3+ і доступний для завантаження на F-Droid та Google Play.<br><br><small>(Після встановлення необхідно перезапустити %1$s.)</small>]]></string>
     <string name="more_options">Додатково</string>
     <string name="unable_to_enable_video">Не вдалося ввімкнути відео.</string>
-    <string name="no_active_accounts_support_this">Жоден з активних облікових записів не підтримує цієї функції</string>
     <string name="delete_from_server">Вилучити обліковий запис із сервера</string>
     <plurals name="some_messages_could_not_be_delivered">
         <item quantity="one">Не вдалося надіслати повідомлення</item>
@@ -838,13 +674,9 @@
 \n
 \nУсі дані списку контактів залишаються на Вашому пристрої!</string>
     <string name="missed_calls_channel_name">Пропущені виклики</string>
-    <string name="data_saver_enabled_explained">Ваша операційна система обмежує для %1$s доступ до Інтернету у фоновому режимі. Щоб отримувати сповіщення про нові повідомлення, Вам потрібно дозволити необмежений доступ для %1$s, коли заощадження трафіку ввімкнено.
-\n%1$s намагатиметься по можливості економити трафік.</string>
-    <string name="pref_autojoin_summary">Встановлювати прапорець «autojoin» під час приєднання або виходу з групового чату/каналу та реагувати на зміни, зроблені іншими клієнтами.</string>
     <string name="could_not_correct_message">Не вдалося відредагувати повідомлення</string>
     <string name="continue_btn">Продовжити</string>
     <string name="group_chats">Групові чати</string>
-    <string name="pref_autojoin">Синхронізувати закладки</string>
     <string name="conference_technical_problems">Ви залишили цю групу з технічних причин</string>
     <string name="vector_graphic">векторна графіка</string>
     <string name="multimedia_file">мультимедіа</string>
@@ -855,7 +687,6 @@
     <string name="battery_optimizations_enabled_dialog">Ваш пристрій застосовує до %1$s інтенсивний режим енергозбереження, що може спричинити затримку сповіщень чи навіть втрату повідомлень. \n \nЗараз з’явиться запит на вимкнення режиму енергозбереження.</string>
     <string name="verifying_omemo_keys_trusted_source_account">Ви збираєтеся підтвердити ключі OMEMO для власного облікового запису. Це безпечно, лише якщо Ви перейшли за посиланням з довіреного джерела, де лише Ви могли опублікувати це посилання.</string>
     <string name="all_omemo_keys_have_been_verified">Ви підтвердили всі ключі OMEMO, якими володієте</string>
-    <string name="device_does_not_support_data_saver">Ваш пристрій не підтримує вимкнення заощадження трафіку для %1$s.</string>
     <string name="error_trustkey_general">%1$s не вдалося надіслати зашифроване повідомлення для %2$s. Імовірно, контакт використовує застарілий сервер або програму, яка не підтримує OMEMO.</string>
     <string name="no_microphone_permission">Надати %1$s доступ до мікрофона</string>
     <string name="delivery_failed_channel_name">Ненадіслані повідомлення</string>
@@ -874,26 +705,19 @@
     <string name="not_encrypted">Не зашифровано</string>
     <string name="exit">Вийти</string>
     <string name="plain_text_document">Текстовий документ</string>
-    <string name="no_xmpp_adddress_found">Не знайдено адреси XMPP</string>
-    <string name="no_account_deactivated">Немає (вимкнено)</string>
     <string name="your_avatar">Ваш аватар</string>
     <string name="avatar_for_x">Аватар для %s</string>
     <string name="delete_avatar">Вилучити аватар</string>
     <string name="unable_to_parse_invite">Не вдалося обробити запрошення</string>
     <string name="server_does_not_support_easy_onboarding_invites">Створення запрошень не підтримується сервером</string>
-    <string name="account_registrations_are_not_supported">Реєстрація облікових записів не підтримується</string>
     <string name="switch_to_video">Перемкнути на відео</string>
     <string name="reject_switch_to_video">Відхиляти запит перемкнути на відео</string>
     <string name="failed_deliveries">Ненадіслані повідомлення</string>
-    <string name="backup_started_message">Створення резервної копії. Ви отримаєте сповіщення щойно резервування завершиться.</string>
     <string name="account_status_temporary_auth_failure">Тимчасова помилка автентифікації</string>
     <string name="play_audio">Відтворити аудіо</string>
     <string name="pause_audio">Зупинити аудіо</string>
     <string name="no_application_found">Не знайдено застосунку</string>
-    <string name="unified_push_distributor">Дистриб’ютор UnifiedPush</string>
     <string name="rtp_state_content_add">Додати ще пісні\?</string>
-    <string name="restore_warning_continued">Відновлюйте лише ті резервні копії, які Ви створили особисто.</string>
-    <string name="outdated_backup_file_format">Ви намагаєтеся імпортувати файл резервної копії у застарілому форматі</string>
     <string name="audiobook">аудіокнига</string>
     <string name="reconnect_on_other_host">Відновити з’єднання на іншому вузлі</string>
     <string name="this_account_is_logged_out">Ви вийшли з цього облікового запису</string>
@@ -905,7 +729,6 @@
     <string name="account_state_logged_out">Ви вийшли</string>
     <string name="report_spam_and_block">Повідомити про спам і заблокувати спамера</string>
     <string name="report_spam">Повідомити про спам</string>
-    <string name="welcome_header_quicksy">Вітаємо у Quicksy!</string>
     <string name="contact_list_integration_not_available">Інтеграція зі списком контактів недоступна</string>
     <string name="no_permission_to_place_call">Немає дозволу на телефонні дзвінки</string>
     <string name="rtp_state_contact_offline">Контакт недоступний</string>
@@ -942,7 +765,6 @@
     <string name="pref_category_interaction">Взаємодія</string>
     <string name="pref_category_on_this_device">На пристрої</string>
     <string name="pref_summary_appearance">Тема, кольори, скріншоти, введення</string>
-    <string name="unified_push_summary">Ретрансляція сповіщень для сторонніх програм, сумісних з UnifiedPush</string>
     <string name="pref_attachments_summary">Розмір файлу, стиснення зображень, якість відео</string>
     <string name="pref_notifications_summary">Період очікування, мелодія, вібрація, незнайомці</string>
     <string name="pref_light_dark_mode">Світлий/темний режим</string>
@@ -953,7 +775,6 @@
     <string name="pref_category_application">Застосунок</string>
     <string name="pref_category_engagement_notifications">Сповіщення про активність</string>
     <string name="pref_summary_security">Шифрування E2E, довіра наосліп перед перевіркою, виявлення MITM</string>
-    <string name="pref_up_long_summary">При дії в ролі дистриб’ютора UnifiedPush використовується постійне, надійне та енергоефективне з’єднання XMPP для активації інших додатків, сумісних з UnifiedPush, таких як Tusky, Ltt.rs, FluffyChat та інші.</string>
     <string name="pref_allow_screenshots_summary">Показувати вміст застосунку при перемиканні програм і дозволити знімки екрана</string>
     <string name="pref_privacy_summary">Сповіщення про набір, остання активність, ретранслятори P2P</string>
     <string name="send_encrypted_message">Зашифроване повідомлення</string>
@@ -962,11 +783,8 @@
     <string name="pref_accept_invites_from_strangers">Запрошення від незнайомців</string>
     <string name="pref_accept_invites_from_strangers_summary">Приймати запрошення до групових чатів від незнайомців</string>
     <string name="pref_fullscreen_notification">Повноекранні сповіщення</string>
-    <string name="pref_backup_recurring">Регулярне резервне копіювання</string>
     <string name="unsupported_operation">Операція не підтримується</string>
     <string name="pref_fullscreen_notification_summary">Показувати сповіщення про вхідні виклики на весь екран, коли пристрій заблоковано.</string>
-    <string name="pref_backup_summary">Створити резервну копію, запланувати повторювану, місце зберігання</string>
-    <string name="pref_create_backup_one_off_summary">Створити резервну копію</string>
     <string name="your_avatar_tap_to_select_new_avatar">Ваш аватар. Торкніться, щоб вибрати новий аватар із галереї.</string>
     <string name="could_not_disable_video">Не вдалося вимкнути відео.</string>
     <string name="call_is_using_earpiece_tap_to_switch_to_speaker">Виклик здійснюється через навушник. Торкніться, щоб переключитися на динамік.</string>
@@ -998,9 +816,6 @@
     <string name="account_status_connection_timeout">Час очікування з’єднання вичерпано</string>
     <string name="account_status_channel_binding">Немає прив’язки каналу</string>
     <string name="word_document">документ Word</string>
-    <string name="restore_omemo_key">Відновити ключі OMEMO</string>
-    <string name="non_quicksy_backup">Quicksy може відновлювати резервні копії лише для облікових записів quicksy.im</string>
-    <string name="pref_backup_location">Розташування резервних копій</string>
     <string name="uri">URI</string>
     <string name="copied_email_address">Адресу Email скопійовано</string>
     <string name="copy_URI">Копіювати URI</string>
@@ -1036,7 +851,6 @@
     </plurals>
     <string name="strong_transport_security">Посилений захист транспортів</string>
     <string name="require_tls_v1_3">Вимагати застосування протоколу Transport Layer Security (TLS) версії 1.3 для всіх з’єднань</string>
-    <string name="download_failed_could_not_establish_tls">Неможливо встановити TLS-з’єднання</string>
     <string name="empty_conversations_list_hint">Як тільки Ви почнете нову розмову, вона з’явиться тут</string>
     <string name="account_status_tls_error_protocol">Слабкий захист транспортів (немає TLS 1.3)</string>
     <string name="account_status_tls_error_untrusted">Недовірений сертифікат</string>
@@ -1047,10 +861,8 @@
     <string name="pref_use_relays_summary">Перенаправляти всі P2P-з’єднання (дзвінки та передачу файлів) через свій сервер, щоб уникнути розкриття своєї IP-адреси.</string>
     <string name="pref_use_relays">Використовувати ретранслятори</string>
     <string name="mobile_ticket">Мобільний квиток</string>
-    <string name="open_keyboard">Показати клавіатуру</string>
     <string name="emoji_reactions">Реакції емоджі</string>
     <string name="server_invite">Запросити на сервер</string>
-    <string name="qr_code_contains_link">Відкрити посилання?</string>
     <string name="open_browser">Відкрити браузер</string>
     <string name="qr_code_contains_link_text">Цей QR-код веде на вебсайт. Перевірте адресу нижче, перш ніж відкривати її у браузері:</string>
     <plurals name="delete_n_messages">
@@ -1061,11 +873,7 @@
     </plurals>
     <string name="muc_user_ban_explainer">Цей користувач більше не зможе бачити нові повідомлення або брати участь у розмові.</string>
     <string name="share_invitation">Поділитися запрошенням</string>
-    <string name="server_info_stanzas_rx_tx_push">Станси (rx/tx/push)</string>
     <string name="account_status_airplane_mode">Режим «У літаку»</string>
-    <string name="pref_category_backup_storage">Сховище</string>
-    <string name="backup_and_restore">Резервне копіювання та відновлення</string>
-    <string name="pref_import_backup_summary">Виберіть файл резервної копії, щоб відновити дані</string>
     <string name="account_status_regis_invalid_captcha">Код CAPTCHA недійсний</string>
     <string name="its_time_for_contact">У ^2 зараз ^1</string>
     <string name="pref_entity_time_summary">Дозволити контактам бачити ваш поточний час, щоб знати їхній місцевий час.</string>
@@ -1142,6 +950,4 @@
     <string name="account_status_pending_oauth_authorization">Очікується авторизація</string>
     <string name="could_not_process_oauth_redirect">Не вдалося обробити перенаправлення OAuth</string>
     <string name="could_not_redirect_to_identity_provider">Не вдалося перенаправити до постачальника ідентифікації</string>
-    <string name="pref_google_push">Google Push як запасний варіант</string>
-    <string name="pref_google_push_summary">Активує застосунок, якщо режим інтенсивного енергозбереження перериває фонове з’єднання. Дані повідомлень не надсилаються до Google.</string>
 </resources>

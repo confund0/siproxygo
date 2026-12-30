@@ -3,7 +3,13 @@ package com.siproxygo.bisat;
 import org.json.JSONObject;
 
 public record GlueError(
-        String code, String condition, int status, String text, String spki, String serverText) {
+        String code,
+        String condition,
+        int status,
+        String text,
+        String spki,
+        String serverText,
+        long retryAfterMs) {
 
     public GlueError(
             final String code,
@@ -11,7 +17,7 @@ public record GlueError(
             final int status,
             final String text,
             final String spki) {
-        this(code, condition, status, text, spki, "");
+        this(code, condition, status, text, spki, "", 0);
     }
 
     public GlueError(final String code, final String text) {
@@ -33,7 +39,8 @@ public record GlueError(
                 error.optInt("status"),
                 error.optString("text"),
                 error.optString("spki"),
-                error.optString("serverText"));
+                error.optString("serverText"),
+                error.optLong("retryAfterMs"));
     }
 
     public String shortText() {

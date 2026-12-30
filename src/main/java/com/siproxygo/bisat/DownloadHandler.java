@@ -162,13 +162,24 @@ public final class DownloadHandler {
                     });
             return;
         }
-        if (ResultHandler.CANCELED.equals(result.error())) {
+        if (ResultHandler.CANCELED.code().equals(result.error().code())) {
             message.setTransferable(null);
             if (message.isFileOrImage()) {
                 message.setDeleted(true);
             }
             service.updateConversationUi();
             return;
+        }
+        if (ResultHandler.noSession(result.error())) {
+            if (!interactive) {
+                offer(download);
+                return;
+            }
+            if (ResultHandler.STOPPED.code().equals(result.error().code())) {
+                message.setTransferable(null);
+                service.updateConversationUi();
+                return;
+            }
         }
         if (OVER_MAX_CODE.equals(result.error().code())) {
             offer(download);

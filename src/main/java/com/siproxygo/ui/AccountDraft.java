@@ -23,6 +23,7 @@ public final class AccountDraft {
         PROXY_USER(AccountActivity.CONNECTION_TAB),
         PROXY_PASSWORD(AccountActivity.CONNECTION_TAB),
         BTBV(AccountActivity.SECURITY_TAB),
+        CLIENT_CERT(AccountActivity.SECURITY_TAB),
         CALLS(AccountActivity.FEATURES_TAB),
         CORRECTION(AccountActivity.FEATURES_TAB),
         RECEIPTS(AccountActivity.PRIVACY_TAB),
@@ -82,6 +83,7 @@ public final class AccountDraft {
         now.put(Key.PROXY_USER, Strings.nullToEmpty(account.getProxyUser()));
         now.put(Key.PROXY_PASSWORD, Strings.nullToEmpty(account.getProxyPassword()));
         now.put(Key.BTBV, account.isBtbvOn());
+        now.put(Key.CLIENT_CERT, Strings.nullToEmpty(account.getPrivateKeyAlias()));
         now.put(Key.CALLS, account.isCallsOn());
         now.put(Key.CORRECTION, account.isCorrectionOn());
         now.put(Key.RECEIPTS, account.isReceiptsOn());
@@ -268,6 +270,10 @@ public final class AccountDraft {
         }
         if (isChanged(Key.BTBV)) {
             account.setBtbv(flag(Key.BTBV));
+        }
+        if (isChanged(Key.CLIENT_CERT)) {
+            final String alias = text(Key.CLIENT_CERT);
+            account.setPrivateKeyAlias(alias.isEmpty() ? null : alias);
         }
         if (isChanged(Key.CALLS)) {
             account.setCalls(flag(Key.CALLS));

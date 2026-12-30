@@ -540,19 +540,19 @@ public class StartConversationActivity extends XmppActivity
         if (binding == null || mSearchEditText == null) {
             return;
         }
-        if (LIST_CONTACTS.equals(mList)) {
-            mSearchEditText.setHint(R.string.search_contacts);
-            mSearchEditText.setContentDescription(getString(R.string.search_contacts));
-        } else {
-            mSearchEditText.setHint(R.string.search_group_chats);
-            mSearchEditText.setContentDescription(getString(R.string.search_group_chats));
-        }
+        final int hint =
+                LIST_CONTACTS.equals(mList)
+                        ? R.string.search_contacts
+                        : LIST_CHANNELS.equals(mList)
+                                ? R.string.search_channels
+                                : R.string.search_group_chats;
+        mSearchEditText.setHint(hint);
+        mSearchEditText.setContentDescription(getString(hint));
     }
 
     @Override
     public boolean onCreateOptionsMenu(final Menu menu) {
         getMenuInflater().inflate(R.menu.start_conversation, menu);
-        AccountUtils.showHideMenuItems(menu);
         final MenuItem menuHideOffline = menu.findItem(R.id.action_hide_offline);
         if (!LIST_CONTACTS.equals(mList)) {
             menuHideOffline.setVisible(false);

@@ -173,6 +173,24 @@ public class AccountDraftTest {
     }
 
     @Test
+    public void clientCertChangeIsAppliedAndRemoveClears() {
+        final Account account = account();
+        final AccountDraft draft = new AccountDraft(account);
+        assertEquals("", draft.text(Key.CLIENT_CERT));
+        draft.set(Key.CLIENT_CERT, "my-alias");
+        assertTrue(draft.isChanged(AccountActivity.SECURITY_TAB));
+        draft.undo(AccountActivity.SECURITY_TAB);
+        assertEquals("", draft.text(Key.CLIENT_CERT));
+        draft.set(Key.CLIENT_CERT, "my-alias");
+        draft.applyTo(account);
+        assertEquals("my-alias", account.getPrivateKeyAlias());
+        draft.follow(account);
+        draft.set(Key.CLIENT_CERT, "");
+        draft.applyTo(account);
+        assertEquals(null, account.getPrivateKeyAlias());
+    }
+
+    @Test
     public void invalidPortFails() {
         final Account account = account();
         final AccountDraft draft = new AccountDraft(account);

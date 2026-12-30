@@ -247,7 +247,19 @@ public class HistoryTest {
                 Rig.log()
                         .contains(
                                 "event=history_fetch_skipped with=bob@example.org left=false"
-                                        + " cleared=false blocked=false running=false"));
+                                        + " cleared=false blocked=false server=false"
+                                        + " running=false"));
+    }
+
+    @Test
+    public void serverAddressSkipsTheFetch() throws Exception {
+        final Conversation server =
+                rig.service.findOrCreateConversation(
+                        rig.account, Jid.of("example.org"), false, true, false);
+        rig.drain();
+        assertEquals(List.of(), scroll(server, 1600000000000L));
+        assertTrue(Rig.log().contains("with=example.org left=true cleared=false"
+                + " blocked=false server=true"));
     }
 
     @Test

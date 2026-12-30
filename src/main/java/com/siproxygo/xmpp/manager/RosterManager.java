@@ -14,6 +14,7 @@ import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.utils.ReplacingSerialSingleThreadExecutor;
 import com.siproxygo.xmpp.Jid;
 import com.siproxygo.xmpp.XmppConnection;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -38,20 +39,26 @@ public class RosterManager extends AbstractManager implements Roster {
     }
 
     public void setRosterItems(final Collection<Entry> items) {
+        final List<Contact> changed = new ArrayList<>();
         synchronized (this.contacts) {
             markAllAsNotInRoster();
             for (final var item : items) {
-                processRosterItem(item, false);
+                changed.add(processRosterItem(item, false));
             }
+        }
+        for (final Contact contact : changed) {
+            service.getAvatarService().clear(contact);
         }
         this.triggerUiUpdates();
         this.writeToDatabaseAsync();
     }
 
     public void modifyRosterItem(final Entry item, final boolean removed) {
+        final Contact contact;
         synchronized (this.contacts) {
-            processRosterItem(item, removed);
+            contact = processRosterItem(item, removed);
         }
+        service.getAvatarService().clear(contact);
         this.triggerUiUpdates();
         this.writeToDatabaseAsync();
     }
@@ -62,7 +69,7 @@ public class RosterManager extends AbstractManager implements Roster {
         this.service.getShortcutService().refresh();
     }
 
-    private void processRosterItem(final Entry item, final boolean removed) {
+    private Contact processRosterItem(final Entry item, final boolean removed) {
         final Jid jid = item.jid();
         final var contact = getContactInternal(jid);
         boolean bothPre =
@@ -94,7 +101,7 @@ public class RosterManager extends AbstractManager implements Roster {
                 axolotlService.clearErrorsInFetchStatusMap(contact.getAddress());
             }
         }
-        service.getAvatarService().clear(contact);
+        return contact;
     }
 
     @Override

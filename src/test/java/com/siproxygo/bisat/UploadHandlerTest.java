@@ -29,6 +29,8 @@ public class UploadHandlerTest {
 
     private static final Jid BOB = Jid.of("bob@example.org");
     private static final String URL = "https://up.example.org/abc/doc.txt";
+    private static final GlueError BISAT_NOT_CONNECTED =
+            new GlueError("notConnected", "bisat: upload: bisat: not connected");
 
     private Rig rig;
 
@@ -225,6 +227,13 @@ public class UploadHandlerTest {
     }
 
     @Test
+    public void uploadBisatNotConnectedLeavesRowWaiting() throws Exception {
+        final Message message = sendFile(Message.ENCRYPTION_NONE);
+        result(lastCall(), BISAT_NOT_CONNECTED, "null");
+        assertEquals(Message.STATUS_WAITING, row(message).getStatus());
+    }
+
+    @Test
     public void serviceResultUploadsWaitingFile() throws Exception {
         final Message message = fileRow(Message.ENCRYPTION_NONE);
         final int before = rig.glue().calls.size();
@@ -299,6 +308,16 @@ public class UploadHandlerTest {
         rig.drain();
         result(rig.glue().calls.lastIndexOf("uploadService"), ResultHandler.STOPPED, "null");
         assertTrue(rig.account.httpUploadAvailable(0));
+        assertEquals(1000, rig.connection.uploads().maxSize());
+        assertTrue(rig.saved().isOptionSet(Account.OPTION_HTTP_UPLOAD_AVAILABLE));
+    }
+
+    @Test
+    public void serviceBisatNotConnectedKeepsUpload() throws Exception {
+        serviceResult("{\"jid\":\"upload.example.org\",\"maxSize\":1000}");
+        rig.connection.uploads().requestService();
+        rig.drain();
+        result(rig.glue().calls.lastIndexOf("uploadService"), BISAT_NOT_CONNECTED, "null");
         assertEquals(1000, rig.connection.uploads().maxSize());
         assertTrue(rig.saved().isOptionSet(Account.OPTION_HTTP_UPLOAD_AVAILABLE));
     }

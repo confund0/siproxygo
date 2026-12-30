@@ -82,6 +82,25 @@ public class EventPipeTest {
     }
 
     @Test
+    public void storedAliasSetsClientKeyBeforeStart() throws Exception {
+        final Rig rig = new Rig("alice@example.org/SiproxyGo.abcd");
+        rig.account.setPrivateKeyAlias("alice-cert");
+        rig.reconnect();
+        assertEquals(1, rig.glue().clientKeySets);
+        final GoGlue.ClientKey key = rig.glue().keyAtStart;
+        assertTrue("no client key at start", key instanceof KeyChainClientKey);
+        assertEquals("alice-cert", ((KeyChainClientKey) key).alias);
+    }
+
+    @Test
+    public void noAliasSetsNoClientKey() throws Exception {
+        final Rig rig = new Rig("alice@example.org/SiproxyGo.abcd");
+        rig.reconnect();
+        assertEquals(1, rig.glue().starts);
+        assertEquals(0, rig.glue().clientKeySets);
+    }
+
+    @Test
     public void networkChangedSendsOnlyOnChange() throws Exception {
         final Rig rig = new Rig("alice@example.org/SiproxyGo.abcd");
         rig.reconnect();

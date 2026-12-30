@@ -3,15 +3,13 @@ package com.siproxygo.ui;
 import static com.siproxygo.utils.PermissionUtils.writeGranted;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
-import android.util.Pair;
-import android.view.ContextMenu;
-import android.view.ContextMenu.ContextMenuInfo;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.AdapterView.AdapterContextMenuInfo;
+import android.widget.PopupMenu;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
@@ -24,23 +22,14 @@ import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.services.XmppConnectionService.OnAccountUpdate;
 import com.siproxygo.ui.adapter.AccountAdapter;
 import com.siproxygo.ui.util.MenuDoubleTabUtil;
-import com.siproxygo.xmpp.Jid;
 import java.util.ArrayList;
 import java.util.List;
-import org.openintents.openpgp.util.OpenPgpApi;
 
 public class ManageAccountActivity extends XmppActivity
         implements OnAccountUpdate, AccountAdapter.OnTglAccountState {
 
-    private final String STATE_SELECTED_ACCOUNT = "selected_account";
-
-    protected Account selectedAccount = null;
-    protected Jid selectedAccountJid = null;
-
     protected final List<Account> accountList = new ArrayList<>();
     protected AccountAdapter mAccountAdapter;
-
-    protected Pair<Integer, Intent> mPostponedActivityResult = null;
 
     @Override
     public void onAccountUpdate() {
@@ -73,60 +62,35 @@ public class ManageAccountActivity extends XmppActivity
         Activities.setStatusAndNavigationBarColors(this, binding.getRoot());
         setSupportActionBar(binding.toolbar);
         configureActionBar(getSupportActionBar());
-        if (savedInstanceState != null) {
-            String jid = savedInstanceState.getString(STATE_SELECTED_ACCOUNT);
-            if (jid != null) {
-                try {
-                    this.selectedAccountJid = Jid.of(jid);
-                } catch (IllegalArgumentException e) {
-                    this.selectedAccountJid = null;
-                }
-            }
-        }
 
         this.mAccountAdapter = new AccountAdapter(this, accountList);
         binding.accountList.setAdapter(this.mAccountAdapter);
         binding.accountList.setOnItemClickListener(
                 (arg0, view, position, arg3) -> switchToAccount(accountList.get(position)));
-        registerForContextMenu(binding.accountList);
+        binding.accountList.setOnItemLongClickListener(
+                (arg0, view, position, arg3) -> showDeleteMenu(view, accountList.get(position)));
     }
 
-    @Override
-    public void onSaveInstanceState(@NonNull final Bundle savedInstanceState) {
-        if (selectedAccount != null) {
-            savedInstanceState.putString(
-                    STATE_SELECTED_ACCOUNT, selectedAccount.getJid().asBareJid().toString());
+    private boolean showDeleteMenu(final View anchor, final Account account) {
+        final var popup = new PopupMenu(this, anchor);
+        popup.getMenu()
+                .add(R.string.mgmt_account_delete)
+                .setIcon(R.drawable.ic_delete_24dp);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            popup.setForceShowIcon(true);
         }
-        super.onSaveInstanceState(savedInstanceState);
-    }
-
-    @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenuInfo menuInfo) {
-        super.onCreateContextMenu(menu, v, menuInfo);
-        ManageAccountActivity.this.getMenuInflater().inflate(R.menu.manageaccounts_context, menu);
-        AdapterContextMenuInfo acmi = (AdapterContextMenuInfo) menuInfo;
-        this.selectedAccount = accountList.get(acmi.position);
-        if (this.selectedAccount.isEnabled()) {
-            menu.findItem(R.id.mgmt_account_enable).setVisible(false);
-            menu.findItem(R.id.mgmt_account_announce_pgp).setVisible(true);
-        } else {
-            menu.findItem(R.id.mgmt_account_disable).setVisible(false);
-            menu.findItem(R.id.mgmt_account_announce_pgp).setVisible(false);
-            menu.findItem(R.id.mgmt_account_publish_avatar).setVisible(false);
-        }
-        menu.setHeaderTitle(this.selectedAccount.getJid().asBareJid().toString());
+        popup.setOnMenuItemClickListener(
+                item -> {
+                    deleteAccount(account);
+                    return true;
+                });
+        popup.show();
+        return true;
     }
 
     @Override
     protected void onBackendConnected() {
-        if (selectedAccountJid != null) {
-            this.selectedAccount = xmppConnectionService.findAccountByJid(selectedAccountJid);
-        }
         refreshUiReal();
-        if (this.mPostponedActivityResult != null) {
-            this.onActivityResult(
-                    mPostponedActivityResult.first, RESULT_OK, mPostponedActivityResult.second);
-        }
     }
 
     @Override
@@ -134,35 +98,6 @@ public class ManageAccountActivity extends XmppActivity
         getMenuInflater().inflate(R.menu.manageaccounts, menu);
         menu.setGroupDividerEnabled(true);
         return true;
-    }
-
-    @Override
-    public boolean onContextItemSelected(final MenuItem item) {
-        final int itemId = item.getItemId();
-        if (itemId == R.id.mgmt_account_publish_avatar) {
-            publishAvatar(selectedAccount);
-            return true;
-        } else if (itemId == R.id.mgmt_account_disable) {
-            disableAccount(selectedAccount);
-            return true;
-        } else if (itemId == R.id.mgmt_account_enable) {
-            enableAccount(selectedAccount);
-            return true;
-        } else if (itemId == R.id.mgmt_account_delete) {
-            deleteAccount(selectedAccount);
-            return true;
-        } else if (itemId == R.id.mgmt_account_announce_pgp) {
-            publishOpenPGPPublicKey(selectedAccount);
-            return true;
-        } else {
-            return super.onContextItemSelected(item);
-        }
-    }
-
-    @Override
-    protected void deleteAccount(final Account account) {
-        super.deleteAccount(account);
-        this.selectedAccount = null;
     }
 
     @Override
@@ -204,12 +139,6 @@ public class ManageAccountActivity extends XmppActivity
         }
     }
 
-    private void publishAvatar(Account account) {
-        Intent intent = new Intent(getApplicationContext(), PublishProfilePictureActivity.class);
-        intent.putExtra(EXTRA_ACCOUNT, account.getJid().asBareJid().toString());
-        startActivity(intent);
-    }
-
     private void disableAccount(final Account account) {
         account.setOption(Account.OPTION_DISABLED, true);
         if (account.setOption(Account.OPTION_QUICKSTART_AVAILABLE, false)) {
@@ -231,37 +160,6 @@ public class ManageAccountActivity extends XmppActivity
         connection.resetEverything();
         if (!xmppConnectionService.updateAccount(account)) {
             Toast.makeText(this, R.string.unable_to_update_account, Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void publishOpenPGPPublicKey(Account account) {
-        if (ManageAccountActivity.this.hasPgp()) {
-            announcePgp(selectedAccount, null, null, onOpenPGPKeyPublished);
-        } else {
-            this.showInstallPgpDialog();
-        }
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == RESULT_OK) {
-            if (xmppConnectionServiceBound) {
-                if (requestCode == REQUEST_CHOOSE_PGP_ID) {
-                    if (data.getExtras().containsKey(OpenPgpApi.EXTRA_SIGN_KEY_ID)) {
-                        selectedAccount.setPgpSignId(
-                                data.getExtras().getLong(OpenPgpApi.EXTRA_SIGN_KEY_ID));
-                        announcePgp(selectedAccount, null, null, onOpenPGPKeyPublished);
-                    } else {
-                        choosePgpSignId(selectedAccount);
-                    }
-                } else if (requestCode == REQUEST_ANNOUNCE_PGP) {
-                    announcePgp(selectedAccount, null, data, onOpenPGPKeyPublished);
-                }
-                this.mPostponedActivityResult = null;
-            } else {
-                this.mPostponedActivityResult = new Pair<>(requestCode, data);
-            }
         }
     }
 

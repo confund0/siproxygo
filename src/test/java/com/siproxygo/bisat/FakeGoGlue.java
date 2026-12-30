@@ -34,9 +34,20 @@ final class FakeGoGlue implements GoGlue {
         return "req-" + (calls.size() - 1);
     }
 
+    int clientKeySets;
+    GoGlue.ClientKey clientKey;
+    GoGlue.ClientKey keyAtStart;
+
+    @Override
+    public void setClientKey(final GoGlue.ClientKey key) {
+        clientKeySets++;
+        clientKey = key;
+    }
+
     @Override
     public void start() {
         starts++;
+        keyAtStart = clientKey;
     }
 
     @Override
@@ -364,6 +375,11 @@ final class FakeGoGlue implements GoGlue {
     @Override
     public String discoItems(final String to, final String node) {
         return record("discoItems " + to + " " + node);
+    }
+
+    @Override
+    public String searchChannels(final String service, final String queryJson) {
+        return record("searchChannels " + service + " " + queryJson);
     }
 
     @Override

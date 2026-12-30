@@ -238,6 +238,16 @@ public class FileTransferTest {
     }
 
     @Test
+    public void glueStopFailsOpenOffers() throws Exception {
+        offer("s1", BIG);
+        offer("s2", SMALL);
+        rig.reconnect();
+        assertEquals(Transferable.STATUS_FAILED, message("s1").getTransferable().getStatus());
+        assertEquals(Transferable.STATUS_FAILED, message("s2").getTransferable().getStatus());
+        assertEquals(List.of(), rows());
+    }
+
+    @Test
     public void errorResultFailsOrCancels() throws Exception {
         offer("s1", SMALL);
         result(lastCall(), new GlueError("transferEnded", "connectivity-error", 0, ""), "null");

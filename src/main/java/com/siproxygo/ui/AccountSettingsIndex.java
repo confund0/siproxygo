@@ -43,6 +43,10 @@ final class AccountSettingsIndex {
                             AccountActivity.SECURITY_TAB,
                             R.string.pinned_server_key_label),
                     new Entry(
+                            "client_cert",
+                            AccountActivity.SECURITY_TAB,
+                            R.string.client_certificate_label),
+                    new Entry(
                             "calls",
                             AccountActivity.FEATURES_TAB,
                             R.string.account_feature_enable_calls),

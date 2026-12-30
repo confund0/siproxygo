@@ -29,7 +29,6 @@
 
 package com.siproxygo.utils;
 
-import com.siproxygo.Config;
 import com.siproxygo.xmpp.Jid;
 import java.util.Arrays;
 import java.util.List;
@@ -49,7 +48,4 @@ public class JidHelper {
         }
     }
 
-    public static boolean isQuicksyDomain(final Jid jid) {
-        return Config.QUICKSY_DOMAIN != null && Config.QUICKSY_DOMAIN.equals(jid.getDomain());
-    }
 }

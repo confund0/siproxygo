@@ -18,7 +18,9 @@ public final class ListRowMenu {
         final var popup = new PopupMenu(activity, anchor);
         final var copy = popup.getMenu().add(R.string.copy_address);
         copy.setIcon(R.drawable.ic_content_copy_24dp);
-        popup.getMenu().add(R.string.show_qr_code).setIcon(R.drawable.ic_qr_code_24dp);
+        final var qr = popup.getMenu().add(R.string.show_qr_code);
+        qr.setIcon(R.drawable.ic_qr_code_24dp);
+        popup.getMenu().add(R.string.details).setIcon(R.drawable.ic_build_24dp);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             popup.setForceShowIcon(true);
         }
@@ -26,8 +28,10 @@ public final class ListRowMenu {
                 item -> {
                     if (item == copy) {
                         activity.copyAddress(account.getJid().asBareJid().toString());
-                    } else {
+                    } else if (item == qr) {
                         activity.showQrCode(account);
+                    } else {
+                        activity.switchToAccount(account);
                     }
                     return true;
                 });

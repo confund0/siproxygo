@@ -5,6 +5,7 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.siproxygo.Config;
+import com.siproxygo.R;
 import com.siproxygo.bisat.BisatLog;
 import com.siproxygo.bisat.OmemoHandler;
 import com.siproxygo.bisat.ResultHandler;
@@ -18,9 +19,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import org.whispersystems.libsignal.SignalProtocolAddress;
 
@@ -35,9 +38,11 @@ public class AxolotlService {
     public static final String LOGPREFIX = "AxolotlService";
 
     private final Account account;
+    private final XmppConnectionService service;
 
     public AxolotlService(final Account account, final XmppConnectionService service) {
         this.account = account;
+        this.service = service;
     }
 
     public static String getLogprefix(Account account) {
@@ -85,6 +90,8 @@ public class AxolotlService {
         final var found = omemo().find(fingerprint);
         if (found == null) {
             BisatLog.d("omemo_trust_unknown", "account", account.getJid().asBareJid());
+            service.showErrorToastInUi(R.string.error_trustkeys_title);
+            service.updateAccountUi();
             return;
         }
         omemo().setTrust(found.getKey(), found.getValue().id(), trust);
@@ -123,17 +130,47 @@ public class AxolotlService {
     }
 
     public boolean hasUndecided(final Collection<Jid> jids) {
-        final var undecided = FingerprintStatus.createActiveUndecided();
-        if (!getFingerprintsWithTrust(undecided, account.getJid()).isEmpty()
-                || hasUnfetchedKey(account.getJid())) {
+        if (hasUndecidedKey(jids) || hasUnfetchedKey(account.getJid())) {
             return true;
         }
         for (final Jid jid : jids) {
-            if (!getFingerprintsWithTrust(undecided, jid).isEmpty() || hasUnfetchedKey(jid)) {
+            if (hasUnfetchedKey(jid)) {
                 return true;
             }
         }
         return false;
+    }
+
+    public boolean hasUndecidedKey(final Collection<Jid> jids) {
+        final var undecided = FingerprintStatus.createActiveUndecided();
+        if (!getFingerprintsWithTrust(undecided, account.getJid()).isEmpty()) {
+            return true;
+        }
+        for (final Jid jid : jids) {
+            if (!getFingerprintsWithTrust(undecided, jid).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void fetchBeforeSend(final Collection<Jid> jids, final Consumer<Boolean> onEnd) {
+        final Set<Jid> all = new LinkedHashSet<>();
+        all.add(account.getJid().asBareJid());
+        for (final Jid jid : jids) {
+            all.add(jid.asBareJid());
+        }
+        final var left = new AtomicInteger(all.size());
+        for (final Jid jid : all) {
+            omemo().fetch(
+                    jid,
+                    () -> {
+                        if (left.decrementAndGet() == 0) {
+                            onEnd.accept(
+                                    all.stream().anyMatch(omemo()::failed) || hasUndecided(jids));
+                        }
+                    });
+        }
     }
 
     private boolean hasUnfetchedKey(final Jid jid) {

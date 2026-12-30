@@ -39,12 +39,12 @@ public class NewChatDialogTest {
     public void otherCodesGetBisatTextThenServerText() {
         assertEquals("bisat says", describe("stanza", "bisat says", "server says"));
         assertEquals("server says", describe("stanza", "", "server says"));
-        final var raw = new GlueError("stanza", "", 0, "", "", "");
+        final var raw = new GlueError("stanza", "", 0, "", "", "", 0);
         assertEquals(raw.toString(), NewChatDialog.describe(context, raw));
     }
 
     private String describe(final String code, final String text, final String serverText) {
-        return NewChatDialog.describe(context, new GlueError(code, "", 0, text, "", serverText));
+        return NewChatDialog.describe(context, new GlueError(code, "", 0, text, "", serverText, 0));
     }
 
     private String text(final int id) {

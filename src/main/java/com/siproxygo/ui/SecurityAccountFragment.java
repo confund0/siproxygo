@@ -1,6 +1,7 @@
 package com.siproxygo.ui;
 
 import android.os.Bundle;
+import android.security.KeyChain;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +23,7 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
 
     private FragmentAccountSecurityBinding binding;
     private final AccountHighlightAnimator highlightAnimator = new AccountHighlightAnimator();
+    private boolean devicesFetched;
 
 
     @Nullable
@@ -67,6 +69,7 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
                     case "scan_qr_code" -> binding.scanButton;
                     case "clear_devices" -> binding.clearDevices;
                     case "pinned_cert" -> binding.pinnedCertRow;
+                    case "client_cert" -> binding.clientCertRow;
                     default -> null;
                 };
         highlightAnimator.flash(row);
@@ -74,7 +77,12 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
 
     static Set<String> highlightKeys() {
         return Set.of(
-                "btbv", "show_qr_code", "scan_qr_code", "clear_devices", "pinned_cert");
+                "btbv",
+                "show_qr_code",
+                "scan_qr_code",
+                "clear_devices",
+                "pinned_cert",
+                "client_cert");
     }
 
     private Account getAccount() {
@@ -110,10 +118,15 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
         binding.btbvSwitch.setOnCheckedChangeListener(
                 (button, checked) -> setDraft(AccountDraft.Key.BTBV, checked));
         refreshPinnedCert(account);
+        refreshClientCert(draft);
         if (account.getXmppConnection() == null) {
             binding.axolotlFingerprintBox.setVisibility(View.GONE);
             binding.otherDeviceKeysCard.setVisibility(View.GONE);
             return;
+        }
+        if (!devicesFetched) {
+            devicesFetched = true;
+            account.getAxolotlService().fetchDeviceIds(account.getJid());
         }
         refreshFingerprint(account);
         refreshOwnDevices(account);
@@ -141,6 +154,45 @@ public class SecurityAccountFragment extends Fragment implements AccountTab {
             final XmppConnectionService service, final Account account) {
         account.setTlsPin(null);
         service.updateAccount(account);
+    }
+
+    private void refreshClientCert(final AccountDraft draft) {
+        final String alias = draft.text(AccountDraft.Key.CLIENT_CERT);
+        final boolean set = !alias.isEmpty();
+        binding.clientCertText.setText(
+                set
+                        ? getString(R.string.client_certificate_value, alias)
+                        : getString(R.string.client_certificate_none));
+        binding.clientCertRemove.setVisibility(set ? View.VISIBLE : View.GONE);
+        binding.clientCertRemove.setOnClickListener(
+                v -> setDraft(AccountDraft.Key.CLIENT_CERT, ""));
+        binding.clientCertText.setOnClickListener(v -> chooseClientCert());
+    }
+
+    private void chooseClientCert() {
+        if (!(getActivity() instanceof AccountActivity activity)) {
+            return;
+        }
+        final AccountDraft draft = activity.getDraft();
+        KeyChain.choosePrivateKeyAlias(
+                activity,
+                alias -> {
+                    if (alias == null) {
+                        return;
+                    }
+                    activity.runOnUiThread(
+                            () -> {
+                                draft.set(AccountDraft.Key.CLIENT_CERT, alias);
+                                if (!activity.isDestroyed()) {
+                                    activity.onDraftChanged();
+                                }
+                            });
+                },
+                null,
+                null,
+                null,
+                -1,
+                null);
     }
 
     private void refreshFingerprint(final Account account) {

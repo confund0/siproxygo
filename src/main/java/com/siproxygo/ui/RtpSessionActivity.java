@@ -754,9 +754,9 @@ public class RtpSessionActivity extends XmppActivity
             final JingleManager.TerminatedRtpSession terminatedRtpSession =
                     jingleManager.getTerminalSessionState(with, sessionId);
             if (terminatedRtpSession == null) {
-                throw new IllegalStateException(
-                        "failed to initialize activity with running rtp session. session not"
-                                + " found");
+                Log.d(Config.LOGTAG, "rtp session " + sessionId + " not found; finishing");
+                finish();
+                return true;
             }
             initializeWithTerminatedSessionState(account, with, terminatedRtpSession);
             return true;

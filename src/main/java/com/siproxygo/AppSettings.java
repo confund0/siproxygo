@@ -22,6 +22,7 @@ import com.siproxygo.android.model.AttachmentChoice;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -73,6 +74,9 @@ public class AppSettings {
     public static final String SHOW_CONVERSATION_ACCOUNT_MARK = "show_conversation_account_mark";
     public static final String GROUP_BY_ACCOUNT = "group_by_account";
     public static final String DISCO = "disco";
+    public static final String CHANNEL_FILTER_SCRIPTS = "channel_filter_scripts";
+    public static final String CHANNEL_FILTER_SERVERS = "channel_filter_servers";
+    public static final String CHANNEL_DISCOVERY_OPT_IN = "channel_discovery_opt_in";
 
     private static final String ACCEPT_INVITES_FROM_STRANGERS = "accept_invites_from_strangers";
     private static final String NOTIFICATIONS_FROM_STRANGERS = "notifications_from_strangers";
@@ -183,6 +187,42 @@ public class AppSettings {
         final SharedPreferences sharedPreferences =
                 PreferenceManager.getDefaultSharedPreferences(context);
         sharedPreferences.edit().putBoolean(GROUP_BY_ACCOUNT, value).apply();
+    }
+
+    public Set<String> getChannelFilterScripts() {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        return sharedPreferences.getStringSet(CHANNEL_FILTER_SCRIPTS, Collections.emptySet());
+    }
+
+    public void setChannelFilterScripts(final Set<String> scripts) {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        sharedPreferences.edit().putStringSet(CHANNEL_FILTER_SCRIPTS, scripts).apply();
+    }
+
+    public Set<String> getChannelFilterServers() {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        return sharedPreferences.getStringSet(CHANNEL_FILTER_SERVERS, Collections.emptySet());
+    }
+
+    public void setChannelFilterServers(final Set<String> servers) {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        sharedPreferences.edit().putStringSet(CHANNEL_FILTER_SERVERS, servers).apply();
+    }
+
+    public boolean isChannelDiscoveryOptIn() {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        return sharedPreferences.getBoolean(CHANNEL_DISCOVERY_OPT_IN, false);
+    }
+
+    public void setChannelDiscoveryOptIn(final boolean value) {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        sharedPreferences.edit().putBoolean(CHANNEL_DISCOVERY_OPT_IN, value).apply();
     }
 
     public boolean isDisco() {

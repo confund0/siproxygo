@@ -30,8 +30,7 @@ public final class UploadHandler {
     }
 
     private void onUploadService(final ResultHandler.Result result) {
-        if (ResultHandler.NOT_CONNECTED.equals(result.error())
-                || ResultHandler.STOPPED.equals(result.error())) {
+        if (ResultHandler.noSession(result.error())) {
             return;
         }
         long max = -1;
@@ -102,13 +101,12 @@ public final class UploadHandler {
         BisatLog.d("glue_upload_done", "account", jid(), "error", result.error(), "url", url != null);
         if (url == null) {
             message.setTransferable(null);
-            if (ResultHandler.NOT_CONNECTED.equals(result.error())
-                    || ResultHandler.STOPPED.equals(result.error())) {
+            if (ResultHandler.noSession(result.error())) {
                 service.markMessage(message, Message.STATUS_WAITING);
                 return;
             }
             final String error;
-            if (ResultHandler.CANCELED.equals(result.error())) {
+            if (!result.ok() && ResultHandler.CANCELED.code().equals(result.error().code())) {
                 error = Message.ERROR_MESSAGE_CANCELLED;
             } else if (result.ok()) {
                 error = "upload: no url in result";

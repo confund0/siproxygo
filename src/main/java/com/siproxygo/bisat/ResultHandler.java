@@ -16,6 +16,12 @@ public final class ResultHandler {
 
     static final GlueError CANCELED = new GlueError("canceled", "canceled");
 
+    static boolean noSession(final GlueError error) {
+        return error != null
+                && (NOT_CONNECTED.code().equals(error.code())
+                        || STOPPED.code().equals(error.code()));
+    }
+
     public static final GlueError ENCRYPTION_UNSUPPORTED =
             new GlueError("encryptionUnsupported", "no send for it");
 

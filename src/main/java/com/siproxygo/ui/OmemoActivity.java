@@ -25,6 +25,7 @@ import com.siproxygo.databinding.DialogOmemoTrustBinding;
 import com.siproxygo.databinding.ItemDeviceFingerprintBinding;
 import com.siproxygo.entities.Account;
 import com.siproxygo.utils.CryptoHelper;
+import com.siproxygo.utils.UIHelper;
 import java.util.function.Consumer;
 
 public abstract class OmemoActivity extends QrCodeScanningActivity {
@@ -179,8 +180,16 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
         if (found != null && found.id() != 0) {
             binding.deviceIdPill.setText(getString(R.string.omemo_device_id_pill, found.id()));
             binding.deviceIdPill.setVisibility(View.VISIBLE);
-            binding.keyType.setText(found.label());
-            binding.keyType.setVisibility(found.label().isEmpty() ? View.GONE : View.VISIBLE);
+            String text = found.label();
+            if (found.lastSeen() > 0) {
+                final String seen =
+                        getString(
+                                R.string.last_seen,
+                                UIHelper.readableTimeDifferenceFull(this, found.lastSeen()));
+                text = text.isEmpty() ? seen : text + " · " + seen;
+            }
+            binding.keyType.setText(text);
+            binding.keyType.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
             binding.keyTypeRow.setVisibility(View.VISIBLE);
         }
         if (highlight) {

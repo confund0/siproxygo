@@ -66,6 +66,7 @@ dependencies {
     implementation 'im.conversations.webrtc:webrtc-android:149.0.0'
     implementation 'io.deepmedia.community:transcoder-android:0.11.2'
     implementation 'me.leolin:ShortcutBadger:1.1.22@aar'
+    implementation 'net.lingala.zip4j:zip4j:2.11.5'
     implementation 'net.fellbaum:jemoji:1.7.6'
     implementation 'org.bouncycastle:bcmail-jdk18on:1.87'
     implementation 'org.conscrypt:conscrypt-android:2.10.0'
@@ -96,8 +97,8 @@ android {
 
     defaultConfig {
         minSdk = 26
-        versionCode = 2
-        versionName = '0.0.2'
+        versionCode = 3
+        versionName = '0.0.3'
         applicationId = 'com.siproxygo'
         resValue('string', 'applicationId', applicationId)
         def appName = "SiproxyGo"

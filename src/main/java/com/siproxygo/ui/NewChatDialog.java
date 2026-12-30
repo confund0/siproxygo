@@ -131,7 +131,6 @@ public class NewChatDialog extends DialogFragment {
                         .orElse(null);
         accountChoice = AccountChoice.bind(activity, binding.accountChoice, accounts, initial);
         final boolean hasAccount = accounts.isEmpty() || accountChoice.get() != null;
-        binding.addressLayout.setEnabled(hasAccount);
         mode = Mode.valueOf(requireArguments().getString(MODE, Mode.CHAT.name()));
         if (mode != Mode.CHAT) {
             binding.addressLayout.setHint(getString(R.string.new_chat_room_address_hint));
@@ -170,7 +169,7 @@ public class NewChatDialog extends DialogFragment {
                     dialog.getButton(DialogInterface.BUTTON_POSITIVE)
                             .setOnClickListener(v -> onPositive());
                     dialog.getButton(DialogInterface.BUTTON_POSITIVE).setEnabled(hasAccount);
-                    if (input != null) {
+                    if (scannedInput != null) {
                         open();
                     }
                 });
@@ -180,14 +179,9 @@ public class NewChatDialog extends DialogFragment {
                         updateServices(serviceAdapter, picked);
                     }
                     resetPreview();
-                    if (!binding.addressLayout.isEnabled()) {
-                        binding.addressLayout.setEnabled(true);
-                        binding.address.requestFocus();
-                        final Button positive =
-                                dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                        if (positive != null) {
-                            positive.setEnabled(true);
-                        }
+                    final Button positive = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+                    if (positive != null) {
+                        positive.setEnabled(true);
                     }
                 });
         final TextView.OnEditorActionListener go =
@@ -331,6 +325,10 @@ public class NewChatDialog extends DialogFragment {
             return;
         }
         setResolving(false);
+        if (isStateSaved()) {
+            BisatLog.d("new_chat_dropped", "account", jid(account), "reason", "stopped");
+            return;
+        }
         if (outcome.error() != null) {
             final boolean anyway =
                     "notReachable".equals(outcome.error().code())

@@ -190,6 +190,14 @@ public class FileSendTest {
     }
 
     @Test
+    public void stoppedWaits() throws Exception {
+        final Message message = send(BOB_PHONE, Message.ENCRYPTION_NONE);
+        result(lastCall(), "{\"code\":\"stopped\",\"text\":\"stopped\"}", "null");
+        assertEquals(Message.STATUS_WAITING, row(message).getStatus());
+        assertNull(message.getTransferable());
+    }
+
+    @Test
     public void noUploadServiceSendsOverJingle() throws Exception {
         bobOnline();
         final Message message = fileRow(BOB, Message.ENCRYPTION_NONE);

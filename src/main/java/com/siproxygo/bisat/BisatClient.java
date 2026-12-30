@@ -16,6 +16,25 @@ public final class BisatClient implements GoGlue, mobile.Listener {
     }
 
     @Override
+    public void setClientKey(final GoGlue.ClientKey key) {
+        client.setClientKey(
+                key == null
+                        ? null
+                        : new mobile.ClientKey() {
+                            @Override
+                            public byte[] chainDER() throws Exception {
+                                return key.chainDER();
+                            }
+
+                            @Override
+                            public byte[] sign(final byte[] message, final String algorithm)
+                                    throws Exception {
+                                return key.sign(message, algorithm);
+                            }
+                        });
+    }
+
+    @Override
     public void start() {
         client.start();
     }
@@ -337,6 +356,11 @@ public final class BisatClient implements GoGlue, mobile.Listener {
     @Override
     public String discoItems(final String to, final String node) {
         return client.discoItems(to, node);
+    }
+
+    @Override
+    public String searchChannels(final String service, final String queryJson) {
+        return client.searchChannels(service, queryJson);
     }
 
     @Override

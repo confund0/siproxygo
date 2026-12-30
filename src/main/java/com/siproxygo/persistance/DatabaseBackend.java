@@ -1126,7 +1126,6 @@ public class DatabaseBackend extends SQLiteOpenHelper {
             SQL.append(" AND " + Conversation.TABLENAME + '.' + Conversation.UUID + "=?");
         }
         SQL.append(" ORDER BY " + Message.TIME_SENT + " DESC limit " + Config.MAX_SEARCH_RESULTS);
-        Log.d(Config.LOGTAG, "search term: " + FtsUtils.toMatchString(term));
         return db.rawQuery(SQL.toString(), selectionArgs);
     }
 
@@ -1267,6 +1266,21 @@ public class DatabaseBackend extends SQLiteOpenHelper {
             }
         }
         return message;
+    }
+
+    public List<Message> getMessagesWithUuidOrRemoteId(
+            final Conversation conversation, final String messageId) {
+        final var db = this.getReadableDatabase();
+        final var sql =
+                "select * from messages where conversationUuid=? and (uuid=? OR remoteMsgId=?)";
+        final String[] args = {conversation.getUuid(), messageId, messageId};
+        final List<Message> messages = new ArrayList<>();
+        try (final Cursor cursor = db.rawQuery(sql, args)) {
+            while (cursor.moveToNext()) {
+                messages.add(Message.fromCursor(context, cursor, conversation));
+            }
+        }
+        return messages;
     }
 
     private Message getMessageWithUuid(final Conversation conversation, final String uuid) {
@@ -1644,71 +1658,6 @@ public class DatabaseBackend extends SQLiteOpenHelper {
             }
         }
         return builder.build();
-    }
-
-    public MamReference getLastMessageReceived(Account account) {
-        Cursor cursor = null;
-        try {
-            SQLiteDatabase db = this.getReadableDatabase();
-            String sql =
-                    "select messages.timeSent,messages.serverMsgId from accounts join conversations"
-                        + " on accounts.uuid=conversations.accountUuid join messages on"
-                        + " conversations.uuid=messages.conversationUuid where accounts.uuid=? and"
-                        + " (messages.status=0 or messages.carbon=1 or messages.serverMsgId not"
-                        + " null) and (conversations.mode=0 or (messages.serverMsgId not null and"
-                        + " messages.type=4)) order by messages.timesent desc limit 1";
-            String[] args = {account.getUuid()};
-            cursor = db.rawQuery(sql, args);
-            if (cursor.getCount() == 0) {
-                return null;
-            } else {
-                cursor.moveToFirst();
-                return new MamReference(cursor.getLong(0), cursor.getString(1));
-            }
-        } catch (Exception e) {
-            return null;
-        } finally {
-            if (cursor != null) {
-                cursor.close();
-            }
-        }
-    }
-
-    public long getLastTimeFingerprintUsed(Account account, String fingerprint) {
-        String SQL =
-                "select messages.timeSent from accounts join conversations on"
-                        + " accounts.uuid=conversations.accountUuid join messages on"
-                        + " conversations.uuid=messages.conversationUuid where accounts.uuid=? and"
-                        + " messages.axolotl_fingerprint=? order by messages.timesent desc limit 1";
-        String[] args = {account.getUuid(), fingerprint};
-        Cursor cursor = getReadableDatabase().rawQuery(SQL, args);
-        long time;
-        if (cursor.moveToFirst()) {
-            time = cursor.getLong(0);
-        } else {
-            time = 0;
-        }
-        cursor.close();
-        return time;
-    }
-
-    public MamReference getLastClearDate(Account account) {
-        SQLiteDatabase db = this.getReadableDatabase();
-        String[] columns = {Conversation.ATTRIBUTES};
-        String selection = Conversation.ACCOUNT + "=?";
-        String[] args = {account.getUuid()};
-        Cursor cursor =
-                db.query(Conversation.TABLENAME, columns, selection, args, null, null, null);
-        MamReference maxClearDate = new MamReference(0);
-        while (cursor.moveToNext()) {
-            try {
-                final var attributes = Conversation.Attributes.parse(cursor.getString(0));
-                maxClearDate = MamReference.max(maxClearDate, attributes.lastClearHistory());
-            } catch (Exception e) {
-            }
-        }
-        cursor.close();
-        return maxClearDate;
     }
 
     public List<ShortcutService.FrequentContact> getFrequentContacts(final int days) {

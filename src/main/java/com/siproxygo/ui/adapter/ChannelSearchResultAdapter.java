@@ -67,7 +67,17 @@ public class ChannelSearchResultAdapter extends ListAdapter<Room, ChannelSearchR
             viewHolder.binding.language.setVisibility(View.VISIBLE);
         }
         final Jid room = searchResult.getRoom();
-        viewHolder.binding.room.setText(room != null ? room.asBareJid().toString() : "");
+        final String address = room != null ? room.asBareJid().toString() : "";
+        final int users = searchResult.numberOfUsers;
+        viewHolder.binding.room.setText(
+                users > 0
+                        ? address
+                                + " · "
+                                + viewHolder.binding
+                                        .getRoot()
+                                        .getResources()
+                                        .getQuantityString(R.plurals.x_participants, users, users)
+                        : address);
         AvatarWorkerTask.loadAvatar(searchResult, viewHolder.binding.avatar, R.dimen.avatar);
         final View root = viewHolder.binding.getRoot();
         root.setTag(searchResult);

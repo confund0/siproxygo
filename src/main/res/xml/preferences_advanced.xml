@@ -13,6 +13,17 @@
         android:title="@string/pref_bisat_export_logs" />
 
     <SwitchPreference
+        android:defaultValue="false"
+        android:key="bisat_log_zip_protect"
+        android:title="@string/pref_bisat_log_zip_protect" />
+
+    <EditTextPreference
+        android:dialogLayout="@layout/dialog_zip_password"
+        android:dependency="bisat_log_zip_protect"
+        android:key="bisat_log_zip_password"
+        android:title="@string/pref_bisat_log_zip_password" />
+
+    <SwitchPreference
         android:defaultValue="@bool/disco"
         android:key="disco"
         android:summary="@string/pref_disco_summary"

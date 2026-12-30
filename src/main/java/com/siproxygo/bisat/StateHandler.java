@@ -77,6 +77,8 @@ public final class StateHandler {
         return switch (code) {
             case "auth" -> Account.State.UNAUTHORIZED;
             case "tls", "tlsCert" -> Account.State.TLS_ERROR;
+            case "clientKey" -> Account.State.CLIENT_KEY_ERROR;
+            case "clientCert" -> Account.State.CLIENT_CERT_REFUSED;
             case "proxy" -> Account.State.PROXY_NOT_AVAILABLE;
             case "net" ->
                     switch (new NetworkManager(context).getHint()) {

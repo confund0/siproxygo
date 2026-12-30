@@ -110,6 +110,17 @@ public class StateHandlerTest {
     }
 
     @Test
+    public void failedClientKey() throws Exception {
+        assertFailed("clientKey", Account.State.CLIENT_KEY_ERROR);
+    }
+
+    @Test
+    public void failedClientCert() throws Exception {
+        assertFailed("clientCert", Account.State.CLIENT_CERT_REFUSED);
+        assertFalse(Account.State.CLIENT_CERT_REFUSED.isAttemptReconnect());
+    }
+
+    @Test
     public void failedTlsCertOffersSpki() throws Exception {
         rig.reconnect();
         rig.emit(

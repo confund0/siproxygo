@@ -18,6 +18,7 @@ import java.util.function.Function;
 
 public final class EventPipe {
 
+    private final XmppConnectionService service;
     private final Account account;
     private final StateHandler stateHandler;
     private final RosterHandler rosterHandler;
@@ -52,6 +53,7 @@ public final class EventPipe {
             final XmppConnectionService service,
             final Account account,
             final XmppConnection connection) {
+        this.service = service;
         this.account = account;
         this.stateHandler = new StateHandler(service, account, connection);
         this.rosterHandler = new RosterHandler(account, connection);
@@ -129,6 +131,7 @@ public final class EventPipe {
         }
         post(resultHandler::stopped);
         post(messageHandler::stopped);
+        post(fileTransferHandler::stopped);
         if (old != null) {
             BisatLog.d("glue_stop", "account", jid());
             old.stop();
@@ -170,7 +173,11 @@ public final class EventPipe {
                 stateHandler.failed(StateHandler.code(String.valueOf(e.getMessage())), null);
                 return;
             }
-            BisatLog.d("glue_start", "account", jid());
+            final String alias = account.getPrivateKeyAlias();
+            if (alias != null) {
+                glue.setClientKey(new KeyChainClientKey(service, alias));
+            }
+            BisatLog.d("glue_start", "account", jid(), "client_key", alias != null);
             glue.start();
         }
     }

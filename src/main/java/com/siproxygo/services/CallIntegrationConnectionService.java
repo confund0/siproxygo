@@ -65,6 +65,10 @@ public class CallIntegrationConnectionService extends ConnectionService {
     public void onDestroy() {
         Log.d(Config.LOGTAG, "destroying CallIntegrationConnectionService");
         super.onDestroy();
+        if (!serviceFuture.isDone()) {
+            Log.d(Config.LOGTAG, "service connection not up at destroy");
+            return;
+        }
         final ServiceConnection serviceConnection;
         try {
             serviceConnection = serviceFuture.get().serviceConnection;

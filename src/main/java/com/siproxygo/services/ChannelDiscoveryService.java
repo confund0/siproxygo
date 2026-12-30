@@ -16,16 +16,21 @@ import com.google.common.util.concurrent.SettableFuture;
 import com.siproxygo.Config;
 import com.siproxygo.bisat.BisatLog;
 import com.siproxygo.bisat.GoGlue;
+import com.siproxygo.bisat.ResultHandler;
 import com.siproxygo.bisat.RoomHandler;
 import com.siproxygo.entities.Room;
+import com.siproxygo.ui.util.ChannelFilter;
 import com.siproxygo.xmpp.Jid;
 import com.siproxygo.xmpp.XmppConnection;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import org.json.JSONArray;
@@ -33,6 +38,15 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public class ChannelDiscoveryService {
+
+    public enum Method {
+        SEARCH,
+        LOCAL
+    }
+
+    private static final String SEARCH_SERVICE = "api@search.jabber.network";
+
+    private static final int MAX_RESULTS = 100;
 
     private final XmppConnectionService service;
 
@@ -48,13 +62,151 @@ public class ChannelDiscoveryService {
     }
 
     void discover(
-            @NonNull final String query, OnChannelSearchResultsFound onChannelSearchResultsFound) {
-        final List<Room> result = cache.getIfPresent(key(query));
+            @NonNull final String query,
+            final Method method,
+            final Set<String> domains,
+            final OnChannelSearchResultsFound onChannelSearchResultsFound) {
+        final List<String> servers =
+                method == Method.SEARCH && query.isEmpty()
+                        ? Ordering.natural().sortedCopy(domains)
+                        : List.of();
+        final String key = key(method, query, servers);
+        final List<Room> result = cache.getIfPresent(key);
         if (result != null) {
             onChannelSearchResultsFound.onChannelSearchResultsFound(result);
             return;
         }
-        discoverChannelsLocalServers(query, onChannelSearchResultsFound);
+        if (method == Method.SEARCH) {
+            searchChannels(query, servers, key, onChannelSearchResultsFound);
+        } else {
+            discoverChannelsLocalServers(query, onChannelSearchResultsFound);
+        }
+    }
+
+    private void searchChannels(
+            final String query,
+            final List<String> servers,
+            final String key,
+            final OnChannelSearchResultsFound listener) {
+        XmppConnection connection = null;
+        for (final var account : service.getAccounts()) {
+            if (account.isEnabled() && account.isOnlineAndConnected()) {
+                connection = account.getXmppConnection();
+                break;
+            }
+        }
+        if (connection == null) {
+            listener.onChannelSearchResultsFound(Collections.emptyList());
+            return;
+        }
+        final List<String> queries = new ArrayList<>();
+        try {
+            if (servers.isEmpty()) {
+                final JSONObject json = new JSONObject();
+                if (query.isEmpty()) {
+                    json.put("all", true);
+                } else {
+                    json.put("text", query);
+                }
+                queries.add(json.put("max", MAX_RESULTS).toString());
+            }
+            for (final String server : servers) {
+                queries.add(
+                        new JSONObject()
+                                .put("text", server)
+                                .put("noName", true)
+                                .put("noDescription", true)
+                                .put("max", MAX_RESULTS)
+                                .toString());
+            }
+        } catch (final JSONException e) {
+            throw new IllegalStateException(e);
+        }
+        new Search(connection, queries, new HashSet<>(servers), key, listener).next();
+    }
+
+    private final class Search {
+        private final XmppConnection connection;
+        private final List<String> queries;
+        private final Set<String> servers;
+        private final String key;
+        private final OnChannelSearchResultsFound listener;
+        private final Map<String, Room> rooms = new LinkedHashMap<>();
+        private int index;
+
+        private Search(
+                final XmppConnection connection,
+                final List<String> queries,
+                final Set<String> servers,
+                final String key,
+                final OnChannelSearchResultsFound listener) {
+            this.connection = connection;
+            this.queries = queries;
+            this.servers = servers;
+            this.key = key;
+            this.listener = listener;
+        }
+
+        private void next() {
+            final String queryJson = queries.get(index);
+            connection.call(
+                    "SearchChannels",
+                    glue -> glue.searchChannels(SEARCH_SERVICE, queryJson),
+                    this::onPage);
+        }
+
+        private void onPage(final ResultHandler.Result result) {
+            if (!result.ok()) {
+                BisatLog.d("channel_search_failed", "error", result.error());
+                if ("rateLimited".equals(result.error().code())) {
+                    listener.onRateLimited(result.error().retryAfterMs());
+                }
+                finish(false);
+                return;
+            }
+            try {
+                final JSONArray channels =
+                        new JSONObject(result.value()).getJSONArray("channels");
+                for (int i = 0; i < channels.length(); i++) {
+                    final Room room = room(channels.getJSONObject(i));
+                    if (room != null && ChannelFilter.onServer(room.address, servers)) {
+                        rooms.putIfAbsent(room.address, room);
+                    }
+                }
+            } catch (final JSONException e) {
+                BisatLog.d("channel_search_failed", "error", e.getMessage());
+                finish(false);
+                return;
+            }
+            if (++index < queries.size()) {
+                next();
+                return;
+            }
+            finish(true);
+        }
+
+        private void finish(final boolean complete) {
+            final List<Room> found = new ArrayList<>(rooms.values());
+            if (complete) {
+                cache.put(key, found);
+            }
+            listener.onChannelSearchResultsFound(found);
+        }
+    }
+
+    private static Room room(final JSONObject channel) throws JSONException {
+        final String serviceType = channel.optString("serviceType");
+        if (!serviceType.isEmpty() && !"xep-0045".equals(serviceType)) {
+            return null;
+        }
+        final int users = channel.optInt("users", -1);
+        return new Room(
+                channel.getString("address"),
+                channel.optString("name"),
+                channel.optString("description"),
+                channel.optString("language"),
+                users < 0 ? null : users,
+                !channel.optBoolean("open"));
     }
 
     private void discoverChannelsLocalServers(
@@ -70,6 +222,7 @@ public class ChannelDiscoveryService {
                     @Override
                     public void onFailure(@NonNull Throwable throwable) {
                         Log.d(Config.LOGTAG, "could not find muc services", throwable);
+                        listener.onChannelSearchResultsFound(Collections.emptyList());
                     }
                 },
                 MoreExecutors.directExecutor());
@@ -85,10 +238,10 @@ public class ChannelDiscoveryService {
             return;
         }
         if (!query.isEmpty()) {
-            final List<Room> cached = cache.getIfPresent(key(""));
+            final List<Room> cached = cache.getIfPresent(key(Method.LOCAL, "", List.of()));
             if (cached != null) {
                 final List<Room> results = copyMatching(cached, query);
-                cache.put(key(query), results);
+                cache.put(key(Method.LOCAL, query, List.of()), results);
                 listener.onChannelSearchResultsFound(results);
             }
         }
@@ -122,6 +275,7 @@ public class ChannelDiscoveryService {
                     @Override
                     public void onFailure(@NonNull Throwable throwable) {
                         Log.d(Config.LOGTAG, "could not perform room search", throwable);
+                        listener.onChannelSearchResultsFound(Collections.emptyList());
                     }
                 },
                 MoreExecutors.directExecutor());
@@ -208,12 +362,12 @@ public class ChannelDiscoveryService {
             final OnChannelSearchResultsFound listener) {
         Log.d(Config.LOGTAG, "finishDiscoSearch with " + rooms.size() + " rooms");
         final var sorted = Ordering.natural().sortedCopy(rooms);
-        cache.put(key(""), sorted);
+        cache.put(key(Method.LOCAL, "", List.of()), sorted);
         if (query.isEmpty()) {
             listener.onChannelSearchResultsFound(sorted);
         } else {
             List<Room> results = copyMatching(sorted, query);
-            cache.put(key(query), results);
+            cache.put(key(Method.LOCAL, query, List.of()), results);
             listener.onChannelSearchResultsFound(results);
         }
     }
@@ -261,11 +415,13 @@ public class ChannelDiscoveryService {
                 MoreExecutors.directExecutor());
     }
 
-    private static String key(String query) {
-        return query;
+    private static String key(final Method method, final String query, final List<String> servers) {
+        return method + ":" + query + ":" + String.join(",", servers);
     }
 
     public interface OnChannelSearchResultsFound {
         void onChannelSearchResultsFound(List<Room> results);
+
+        default void onRateLimited(final long retryAfterMs) {}
     }
 }

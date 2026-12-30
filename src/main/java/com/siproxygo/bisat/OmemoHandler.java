@@ -19,7 +19,13 @@ import org.json.JSONObject;
 
 public final class OmemoHandler {
 
-    public record Device(int id, String fingerprint, String trust, boolean active, String label) {}
+    public record Device(
+            int id,
+            String fingerprint,
+            String trust,
+            boolean active,
+            String label,
+            long lastSeen) {}
 
     private final XmppConnectionService service;
     private final Account account;
@@ -82,6 +88,10 @@ public final class OmemoHandler {
     }
 
     public void fetch(final Jid jid) {
+        fetch(jid, () -> {});
+    }
+
+    public void fetch(final Jid jid, final Runnable onEnd) {
         final Jid bare = jid.asBareJid();
         fetching.add(bare);
         connection.call(
@@ -101,6 +111,7 @@ public final class OmemoHandler {
                                 "error",
                                 result.error());
                         service.keyStatusUpdated(null);
+                        onEnd.run();
                         return;
                     }
                     boolean fired = false;
@@ -114,6 +125,7 @@ public final class OmemoHandler {
                     if (!fired) {
                         service.keyStatusUpdated(null);
                     }
+                    onEnd.run();
                 });
     }
 
@@ -144,6 +156,8 @@ public final class OmemoHandler {
                             "error",
                             result.error());
                     if (!result.ok()) {
+                        service.showErrorToastInUi(R.string.error_trustkeys_title);
+                        service.updateAccountUi();
                         return;
                     }
                     final var old = devices.getOrDefault(bare, Map.of());
@@ -157,7 +171,8 @@ public final class OmemoHandler {
                                         device.fingerprint(),
                                         trust,
                                         device.active(),
-                                        device.label()));
+                                        device.label(),
+                                        device.lastSeen()));
                         devices.put(bare, ImmutableMap.copyOf(next));
                     }
                     service.updateAccountUi();
@@ -261,7 +276,8 @@ public final class OmemoHandler {
                             fingerprint(d.optString("fingerprint")),
                             d.optString("trust"),
                             d.optBoolean("active"),
-                            d.optString("label")));
+                            d.optString("label"),
+                            d.optLong("lastSeen")));
         }
         final var devs = next.buildKeepingLast();
         final var old = devices.put(jid, devs);

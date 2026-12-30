@@ -464,6 +464,7 @@ public class ConferenceDetailsActivity extends XmppActivity
 
                     @Override
                     public void onSuccess(Void result) {
+                        xmppConnectionService.archiveConversation(mConversation);
                         finish();
                     }
 

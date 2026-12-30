@@ -75,7 +75,6 @@ import com.siproxygo.entities.Message;
 import com.siproxygo.entities.MucOptions;
 import com.siproxygo.entities.PresenceTemplate;
 import com.siproxygo.entities.Presences;
-import com.siproxygo.generator.IqGenerator;
 import com.siproxygo.http.HttpConnectionManager;
 import com.siproxygo.http.ServiceOutageStatus;
 import com.siproxygo.persistance.DatabaseBackend;
@@ -200,7 +199,6 @@ public class XmppConnectionService extends Service {
             new SerialSingleThreadExecutor("NotificationExecutor");
     private final IBinder mBinder = new XmppConnectionBinder();
     private final List<Conversation> conversations = new CopyOnWriteArrayList<>();
-    private final IqGenerator mIqGenerator = new IqGenerator(this);
     public DatabaseBackend databaseBackend;
     private final ReplacingSerialSingleThreadExecutor mContactMergerExecutor =
             new ReplacingSerialSingleThreadExecutor("ContactMerger");
@@ -767,9 +765,11 @@ public class XmppConnectionService extends Service {
 
     public void discoverChannels(
             String query,
+            ChannelDiscoveryService.Method method,
+            Set<String> domains,
             ChannelDiscoveryService.OnChannelSearchResultsFound onChannelSearchResultsFound) {
         mChannelDiscoveryService.discover(
-                Strings.nullToEmpty(query).trim(), onChannelSearchResultsFound);
+                Strings.nullToEmpty(query).trim(), method, domains, onChannelSearchResultsFound);
     }
 
     public boolean isDataSaverDisabled() {
@@ -1578,53 +1578,56 @@ public class XmppConnectionService extends Service {
                     "finished restoring conversations in " + diffConversationsRestore + "ms");
             Runnable runnable =
                     () -> {
-                        if (DatabaseBackend.requiresMessageIndexRebuild()) {
-                            DatabaseBackend.getInstance(this).rebuildMessagesIndex();
-                        }
-                        final var deletion = appSettings.getAutomaticMessageDeletionInstant();
-                        mLastExpiryRun.set(SystemClock.elapsedRealtime());
-                        if (deletion.isPresent()) {
-                            Log.d(
-                                    Config.LOGTAG,
-                                    "deleting messages that are older than " + deletion.get());
-                            final var files = databaseBackend.expireOldMessages(deletion.get());
-                            FILE_ATTACHMENT_EXECUTOR.execute(() -> deleteFiles(files));
-                        }
-                        Log.d(Config.LOGTAG, "restoring roster...");
-                        for (final Account account : accounts) {
-                            account.getXmppConnection().getManager(RosterManager.class).restore();
-                        }
-                        getBitmapCache().evictAll();
-                        loadPhoneContacts();
-                        Log.d(Config.LOGTAG, "restoring messages...");
-                        final long startMessageRestore = SystemClock.elapsedRealtime();
-                        final Conversation quickLoad = QuickLoader.get(this.conversations);
-                        if (quickLoad != null) {
-                            restoreMessages(quickLoad);
-                            updateConversationUi();
+                        try {
+                            if (DatabaseBackend.requiresMessageIndexRebuild()) {
+                                DatabaseBackend.getInstance(this).rebuildMessagesIndex();
+                            }
+                            final var deletion = appSettings.getAutomaticMessageDeletionInstant();
+                            mLastExpiryRun.set(SystemClock.elapsedRealtime());
+                            if (deletion.isPresent()) {
+                                Log.d(
+                                        Config.LOGTAG,
+                                        "deleting messages that are older than " + deletion.get());
+                                final var files = databaseBackend.expireOldMessages(deletion.get());
+                                FILE_ATTACHMENT_EXECUTOR.execute(() -> deleteFiles(files));
+                            }
+                            Log.d(Config.LOGTAG, "restoring roster...");
+                            for (final Account account : accounts) {
+                                account.getXmppConnection().getManager(RosterManager.class).restore();
+                            }
+                            getBitmapCache().evictAll();
+                            loadPhoneContacts();
+                            Log.d(Config.LOGTAG, "restoring messages...");
+                            final long startMessageRestore = SystemClock.elapsedRealtime();
+                            final Conversation quickLoad = QuickLoader.get(this.conversations);
+                            if (quickLoad != null) {
+                                restoreMessages(quickLoad);
+                                updateConversationUi();
+                                final long diffMessageRestore =
+                                        SystemClock.elapsedRealtime() - startMessageRestore;
+                                Log.d(
+                                        Config.LOGTAG,
+                                        "quickly restored "
+                                                + quickLoad.getName()
+                                                + " after "
+                                                + diffMessageRestore
+                                                + "ms");
+                            }
+                            for (Conversation conversation : this.conversations) {
+                                if (quickLoad != conversation) {
+                                    restoreMessages(conversation);
+                                }
+                            }
+                            mNotificationService.finishBacklog();
                             final long diffMessageRestore =
                                     SystemClock.elapsedRealtime() - startMessageRestore;
                             Log.d(
                                     Config.LOGTAG,
-                                    "quickly restored "
-                                            + quickLoad.getName()
-                                            + " after "
-                                            + diffMessageRestore
-                                            + "ms");
+                                    "finished restoring messages in " + diffMessageRestore + "ms");
+                            updateConversationUi();
+                        } finally {
+                            restoredFromDatabaseLatch.countDown();
                         }
-                        for (Conversation conversation : this.conversations) {
-                            if (quickLoad != conversation) {
-                                restoreMessages(conversation);
-                            }
-                        }
-                        mNotificationService.finishBacklog();
-                        restoredFromDatabaseLatch.countDown();
-                        final long diffMessageRestore =
-                                SystemClock.elapsedRealtime() - startMessageRestore;
-                        Log.d(
-                                Config.LOGTAG,
-                                "finished restoring messages in " + diffMessageRestore + "ms");
-                        updateConversationUi();
                     };
             DATABASE_READER.execute(
                     runnable);
@@ -1806,7 +1809,8 @@ public class XmppConnectionService extends Service {
                     final boolean blocked =
                             conversation.getMode() != Conversation.MODE_MULTI
                                     && conversation.isBlocked();
-                    if (left && !cleared && !blocked) {
+                    final boolean server = with.getLocal() == null;
+                    if (left && !cleared && !blocked && !server) {
                         connection.fetchHistory(conversation, callback);
                     } else {
                         BisatLog.d(
@@ -1819,6 +1823,8 @@ public class XmppConnectionService extends Service {
                                 cleared,
                                 "blocked",
                                 blocked,
+                                "server",
+                                server,
                                 "running",
                                 false);
                     }
@@ -2851,18 +2857,22 @@ public class XmppConnectionService extends Service {
         if (uuid == null) {
             return null;
         }
-        for (final var conversation : getConversations()) {
-            if (conversation.getAddress().asBareJid().equals(recipient)
-                    && conversation.getAccount() == account) {
-                final Message message =
-                        conversation.findMessageWithUuidOrRemoteId(uuid, null, false);
-                if (message != null) {
-                    markMessage(message, status, errorMessage);
-                }
-                return message;
-            }
+        final Conversation open = find(account, recipient);
+        Message message =
+                open == null ? null : open.findMessageWithUuidOrRemoteId(uuid, null, false);
+        if (message == null) {
+            final Conversation conversation =
+                    open != null ? open : databaseBackend.findConversation(account, recipient);
+            final Message stored =
+                    conversation == null
+                            ? null
+                            : databaseBackend.getMessageWithUuidOrRemoteId(conversation, uuid);
+            message = stored == null || stored.getStatus() == Message.STATUS_RECEIVED ? null : stored;
         }
-        return null;
+        if (message != null) {
+            markMessage(message, status, errorMessage);
+        }
+        return message;
     }
 
     public boolean markMessage(
@@ -3222,10 +3232,6 @@ public class XmppConnectionService extends Service {
 
     public long getLastActivity() {
         return this.mLastActivity;
-    }
-
-    public IqGenerator getIqGenerator() {
-        return this.mIqGenerator;
     }
 
     public QuickConversationsService getQuickConversationsService() {

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.3 (2026-12-30)
+
+- Discover channels searches the public channel directory at search.jabber.network. It
+  asks before the first search: the search terms and the address of one of your accounts
+  go to that service. It shows up to 100 channels, most participants first, each with its
+  participant count.
+- Discover channels can filter by the script of the channel titles and by your servers.
+- Account page, Security tab: a TLS client certificate, picked from the certificates
+  installed in Android.
+- OMEMO keys show when their device was last seen.
+- A long tap on an account header in the lists offers "Details", which opens the
+  account page.
+- Settings, Advanced: "Protect log zip" puts a password on exported logs.
+- A link from another app shows its address at once, also with two or more accounts.
+- Fixes for duplicate messages, file and trust states after a reconnect, and crashes.
+- Security and privacy fixes. Update recommended.
+- XMPP runs on [siproxygo-lib](https://github.com/confund0/siproxygo-lib) v0.3.0.
+
 ## 0.0.2 (2026-12-28)
 
 - Group chat details: tabs Info, Users, Media and Config. Users show their affiliation and

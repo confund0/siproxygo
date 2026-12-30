@@ -19,7 +19,6 @@ import com.siproxygo.crypto.OmemoSetting;
 import com.siproxygo.crypto.PgpDecryptionService;
 import com.siproxygo.persistance.DatabaseBackend;
 import com.siproxygo.services.AvatarService;
-import com.siproxygo.utils.JidHelper;
 import com.siproxygo.utils.MessageUtils;
 import com.siproxygo.utils.UIHelper;
 import com.siproxygo.xmpp.Jid;
@@ -1040,8 +1039,6 @@ public class Conversation extends AbstractEntity
                 && !contact.isOwnServer()
                 && !contact.showInContactList()
                 && !contact.isSelf()
-                && !(contact.getAddress().isDomainJid()
-                        && JidHelper.isQuicksyDomain(contact.getAddress()))
                 && sentMessagesCount() == 0;
     }
 

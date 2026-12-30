@@ -32,6 +32,11 @@ final class DecryptFailureHandler {
         if (ReceivedMessageHandler.expired(service, time)) {
             return;
         }
+        final boolean received = status == Message.STATUS_RECEIVED;
+        if (ReceivedMessageHandler.archivedDuplicate(
+                service, account, event, counterpart, id, serverMsgId, received, false)) {
+            return;
+        }
         final Conversation conversation =
                 ReceivedMessageHandler.conversation(service, account, event, counterpart);
         if (conversation == null) {
@@ -41,9 +46,9 @@ final class DecryptFailureHandler {
         final Message duplicate =
                 (ReceivedMessageHandler.isRoomMessage(event) && !sent) || privateMessage
                         ? ReceivedMessageHandler.roomDuplicate(
-                                conversation, id, serverMsgId, counterpart)
+                                service, conversation, id, serverMsgId, counterpart)
                         : ReceivedMessageHandler.duplicate(
-                                conversation, id, serverMsgId, status == Message.STATUS_RECEIVED);
+                                service, conversation, id, serverMsgId, received);
         if (duplicate != null) {
             return;
         }

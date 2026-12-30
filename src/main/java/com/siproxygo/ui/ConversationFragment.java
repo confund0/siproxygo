@@ -24,6 +24,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.ContactsContract;
 import android.provider.MediaStore;
@@ -262,6 +263,7 @@ public class ConversationFragment extends XmppFragment
     private final PendingItem<Bundle> pendingExtras = new PendingItem<>();
     private final PendingItem<Uri> pendingTakePhotoUri = new PendingItem<>();
     private final PendingItem<List<Attachment>> pendingTrustKeysAttachments = new PendingItem<>();
+    private Conversation keyFetchBeforeSend;
     private final PendingItem<ScrollState> pendingScrollState = new PendingItem<>();
     private final PendingItem<String> pendingLastMessageUuid = new PendingItem<>();
     private final PendingItem<Message> pendingMessage = new PendingItem<>();
@@ -1098,18 +1100,66 @@ public class ConversationFragment extends XmppFragment
         if (conversation.getNextEncryption() != Message.ENCRYPTION_AXOLOTL) {
             return false;
         }
+        if (keyFetchBeforeSend == conversation) {
+            return true;
+        }
         final var axolotlService = conversation.getAccount().getAxolotlService();
         final var targets = axolotlService.getCryptoTargets(conversation);
         if (!axolotlService.hasUndecided(targets)) {
             return false;
         }
+        if (axolotlService.hasUndecidedKey(targets)) {
+            startTrustKeys(conversation, targets, requestCode);
+            return true;
+        }
+        keyFetchBeforeSend = conversation;
+        final var waiting = new AtomicBoolean(true);
+        final var main = new Handler(Looper.getMainLooper());
+        main.postDelayed(
+                () -> {
+                    if (waiting.getAndSet(false)) {
+                        afterKeyFetch(conversation, targets, requestCode, true);
+                    }
+                },
+                1000);
+        axolotlService.fetchBeforeSend(
+                targets,
+                open ->
+                        main.post(
+                                () -> {
+                                    if (waiting.getAndSet(false)) {
+                                        afterKeyFetch(conversation, targets, requestCode, open);
+                                    }
+                                }));
+        return true;
+    }
+
+    private void afterKeyFetch(
+            final Conversation conversation,
+            final Collection<Jid> targets,
+            final int requestCode,
+            final boolean open) {
+        if (keyFetchBeforeSend == conversation) {
+            keyFetchBeforeSend = null;
+        }
+        if (!isAdded() || this.conversation != conversation) {
+            return;
+        }
+        if (open) {
+            startTrustKeys(conversation, targets, requestCode);
+        } else {
+            handlePositiveActivityResult(requestCode, null);
+        }
+    }
+
+    private void startTrustKeys(
+            final Conversation conversation, final Collection<Jid> targets, final int requestCode) {
         final Intent intent = new Intent(requireActivity(), TrustKeysActivity.class);
         intent.putExtra(
                 "contacts", Collections2.transform(targets, Jid::toString).toArray(new String[0]));
         intent.putExtra(EXTRA_ACCOUNT, conversation.getAccount().getJid().asBareJid().toString());
         intent.putExtra("conversation", conversation.getUuid());
         startActivityForResult(intent, requestCode);
-        return true;
     }
 
     public void updateChatMsgHint() {

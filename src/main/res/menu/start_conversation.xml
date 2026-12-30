@@ -22,16 +22,6 @@
         android:title="@string/hide_offline"
         app:showAsAction="never" />
     <item
-        android:id="@+id/action_accounts"
-        android:orderInCategory="90"
-        android:title="@string/action_accounts"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_account"
-        android:orderInCategory="90"
-        android:title="@string/action_account"
-        app:showAsAction="never" />
-    <item
         android:id="@+id/action_view"
         android:orderInCategory="95"
         android:title="@string/action_view"
@@ -51,11 +41,5 @@
                 android:title="@string/view_show_account" />
         </menu>
     </item>
-
-    <item
-        android:id="@+id/action_settings"
-        android:orderInCategory="100"
-        android:title="@string/action_settings"
-        app:showAsAction="never" />
 
 </menu>

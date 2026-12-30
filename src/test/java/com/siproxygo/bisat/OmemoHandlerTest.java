@@ -31,7 +31,7 @@ public class OmemoHandlerTest {
     private static final String TWO =
             "[{\"id\":7,\"fingerprint\":\"aabbccdd 00112233\",\"trust\":\"verified\",\"active\":true},"
                     + "{\"id\":9,\"fingerprint\":\"ffeeddcc 44556677\",\"trust\":\"undecided\","
-                    + "\"active\":false,\"label\":\"Gajim on laptop\"}]";
+                    + "\"active\":false,\"label\":\"Gajim on laptop\",\"lastSeen\":1767225600000}]";
 
     private Rig rig;
 
@@ -51,11 +51,16 @@ public class OmemoHandlerTest {
         final var devices = omemo().devices(BOB);
         assertEquals(2, devices.size());
         assertEquals(
-                new OmemoHandler.Device(7, "05aabbccdd00112233", "verified", true, ""),
+                new OmemoHandler.Device(7, "05aabbccdd00112233", "verified", true, "", 0),
                 devices.get(7));
         assertEquals(
                 new OmemoHandler.Device(
-                        9, "05ffeeddcc44556677", "undecided", false, "Gajim on laptop"),
+                        9,
+                        "05ffeeddcc44556677",
+                        "undecided",
+                        false,
+                        "Gajim on laptop",
+                        1767225600000L),
                 devices.get(9));
     }
 
@@ -83,7 +88,37 @@ public class OmemoHandlerTest {
         rig.emit("result", "{\"id\":\"req-" + from + "\",\"op\":\"SetTrust\"}");
         assertEquals("trusted", omemo().devices(BOB).get(9).trust());
         assertEquals("Gajim on laptop", omemo().devices(BOB).get(9).label());
+        assertEquals(1767225600000L, omemo().devices(BOB).get(9).lastSeen());
         assertTrue(rig.account.getAxolotlService().getFingerprintTrust("05ffeeddcc44556677").isTrusted());
+    }
+
+    @Test
+    public void failedOrUnknownTrustChangeShowsToast() throws Exception {
+        rig.emit("devices", "{\"jid\":\"bob@example.org\",\"devices\":" + TWO + "}");
+        final List<Integer> toasts = new java.util.ArrayList<>();
+        final XmppConnectionService.OnShowErrorToast toast = toasts::add;
+        final AtomicInteger accountUi = new AtomicInteger();
+        final XmppConnectionService.OnAccountUpdate accounts = accountUi::incrementAndGet;
+        rig.service.setOnShowErrorToastListener(toast);
+        rig.service.setOnAccountListChangedListener(accounts);
+        final int from = rig.glue().calls.size();
+        final var service = rig.account.getAxolotlService();
+        service.setFingerprintTrust("05ffeeddcc44556677", FingerprintStatus.createActive(false));
+        rig.drain();
+        rig.emit(
+                "result",
+                "{\"id\":\"req-"
+                        + from
+                        + "\",\"op\":\"SetTrust\",\"error\":{\"code\":\"notConnected\",\"text\":\"not connected\"}}");
+        assertEquals("undecided", omemo().devices(BOB).get(9).trust());
+        assertEquals(List.of(R.string.error_trustkeys_title), toasts);
+        assertEquals(1, accountUi.get());
+        service.setFingerprintTrust("05unknown", FingerprintStatus.createActive(false));
+        assertEquals(from + 1, rig.glue().calls.size());
+        assertEquals(List.of(R.string.error_trustkeys_title, R.string.error_trustkeys_title), toasts);
+        assertEquals(2, accountUi.get());
+        rig.service.removeOnShowErrorToastListener(toast);
+        rig.service.removeOnAccountListChangedListener(accounts);
     }
 
     @Test
@@ -241,6 +276,55 @@ public class OmemoHandlerTest {
                         + "{\"id\":7,\"fingerprint\":\"aabb\",\"trust\":\"trusted\",\"active\":true},"
                         + "{\"id\":12,\"fingerprint\":\"\",\"trust\":\"undecided\",\"active\":true}]}");
         assertTrue(rig.account.getAxolotlService().hasUndecided(List.of(BOB)));
+    }
+
+    private List<Boolean> fetchBeforeSend(final String bobResult) throws Exception {
+        emitOwnDeviceOnly();
+        final var service = rig.account.getAxolotlService();
+        assertTrue(service.hasUndecided(List.of(BOB)));
+        assertFalse(service.hasUndecidedKey(List.of(BOB)));
+        final List<Boolean> open = new java.util.ArrayList<>();
+        final int from = rig.glue().calls.size();
+        service.fetchBeforeSend(List.of(BOB), open::add);
+        rig.drain();
+        assertEquals(
+                List.of("devices alice@example.org", "devices bob@example.org"),
+                rig.callsAfter(from));
+        rig.emit(
+                "result",
+                "{\"id\":\"req-"
+                        + from
+                        + "\",\"value\":[{\"id\":5,\"fingerprint\":\"55\",\"trust\":\"trusted\","
+                        + "\"active\":true}]}");
+        assertTrue(open.isEmpty());
+        rig.emit("result", "{\"id\":\"req-" + (from + 1) + "\"," + bobResult + "}");
+        return open;
+    }
+
+    @Test
+    public void fetchBeforeSendWithDecidedKeysSends() throws Exception {
+        assertEquals(
+                List.of(false),
+                fetchBeforeSend(
+                        "\"value\":[{\"id\":7,\"fingerprint\":\"aabb\",\"trust\":\"trusted\","
+                                + "\"active\":true}]"));
+    }
+
+    @Test
+    public void fetchBeforeSendWithUndecidedKeyOpensTrustKeys() throws Exception {
+        assertEquals(
+                List.of(true),
+                fetchBeforeSend(
+                        "\"value\":[{\"id\":7,\"fingerprint\":\"aabb\",\"trust\":\"undecided\","
+                                + "\"active\":true}]"));
+    }
+
+    @Test
+    public void fetchBeforeSendFailedOpensTrustKeys() throws Exception {
+        assertEquals(
+                List.of(true),
+                fetchBeforeSend(
+                        "\"op\":\"Devices\",\"error\":{\"code\":\"net\",\"text\":\"boom\"}"));
     }
 
     private static final String FP =

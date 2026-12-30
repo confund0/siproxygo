@@ -1036,4 +1036,102 @@ public class MessageHandlerTest {
         result(null, "w9");
         assertEquals(Message.STATUS_UNSEND, row(next.getUuid()).getStatus());
     }
+
+    private List<Message> storedRows() {
+        return rig.service.databaseBackend.getMessages(
+                rig.service.databaseBackend.findConversation(rig.account, BOB), 50);
+    }
+
+    private Message stored(final String uuid) {
+        for (final Message m : storedRows()) {
+            if (m.getUuid().equals(uuid)) {
+                return m;
+            }
+        }
+        throw new AssertionError("no row " + uuid);
+    }
+
+    private void archiveBob() throws Exception {
+        rig.service.archiveConversation(bob());
+        rig.drain();
+        assertNull(bob());
+    }
+
+    @Test
+    public void redeliveryOfRowNotInMemoryIsOneRow() throws Exception {
+        rig.emit("message", message("m1", "s1", "hi"));
+        rig.emit("message", message("m2", "", "ho"));
+        bob().remove(bob().findMessageWithUuidOrRemoteId("m1", null, null));
+        bob().remove(bob().findMessageWithUuidOrRemoteId("m2", null, null));
+        rig.emit("message", message("m1-again", "s1", "hi"));
+        rig.emit("message", message("m2", "s2", "ho"));
+        assertEquals(2, rows().size());
+        assertEquals("s2", remote("m2").getServerMsgId());
+    }
+
+    @Test
+    public void receivedIdOfSentRowNotInMemoryIsNewRow() throws Exception {
+        final Message sent = send("hello");
+        result(null, sent.getUuid());
+        bob().remove(sent);
+        rig.emit("message", message(sent.getUuid(), "", "hi"));
+        assertEquals(2, rows().size());
+        bob().clearMessages();
+        rig.emit("message", message(sent.getUuid(), "", "hi"));
+        assertEquals(2, rows().size());
+    }
+
+    @Test
+    public void redeliveryKeepsArchivedChatArchived() throws Exception {
+        rig.emit("message", message("m1", "s1", "hi"));
+        archiveBob();
+        rig.emit("message", message("m1", "s1", "hi"));
+        assertNull(bob());
+        assertEquals(1, storedRows().size());
+        rig.emit("message", message("m2", "s2", "new"));
+        assertEquals(2, rows().size());
+    }
+
+    @Test
+    public void decryptFailedRedeliveryKeepsArchivedChatArchived() throws Exception {
+        rig.emit("decryptFailed", decryptFailed("e1", "failed"));
+        archiveBob();
+        rig.emit("decryptFailed", decryptFailed("e1", "failed"));
+        assertNull(bob());
+        assertEquals(1, storedRows().size());
+    }
+
+    @Test
+    public void readableCopyReplacesDecryptErrorOfArchivedChat() throws Exception {
+        rig.emit("decryptFailed", decryptFailed("e1", "failed"));
+        archiveBob();
+        rig.emit("message", message("e1", "s1", "hi"));
+        assertEquals(1, rows().size());
+        assertEquals("hi", rows().get(0).getBody());
+    }
+
+    @Test
+    public void statusEventsMoveRowOfArchivedChat() throws Exception {
+        final Message message = send("hello");
+        final String id = message.getUuid();
+        result(null, id);
+        archiveBob();
+        rig.emit("acked", "{\"id\":\"" + id + "\"}");
+        assertEquals(Message.STATUS_SEND, stored(id).getStatus());
+        rig.emit("delivered", "{\"id\":\"" + id + "\",\"from\":\"bob@example.org/phone\"}");
+        assertEquals(Message.STATUS_SEND_RECEIVED, stored(id).getStatus());
+        rig.emit("displayed", displayedFor(id));
+        assertEquals(Message.STATUS_SEND_DISPLAYED, stored(id).getStatus());
+        assertNull(bob());
+    }
+
+    @Test
+    public void receiptLeavesReceivedRowOfArchivedChat() throws Exception {
+        rig.emit("message", message("m1", "s1", "hi"));
+        archiveBob();
+        rig.emit("delivered", "{\"id\":\"m1\",\"from\":\"bob@example.org/phone\"}");
+        assertEquals(Message.STATUS_RECEIVED, storedRows().get(0).getStatus());
+        assertTrue(Rig.log().contains("event=glue_status_no_row account=alice@example.org"
+                + " kind=delivered id=m1"));
+    }
 }

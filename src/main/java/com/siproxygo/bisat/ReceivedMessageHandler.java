@@ -84,6 +84,11 @@ final class ReceivedMessageHandler {
         }
         final String body =
                 plain.equals(url) ? plain : event.optString("replyFallback") + plain;
+        final Boolean received = selfAddressed ? null : status == Message.STATUS_RECEIVED;
+        if (archivedDuplicate(
+                service, account, event, counterpart, remoteMsgId, serverMsgId, received, true)) {
+            return;
+        }
         final Conversation conversation = conversation(service, account, event, counterpart);
         if (conversation == null) {
             return;
@@ -146,11 +151,11 @@ final class ReceivedMessageHandler {
         if (expired(service, message.getTimeSent())) {
             return;
         }
-        final Boolean received = selfAddressed ? null : status == Message.STATUS_RECEIVED;
         final Message duplicate =
                 (groupchat && !sent) || privateMessage
-                        ? roomDuplicate(conversation, remoteMsgId, serverMsgId, counterpart)
-                        : duplicate(conversation, remoteMsgId, serverMsgId, received);
+                        ? roomDuplicate(
+                                service, conversation, remoteMsgId, serverMsgId, counterpart)
+                        : duplicate(service, conversation, remoteMsgId, serverMsgId, received);
         if (duplicate != null && isDecryptError(duplicate)) {
             conversation.remove(duplicate);
             service.databaseBackend.deleteMessage(duplicate.getUuid());
@@ -378,6 +383,9 @@ final class ReceivedMessageHandler {
     }
 
     void historyStopped() {
+        for (final Fetch fetch : fetches.values()) {
+            fetch.conversation.messagesLoaded.set(true);
+        }
         fetches.clear();
     }
 
@@ -397,27 +405,102 @@ final class ReceivedMessageHandler {
     }
 
     static Message duplicate(
+            final XmppConnectionService service,
             final Conversation conversation,
             final String remoteMsgId,
             final String serverMsgId,
             final Boolean received) {
-        final Message byServerId = conversation.findMessageWithServerMsgId(serverMsgId);
+        final Message byServerId = byServerMsgId(service, conversation, serverMsgId);
         if (byServerId != null || remoteMsgId == null) {
             return byServerId;
         }
-        return conversation.findMessageWithUuidOrRemoteId(remoteMsgId, null, received);
+        final Message inMemory =
+                conversation.findMessageWithUuidOrRemoteId(remoteMsgId, null, received);
+        if (inMemory != null) {
+            return inMemory;
+        }
+        for (final Message stored :
+                service.databaseBackend.getMessagesWithUuidOrRemoteId(conversation, remoteMsgId)) {
+            if (otherArchiveEntry(stored, serverMsgId)
+                    || (received != null
+                            && (stored.getStatus() == Message.STATUS_RECEIVED) != received)) {
+                continue;
+            }
+            return stored;
+        }
+        return null;
+    }
+
+    private static boolean otherArchiveEntry(final Message stored, final String serverMsgId) {
+        return serverMsgId != null && stored.getServerMsgId() != null;
     }
 
     static Message roomDuplicate(
+            final XmppConnectionService service,
             final Conversation conversation,
             final String remoteMsgId,
             final String serverMsgId,
             final Jid occupant) {
-        final Message byServerId = conversation.findMessageWithServerMsgId(serverMsgId);
+        final Message byServerId = byServerMsgId(service, conversation, serverMsgId);
         if (byServerId != null || remoteMsgId == null) {
             return byServerId;
         }
-        return conversation.findMessageWithRemoteId(remoteMsgId, occupant);
+        final Message inMemory = conversation.findMessageWithRemoteId(remoteMsgId, occupant);
+        if (inMemory != null) {
+            return inMemory;
+        }
+        for (final Message stored :
+                service.databaseBackend.getMessagesWithUuidOrRemoteId(conversation, remoteMsgId)) {
+            if (!otherArchiveEntry(stored, serverMsgId)
+                    && occupant.equals(stored.getCounterpart())) {
+                return stored;
+            }
+        }
+        return null;
+    }
+
+    private static Message byServerMsgId(
+            final XmppConnectionService service,
+            final Conversation conversation,
+            final String serverMsgId) {
+        final Message inMemory = conversation.findMessageWithServerMsgId(serverMsgId);
+        return inMemory != null || serverMsgId == null
+                ? inMemory
+                : service.databaseBackend.getMessageWithServerMsgId(conversation, serverMsgId);
+    }
+
+    static boolean archivedDuplicate(
+            final XmppConnectionService service,
+            final Account account,
+            final JSONObject event,
+            final Jid counterpart,
+            final String remoteMsgId,
+            final String serverMsgId,
+            final Boolean received,
+            final boolean readable) {
+        final Jid bare = counterpart.asBareJid();
+        if (!event.optString("roomSource").isEmpty() || service.find(account, bare) != null) {
+            return false;
+        }
+        final Conversation archived = service.databaseBackend.findConversation(account, bare);
+        final Message known =
+                archived == null
+                        ? null
+                        : duplicate(service, archived, remoteMsgId, serverMsgId, received);
+        if (known == null || (readable && isDecryptError(known))) {
+            return false;
+        }
+        if (known.getServerMsgId() == null && serverMsgId != null) {
+            known.setServerMsgId(serverMsgId);
+            service.databaseBackend.updateMessage(known, false);
+        }
+        BisatLog.d(
+                "glue_message_duplicate",
+                "account",
+                account.getJid().asBareJid().toString(),
+                "archived",
+                true);
+        return true;
     }
 
     private static JSONObject firstFile(final JSONArray files) {

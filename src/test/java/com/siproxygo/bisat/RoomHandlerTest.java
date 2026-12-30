@@ -645,6 +645,18 @@ public class RoomHandlerTest {
     }
 
     @Test
+    public void redeliveryOfRowNotInMemoryIsOneRow() throws Exception {
+        rig.emit("message", roomMessage("bob", "m1", "", "from bob", false));
+        conversation.remove(
+                conversation.findMessageWithRemoteId(
+                        "m1", Jid.of("room@conference.example.org/bob")));
+        rig.emit("message", roomMessage("bob", "m1", "", "from bob", false));
+        assertEquals(1, rows().size());
+        rig.emit("message", roomMessage("carol", "m1", "", "from carol", false));
+        assertEquals(2, rows().size());
+    }
+
+    @Test
     public void messageFromRoomItselfIsRoomMessage() throws Exception {
         rig.emit(
                 "message",

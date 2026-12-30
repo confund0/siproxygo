@@ -1294,6 +1294,9 @@ public abstract class XmppActivity extends ActionBarActivity
                     @Override
                     public void onSuccess(final MiniUri.Xmpp result) {
                         Toasts.hide(toast);
+                        if (isFinishing() || isDestroyed()) {
+                            return;
+                        }
                         showQrCode(result);
                     }
 

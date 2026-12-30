@@ -46,20 +46,26 @@ final class MessageStatusHandler {
     }
 
     void acked(final String id, final String kind) {
+        Message message = null;
         for (final Conversation conversation : service.getConversations()) {
-            if (conversation.getAccount() != account) {
-                continue;
+            if (conversation.getAccount() == account) {
+                message = conversation.findMessageWithUuidOrRemoteId(id, null, false);
             }
-            final Message message = conversation.findMessageWithUuidOrRemoteId(id, null, false);
             if (message != null) {
-                final int status = message.getStatus();
-                if (status == Message.STATUS_UNSEND || status == Message.STATUS_WAITING) {
-                    service.markMessage(message, Message.STATUS_SEND);
-                }
-                return;
+                break;
             }
         }
-        BisatLog.d("glue_status_no_row", "account", jid(), "kind", kind, "id", id);
+        if (message == null) {
+            message = service.databaseBackend.getIndividualMessage(id);
+        }
+        if (message == null) {
+            BisatLog.d("glue_status_no_row", "account", jid(), "kind", kind, "id", id);
+            return;
+        }
+        final int status = message.getStatus();
+        if (status == Message.STATUS_UNSEND || status == Message.STATUS_WAITING) {
+            service.markMessage(message, Message.STATUS_SEND);
+        }
     }
 
     void markedStatus(final String kind, final JSONObject event) {

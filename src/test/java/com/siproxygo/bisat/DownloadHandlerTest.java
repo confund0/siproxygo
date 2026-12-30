@@ -224,7 +224,7 @@ public class DownloadHandlerTest {
         final Message message = message("m1");
         for (final GlueError error :
                 List.of(
-                        new GlueError("notConnected", "not connected"),
+                        new GlueError("notConnected", "bisat: download: bisat: not connected"),
                         new GlueError("net", "dial tcp: connection refused"),
                         new GlueError("http", "", 404, "download: status 404 Not Found"),
                         new GlueError("fileMismatch", "download: downloaded file does not match"),
@@ -243,6 +243,35 @@ public class DownloadHandlerTest {
                         R.string.download_failed_invalid_file,
                         R.string.download_failed_could_not_write_file),
                 toasts);
+    }
+
+    @Test
+    public void tapStoppedHasNoToast() throws Exception {
+        final List<Integer> toasts = toasts();
+        receive("m1", BIG);
+        final Message message = message("m1");
+        rig.connection.downloads().download(message);
+        rig.drain();
+        rig.drain();
+        result(lastCall(), ResultHandler.STOPPED, "null");
+        assertNull(message.getTransferable());
+        assertEquals(List.of(), toasts);
+    }
+
+    @Test
+    public void autoStoppedOrNotConnectedBecomesOffer() throws Exception {
+        final List<Integer> toasts = toasts();
+        receive("m1", SMALL);
+        result(lastCall(), ResultHandler.STOPPED, "null");
+        receive("m2", SMALL);
+        result(
+                lastCall(),
+                new GlueError("notConnected", "bisat: download: bisat: not connected"),
+                "null");
+        assertEquals(Transferable.STATUS_OFFER, message("m1").getTransferable().getStatus());
+        assertEquals(Transferable.STATUS_OFFER, message("m2").getTransferable().getStatus());
+        assertEquals(List.of(), toasts);
+        assertEquals(2, alerts.pushed);
     }
 
     @Test

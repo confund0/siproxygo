@@ -111,7 +111,6 @@ public class ContactDetailsActivity extends OmemoActivity
     private Jid accountJid;
     private Jid contactJid;
     private boolean showDynamicTags = false;
-    private boolean showLastSeen = false;
     private boolean showInactiveOmemo = false;
     private String messageFingerprint;
 
@@ -275,7 +274,6 @@ public class ContactDetailsActivity extends OmemoActivity
         super.onStart();
         final SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
         this.showDynamicTags = preferences.getBoolean(AppSettings.SHOW_DYNAMIC_TAGS, false);
-        this.showLastSeen = preferences.getBoolean("last_activity", false);
     }
 
     @Override

@@ -15,6 +15,7 @@ import com.siproxygo.utils.Compatibility;
 import com.siproxygo.xmpp.Jid;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -207,6 +208,13 @@ public final class FileTransferHandler {
         service.updateConversationUi();
     }
 
+    void stopped() {
+        for (final Transfer transfer : new ArrayList<>(transfers.values())) {
+            BisatLog.d("glue_file_offer_dropped", "account", jid(), "sid", transfer.sid);
+            end(transfer, false);
+        }
+    }
+
     private void end(final Transfer transfer, final boolean cancelled) {
         transfers.remove(transfer.sid);
         transfer.message.setTransferable(
@@ -281,7 +289,7 @@ public final class FileTransferHandler {
             return;
         }
         final GlueError error = result.error();
-        if (ResultHandler.NOT_CONNECTED.code().equals(error.code())) {
+        if (ResultHandler.noSession(error)) {
             service.markMessage(message, Message.STATUS_WAITING);
             return;
         }

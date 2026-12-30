@@ -2,6 +2,14 @@ package com.siproxygo.bisat;
 
 public interface GoGlue {
 
+    interface ClientKey {
+        byte[] chainDER() throws Exception;
+
+        byte[] sign(byte[] message, String algorithm) throws Exception;
+    }
+
+    void setClientKey(ClientKey key);
+
     void start();
 
     void stop();
@@ -125,6 +133,8 @@ public interface GoGlue {
     String removeBookmark(String room);
 
     String discoItems(String to, String node);
+
+    String searchChannels(String service, String queryJson);
 
     String discoInfo(String jid, String node);
 

@@ -198,32 +198,6 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="https" />
-                <data android:host="conversations.im" />
-                <data android:pathPrefix="/i/" />
-                <data android:pathPrefix="/j/" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="invite.joinjabber.org"
-                    android:scheme="https" />
-
-                <uri-relative-filter-group android:allow="true">
-                    <data android:path="/" />
-                    <data android:fragmentPattern=".*" />
-                </uri-relative-filter-group>
-            </intent-filter>
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
                 <data
                     android:host="xmpp.link"
                     android:scheme="https" />
@@ -377,7 +351,6 @@
             android:exported="false"
             android:theme="@style/Base.Theme.AppCompat"
             tools:replace="android:exported" />
-        <activity android:name=".ui.MemorizingActivity" />
 
         <activity
             android:name=".ui.MediaBrowserActivity"

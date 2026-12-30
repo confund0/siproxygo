@@ -19,6 +19,7 @@ public class Room implements AvatarService.Avatar, Comparable<Room> {
     public final String description;
     public final String language;
     public final int numberOfUsers;
+    public final boolean membersOnly;
 
     public Room(
             final String address,
@@ -26,11 +27,22 @@ public class Room implements AvatarService.Avatar, Comparable<Room> {
             final String description,
             final String language,
             final Integer numberOfUsers) {
+        this(address, name, description, language, numberOfUsers, false);
+    }
+
+    public Room(
+            final String address,
+            final String name,
+            final String description,
+            final String language,
+            final Integer numberOfUsers,
+            final boolean membersOnly) {
         this.address = address;
         this.name = name;
         this.description = description;
         this.language = language;
         this.numberOfUsers = numberOfUsers == null ? 0 : numberOfUsers;
+        this.membersOnly = membersOnly;
     }
 
     public String getName() {
@@ -116,6 +128,7 @@ public class Room implements AvatarService.Avatar, Comparable<Room> {
                 Strings.isNullOrEmpty(roomName) ? name : roomName,
                 description,
                 language,
-                numberOfUsers);
+                numberOfUsers,
+                query.hasFeature("muc_membersonly"));
     }
 }
