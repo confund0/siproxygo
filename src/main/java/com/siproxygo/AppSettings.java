@@ -80,6 +80,7 @@ public class AppSettings {
     private static final String ACCEPT_INVITES_FROM_STRANGERS = "accept_invites_from_strangers";
     private static final String NOTIFICATIONS_FROM_STRANGERS = "notifications_from_strangers";
     private static final String INSTALLATION_ID = "com.siproxygo.android.install_id";
+    private static final String INVITES_SEEN = "invites_seen";
 
     private static final String EXTERNAL_STORAGE_AUTHORITY =
             "com.android.externalstorage.documents";
@@ -227,6 +228,17 @@ public class AppSettings {
                 .edit()
                 .putInt(CHANNEL_FILTER_MIN_USERS, min)
                 .putInt(CHANNEL_FILTER_MAX_USERS, max)
+                .apply();
+    }
+
+    public long getInvitesSeen() {
+        return PreferenceManager.getDefaultSharedPreferences(context).getLong(INVITES_SEEN, 0);
+    }
+
+    public void setInvitesSeen(final long time) {
+        PreferenceManager.getDefaultSharedPreferences(context)
+                .edit()
+                .putLong(INVITES_SEEN, time)
                 .apply();
     }
 

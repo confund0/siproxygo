@@ -642,7 +642,6 @@
     <string name="type_tablet">تبلت</string>
     <string name="no_microphone_permission">به %1$s اجازهٔ دسترسی به میکروفن بده</string>
     <string name="account_status_host_unknown">این سرور مسئول این دامنه نیست</string>
-    <string name="allow">اجازه</string>
     <string name="this_account_is_disabled">شما این حساب را غیرفعال کرده‌اید</string>
     <string name="pref_theme_automatic">خودکار</string>
     <string name="silent_messages_channel_name">پیام‌های بی‌صدا</string>

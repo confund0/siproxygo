@@ -368,7 +368,6 @@
     <string name="type_console">主機</string>
     <string name="missing_internet_permission">授予網際網路存取權</string>
     <string name="me">我</string>
-    <string name="allow">允許</string>
     <string name="no_permission_to_access_x">沒有 %s 存取權</string>
     <string name="remote_server_not_found">找不到遠端伺服器</string>
     <string name="remote_server_timeout">遠端伺服器逾時</string>

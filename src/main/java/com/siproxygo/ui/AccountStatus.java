@@ -49,9 +49,6 @@ public final class AccountStatus {
         if (torNeedsStart(account)) {
             return new AccountStatus(R.string.start_orbot, Action.START_ORBOT);
         }
-        if (status == Account.State.PENDING_OAUTH_AUTHORIZATION) {
-            return new AccountStatus(R.string.next, Action.NONE);
-        }
         if (account.isOnlineAndConnected()) {
             return new AccountStatus(R.string.account_status_connected, Action.NONE);
         }

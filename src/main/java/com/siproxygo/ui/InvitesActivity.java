@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.google.android.material.tabs.TabLayout;
 import com.google.common.util.concurrent.FutureCallback;
 import com.google.common.util.concurrent.Futures;
+import com.siproxygo.AppSettings;
 import com.siproxygo.R;
 import com.siproxygo.bisat.BisatLog;
 import com.siproxygo.databinding.ActivityInvitesBinding;
@@ -56,6 +57,18 @@ public class InvitesActivity extends XmppActivity
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        new AppSettings(this).setInvitesSeen(System.currentTimeMillis());
+    }
+
+    @Override
+    public void onPause() {
+        new AppSettings(this).setInvitesSeen(System.currentTimeMillis());
+        super.onPause();
+    }
+
+    @Override
     protected void onBackendConnected() {
         if (this.adapter == null) {
             this.adapter = new InviteAdapter(this, xmppConnectionService, this);
@@ -76,7 +89,6 @@ public class InvitesActivity extends XmppActivity
                 enabled.add(account);
             }
         }
-        final boolean showAccount = enabled.size() > 1;
         final int generation = ++this.loadGeneration;
         Futures.addCallback(
                 Futures.submit(
@@ -87,7 +99,7 @@ public class InvitesActivity extends XmppActivity
                         if (generation != loadGeneration) {
                             return;
                         }
-                        adapter.setInvites(invites, showAccount);
+                        adapter.setInvites(invites);
                         binding.emptyView.setVisibility(invites.isEmpty() ? View.VISIBLE : View.GONE);
                     }
 
@@ -168,5 +180,29 @@ public class InvitesActivity extends XmppActivity
         } else {
             account.getXmppConnection().getManager(MultiUserChatManager.class).blockInvite(invite);
         }
+    }
+
+    @Override
+    public void onCheck(final RoomInvite invite) {
+        final Account account = findAccount(invite);
+        if (account == null) {
+            return;
+        }
+        final String jid = account.getJid().asBareJid().toString();
+        BisatLog.d("invite_check", "account", jid, "room", invite.getRoom().asBareJid());
+        NewChatDialog.forInvite(jid, invite.getRoom().asBareJid().toString(), invite.getUuid())
+                .show(getSupportFragmentManager(), "invite_check");
+    }
+
+    void joinInvite(final String uuid) {
+        XmppConnectionService.DATABASE_READER.execute(
+                () -> {
+                    final RoomInvite invite = xmppConnectionService.databaseBackend.findInvite(uuid);
+                    if (invite == null) {
+                        BisatLog.d("invite_check_gone", "uuid", uuid);
+                        return;
+                    }
+                    runOnUiThread(() -> onJoin(invite));
+                });
     }
 }

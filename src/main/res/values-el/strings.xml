@@ -387,7 +387,6 @@
     <string name="type_console">Κονσόλα</string>
     <string name="missing_internet_permission">Απαιτείται άδεια πρόσβασης στο Διαδίκτυο</string>
     <string name="me">Εγώ</string>
-    <string name="allow">Να επιτραπεί</string>
     <string name="no_permission_to_access_x">Δεν υπάρχει δικαίωμα για πρόσβαση στο %s</string>
     <string name="remote_server_not_found">Δεν βρέθηκε ο απομακρυσμένος διακομιστής</string>
     <string name="remote_server_timeout">Λήξη χρόνου για τον απομακρυσμένο διακομιστή</string>
@@ -775,7 +774,6 @@
         <item quantity="one">Είστε σίγουροι ότι θέλετε να διαγράψετε αυτό το αρχείο;</item>
         <item quantity="other">Είστε σίγουροι ότι θέλετε να διαγράψετε αυτά τα αρχεία;</item>
     </plurals>
-    <string name="account_status_pending_oauth_authorization">Εκκρεμεί έγκριση</string>
     <string name="account_status_regis_invalid_captcha">Μη έγκυρο CAPTCHA</string>
     <string name="sheet_music">παρτιτούρα</string>
     <string name="its_time_for_contact">Είναι ^1 για ^2</string>
@@ -864,8 +862,6 @@
     <string name="show_attachment_options">Εμφάνιση επιλογών συνημμένων</string>
     <string name="collapsed">Κατάρρευση</string>
     <string name="expanded">Ανάπτυξη</string>
-    <string name="could_not_process_oauth_redirect">Δεν ήταν δυνατή η επεξεργασία της ανακατεύθυνσης OAuth</string>
-    <string name="could_not_redirect_to_identity_provider">Δεν ήταν δυνατή η ανακατεύθυνση στον πάροχο ταυτότητας</string>
     <string name="pref_presence_settings_summary">Κατά το κλείδωμα της συσκευής, συγχρονισμός της λειτουργίας «Μην ενοχλείτε» (DND) του συστήματος</string>
     <string name="mobile_ticket">Κινητό εισητήριο</string>
 </resources>

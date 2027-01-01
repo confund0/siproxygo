@@ -317,7 +317,6 @@
     <string name="type_console">Konsolë</string>
     <string name="missing_internet_permission">Lypset leje për përdorim të Internetit</string>
     <string name="me">Unë</string>
-    <string name="allow">Lejoje</string>
     <string name="no_permission_to_access_x">S’ka leje për përdorim të %s</string>
     <string name="remote_server_not_found">S’u gjet shërbyes i largët</string>
     <string name="remote_server_timeout">Mbarim kohe shërbyesi të largët</string>
@@ -868,7 +867,6 @@
     <string name="attachment_choice_contact">Kontakt</string>
     <string name="note_to_self">Shënim për vetveten</string>
     <string name="invalid_contact">S’u analizua dot kontakti</string>
-    <string name="account_status_pending_oauth_authorization">Në pritje të autorizimit</string>
     <string name="account_status_channel_binding">Pa “channel binding”</string>
     <string name="sheet_music">partiturë</string>
     <string name="no_lan_permission">Akordoji %1$s hyrje te rrjeti vendor (pajisje atypari).</string>
@@ -882,6 +880,4 @@
     <string name="show_attachment_options">Shfaq mundësi bashkëngjitjesh</string>
     <string name="collapsed">E tkurrur</string>
     <string name="expanded">E zgjeruar</string>
-    <string name="could_not_process_oauth_redirect">S’u përpunua dot ridrejtim OAuth</string>
-    <string name="could_not_redirect_to_identity_provider">S’u bë dot ridrejtimi për te shërbyes identitetesh</string>
 </resources>

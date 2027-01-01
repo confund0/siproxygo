@@ -3,7 +3,6 @@ package com.siproxygo.ui;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -25,7 +24,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
-import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.databinding.DataBindingUtil;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -44,17 +42,13 @@ import com.siproxygo.services.XmppConnectionService.OnAccountUpdate;
 import com.siproxygo.ui.adapter.KnownHostsAdapter;
 import com.siproxygo.ui.text.FixedURLSpan;
 import com.siproxygo.ui.util.AvatarWorkerTask;
-import com.siproxygo.ui.util.PendingItem;
 import com.siproxygo.utils.Resolver;
 import com.siproxygo.utils.TorServiceUtils;
 import com.siproxygo.utils.UIHelper;
 import com.siproxygo.xmpp.Jid;
 import com.siproxygo.xmpp.OnKeyStatusUpdated;
 import com.siproxygo.xmpp.OnUpdateBlocklist;
-import com.siproxygo.xmpp.manager.OAuthManager;
 import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
 
 public class EditAccountActivity extends OmemoActivity
         implements OnAccountUpdate,
@@ -71,7 +65,6 @@ public class EditAccountActivity extends OmemoActivity
     private boolean mUsernameMode = false;
     private Account mAccount;
     private KnownHostsAdapter mKnownHostsAdapter;
-    private Set<OAuthManager.PendingAuthorization> processedPendingAuthorizations = new HashSet<>();
     private final OnClickListener mCancelButtonClickListener = v -> finish();
 
     private final OnClickListener mAvatarClickListener =
@@ -90,7 +83,6 @@ public class EditAccountActivity extends OmemoActivity
             };
     private String mSavedInstanceAccount;
     private MiniUri.Xmpp pendingUri = null;
-    private final PendingItem<MiniUri.Application> pendingOauth = new PendingItem<>();
     private ActivityEditAccountBinding binding;
     private final OnClickListener mSaveButtonClickListener =
             new OnClickListener() {
@@ -152,16 +144,6 @@ public class EditAccountActivity extends OmemoActivity
                                             Toast.LENGTH_SHORT)
                                     .show();
                         }
-                        return;
-                    }
-
-                    final boolean auth =
-                            !accountInfoEdited
-                                    && mAccount != null
-                                    && mAccount.getStatus()
-                                            == Account.State.PENDING_OAUTH_AUTHORIZATION;
-                    if (auth) {
-                        launchPendingAuthorization();
                         return;
                     }
 
@@ -259,29 +241,6 @@ public class EditAccountActivity extends OmemoActivity
                 }
             };
 
-    private void launchPendingAuthorization() {
-        final var pendingAuthorization =
-                mAccount == null ? null : mAccount.getXmppConnection().getPendingAuthorization();
-        if (pendingAuthorization == null) {
-            Toast.makeText(
-                            this,
-                            R.string.could_not_redirect_to_identity_provider,
-                            Toast.LENGTH_LONG)
-                    .show();
-            return;
-        }
-        this.launchPendingAuthorization(pendingAuthorization);
-    }
-
-    private void launchPendingAuthorization(
-            final OAuthManager.PendingAuthorization pendingAuthorization) {
-        final var customTabsIntent = new CustomTabsIntent.Builder().setShowTitle(true).build();
-
-        customTabsIntent.launchUrl(
-                EditAccountActivity.this,
-                Uri.parse(pendingAuthorization.authorizationUrl().toString()));
-    }
-
     public void refreshUiReal() {
         invalidateOptionsMenu();
         if (mAccount != null) {
@@ -293,17 +252,6 @@ public class EditAccountActivity extends OmemoActivity
     @Override
     public void onAccountUpdate() {
         refreshUi();
-        final var a = this.mAccount;
-        if (a == null || a.getStatus() != Account.State.PENDING_OAUTH_AUTHORIZATION) {
-            return;
-        }
-        final var pa = a.getXmppConnection().getPendingAuthorization();
-        if (pa == null) {
-            return;
-        }
-        if (this.processedPendingAuthorizations.add(pa)) {
-            launchPendingAuthorization(pa);
-        }
     }
 
     @Override
@@ -322,14 +270,6 @@ public class EditAccountActivity extends OmemoActivity
                 com.siproxygo.ui.util.LanPermissionDialog.show(this);
             }
         }
-    }
-
-    protected void processOAuthRedirect(final MiniUri.Application uri) {
-        final var account = this.mAccount;
-        if (account == null) {
-            return;
-        }
-        account.getXmppConnection().processOauthRedirect(uri);
     }
 
     @Override
@@ -483,12 +423,6 @@ public class EditAccountActivity extends OmemoActivity
                 } else {
                     displayVerificationWarningDialog(xmppUri);
                 }
-            } else if (jidToEdit != null && miniUri instanceof MiniUri.Application application) {
-                if (xmppConnectionServiceBound) {
-                    processOAuthRedirect(application);
-                } else {
-                    this.pendingOauth.push(application);
-                }
             }
             boolean openedFromNotification =
                     intent.getBooleanExtra(EXTRA_OPENED_FROM_NOTIFICATION, false);
@@ -523,19 +457,6 @@ public class EditAccountActivity extends OmemoActivity
     }
 
     @Override
-    public void onNewIntent(@NonNull final Intent intent) {
-        super.onNewIntent(intent);
-        final var miniUri = MiniUri.getInternalOrNull(intent.getData());
-        if (miniUri instanceof MiniUri.Application application) {
-            if (xmppConnectionServiceBound) {
-                processOAuthRedirect(application);
-            } else {
-                this.pendingOauth.push(application);
-            }
-        }
-    }
-
-    @Override
     public void onSaveInstanceState(@NonNull final Bundle savedInstanceState) {
         if (mAccount != null) {
             savedInstanceState.putString("account", mAccount.getJid().asBareJid().toString());
@@ -565,11 +486,6 @@ public class EditAccountActivity extends OmemoActivity
                 mPendingFingerprintVerificationUri = null;
             }
             updateAccountInformation(init);
-            final var connection = mAccount.getXmppConnection();
-            final var pendingOauth = this.pendingOauth.pop();
-            if (connection != null && pendingOauth != null) {
-                connection.processOauthRedirect(pendingOauth);
-            }
         }
 
         if (Config.MAGIC_CREATE_DOMAIN == null

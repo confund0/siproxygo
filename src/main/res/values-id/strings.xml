@@ -302,7 +302,6 @@
     <string name="type_phone">Ponsel</string>
     <string name="type_tablet">Tablet</string>
     <string name="type_console">Konsol</string>
-    <string name="allow">Ijinkan</string>
     <string name="show_error_message">Tampilkan pesan kesalahan</string>
     <plurals name="seconds">
         <item quantity="other">%d detik</item>

@@ -393,7 +393,6 @@
     <string name="type_console">Console</string>
     <string name="missing_internet_permission">Permissão de internet necessária</string>
     <string name="me">Eu</string>
-    <string name="allow">Permitir</string>
     <string name="no_permission_to_access_x">Sem permissão para acessar %s</string>
     <string name="remote_server_not_found">O servidor remoto não foi encontrado</string>
     <string name="remote_server_timeout">Tempo esgotado para o servidor remoto</string>

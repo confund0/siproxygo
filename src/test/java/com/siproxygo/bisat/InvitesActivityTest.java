@@ -123,11 +123,31 @@ public class InvitesActivityTest {
         final View historyRow = history.getChildAt(0);
         final TextView state = historyRow.findViewById(R.id.state);
         assertEquals(View.VISIBLE, state.getVisibility());
-        assertEquals("Rejected", state.getText().toString());
+        assertTrue(state.getText().toString().startsWith("Rejected · "));
     }
 
     @Test
-    public void contactRowShowsPersonGlyphAndAllowMovesItToHistoryAllowed() throws Exception {
+    public void roomRowShowsItsLinesAndCheckOpensTheDialog() throws Exception {
+        final View row0 = list().getChildAt(0);
+        assertEquals(
+                "• From: bob@example.org",
+                ((TextView) row0.findViewById(R.id.from)).getText().toString());
+        assertEquals(
+                "• To: alice@example.org",
+                ((TextView) row0.findViewById(R.id.account)).getText().toString());
+        assertEquals(
+                "• Message: come in",
+                ((TextView) row0.findViewById(R.id.reason)).getText().toString());
+        final Button check = row0.findViewById(R.id.join);
+        assertEquals("Check", check.getText().toString());
+
+        check.performClick();
+        shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertTrue(activity.getSupportFragmentManager().findFragmentByTag("invite_check") != null);
+    }
+
+    @Test
+    public void contactRowShowsPersonGlyphAndAcceptMovesItToHistoryAccepted() throws Exception {
         rig.service.databaseBackend.insertInvite(
                 RoomInvite.contact(rig.account.getUuid(), Jid.of("erin@example.org"), ""));
         invoke("refreshUiReal");
@@ -150,7 +170,7 @@ public class InvitesActivityTest {
                         activity, R.drawable.ic_person_24dp);
         assertTrue(bitmapOf(expected).sameAs(bitmapOf(icon.getDrawable())));
         final Button allow = contactRow.findViewById(R.id.join);
-        assertEquals("Allow", allow.getText().toString());
+        assertEquals("Accept", allow.getText().toString());
 
         allow.performClick();
         rig.drain();
@@ -175,6 +195,6 @@ public class InvitesActivityTest {
         }
         assertTrue(historyRow != null);
         final TextView state = historyRow.findViewById(R.id.state);
-        assertEquals("Allowed", state.getText().toString());
+        assertTrue(state.getText().toString().startsWith("Accepted · "));
     }
 }

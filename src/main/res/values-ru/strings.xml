@@ -412,7 +412,6 @@
     <string name="type_console">Консоль</string>
     <string name="missing_internet_permission">Требуется доступ к интернету</string>
     <string name="me">Я</string>
-    <string name="allow">Разрешить</string>
     <string name="no_permission_to_access_x">Нет доступа к %s</string>
     <string name="remote_server_not_found">Удалённый сервер не найден</string>
     <string name="remote_server_timeout">Время ожидания удалённого сервера истекло</string>
@@ -920,7 +919,4 @@
     <string name="show_attachment_options">Показать параметры вложений</string>
     <string name="collapsed">Свёрнуто</string>
     <string name="expanded">Развёрнуто</string>
-    <string name="account_status_pending_oauth_authorization">Ожидание авторизации</string>
-    <string name="could_not_process_oauth_redirect">Невозможно обработать перенаправление OAuth</string>
-    <string name="could_not_redirect_to_identity_provider">Невозможно перенаправить на провайдера идентификации</string>
 </resources>

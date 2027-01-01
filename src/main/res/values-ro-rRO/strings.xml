@@ -401,7 +401,6 @@
     <string name="type_console">Consola</string>
     <string name="missing_internet_permission">Permisiunea de internet este necesară</string>
     <string name="me">Eu</string>
-    <string name="allow">Permite</string>
     <string name="no_permission_to_access_x">Nu există permisiunea de a accesa %s</string>
     <string name="remote_server_not_found">Serverul nu a fost găsit</string>
     <string name="remote_server_timeout">A expirat termenul de așteptare răspuns de la serverul destinație</string>
@@ -890,7 +889,4 @@
     <string name="show_attachment_options">Arată opțiuni atașament</string>
     <string name="collapsed">Pliat</string>
     <string name="expanded">Extins</string>
-    <string name="account_status_pending_oauth_authorization">Autorizare în așteptare</string>
-    <string name="could_not_process_oauth_redirect">Nu a putut procesa redirecționarea OAuth</string>
-    <string name="could_not_redirect_to_identity_provider">Nu s-a putut redirecționa către furnizorul de identitate</string>
 </resources>

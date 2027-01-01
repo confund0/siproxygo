@@ -377,7 +377,6 @@
     <string name="type_console">Pääte</string>
     <string name="missing_internet_permission">Salli internetin käyttö</string>
     <string name="me">Minä</string>
-    <string name="allow">Salli</string>
     <string name="no_permission_to_access_x">Käyttöoikeus %s puuttuu</string>
     <string name="remote_server_not_found">Etäpalvelinta ei löytynyt</string>
     <string name="remote_server_timeout">Etäpalvelimen aikakatkaisu</string>

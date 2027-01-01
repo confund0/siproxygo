@@ -441,7 +441,6 @@
     <string name="reconnect_on_other_host">Rekonekti ĉe alia servilo</string>
     <string name="missing_internet_permission">Permeso por uzi interreton bezonata</string>
     <string name="me">Mi</string>
-    <string name="allow">Permesi</string>
     <string name="no_permission_to_place_call">Neniu permeso por fari telefonvokon</string>
     <string name="no_permission_to_access_x">Neniu permeso por atingo al %s</string>
     <string name="remote_server_not_found">Fora servilo ne trovita</string>

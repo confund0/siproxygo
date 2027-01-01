@@ -214,7 +214,7 @@ public class ContactInviteTest {
                         notification.actions[0].title.toString(),
                         notification.actions[1].title.toString(),
                         notification.actions[2].title.toString());
-        assertEquals(List.of("Deny", "Block", "Allow"), labels);
+        assertEquals(List.of("Deny", "Block", "Accept"), labels);
         assertEquals(
                 "Contact request",
                 notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString());

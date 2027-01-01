@@ -67,7 +67,12 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.common.base.Strings;
 import com.google.common.collect.Iterables;
 import de.gultsch.common.MiniUri;
+import android.graphics.Typeface;
+import android.text.SpannableString;
+import android.text.style.StyleSpan;
 import com.siproxygo.AppSettings;
+import com.siproxygo.entities.Account;
+import com.siproxygo.entities.RoomInvite;
 import com.siproxygo.BuildConfig;
 import com.siproxygo.Config;
 import com.siproxygo.R;
@@ -89,6 +94,7 @@ import com.siproxygo.utils.AccountUtils;
 import com.siproxygo.utils.ExceptionHelper;
 import com.siproxygo.xmpp.OnUpdateBlocklist;
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import org.openintents.openpgp.util.OpenPgpApi;
 
@@ -172,6 +178,49 @@ public class ConversationsActivity extends QrCodeScanningActivity
         for (@IdRes int id : FRAGMENT_ID_NOTIFICATION_ORDER) {
             refreshFragment(id);
         }
+        updateDrawerInvites();
+    }
+
+    private void updateDrawerInvites() {
+        if (xmppConnectionService == null) {
+            return;
+        }
+        final List<Account> enabled = new ArrayList<>();
+        for (final Account account : xmppConnectionService.getAccounts()) {
+            if (account.isEnabled()) {
+                enabled.add(account);
+            }
+        }
+        final long seen = new AppSettings(this).getInvitesSeen();
+        XmppConnectionService.DATABASE_READER.execute(
+                () -> {
+                    int open = 0;
+                    boolean unseen = false;
+                    for (final Account account : enabled) {
+                        for (final RoomInvite invite :
+                                xmppConnectionService.databaseBackend.getInvites(account)) {
+                            if (RoomInvite.STATE_OPEN.equals(invite.getState())) {
+                                open++;
+                                unseen |= invite.getReceived() > seen;
+                            }
+                        }
+                    }
+                    final int count = open;
+                    final boolean bold = unseen;
+                    runOnUiThread(() -> setDrawerInvites(count, bold));
+                });
+    }
+
+    private void setDrawerInvites(final int count, final boolean bold) {
+        final String text =
+                count == 0
+                        ? getString(R.string.invites)
+                        : getString(R.string.invites_count, count);
+        final SpannableString title = new SpannableString(text);
+        if (bold) {
+            title.setSpan(new StyleSpan(Typeface.BOLD), 0, text.length(), 0);
+        }
+        binding.navView.getMenu().findItem(R.id.drawer_invites).setTitle(title);
     }
 
     @Override
@@ -654,6 +703,7 @@ public class ConversationsActivity extends QrCodeScanningActivity
         super.onResume();
         this.mActivityPaused = false;
         updateDrawerDiscoVisibility();
+        updateDrawerInvites();
     }
 
     private void updateDrawerDiscoVisibility() {

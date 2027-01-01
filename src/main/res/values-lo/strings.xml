@@ -431,7 +431,6 @@
     <string name="reconnect_on_other_host">ເຊື່ອມຕໍ່ໃໝ່ໃນໂຮສອື່ນ</string>
     <string name="missing_internet_permission">ກະລຸນາອະນຸຍາດໃຫ້ໃຊ້ງານອິນເຕີເນັດ</string>
     <string name="me">ຂ້ອຍ</string>
-    <string name="allow">ອະນຸຍາດ</string>
     <string name="no_permission_to_place_call">ບໍ່ມີສິດໃນການໂທອອກ</string>
     <string name="no_permission_to_access_x">ບໍ່ມີສິດໃນການເຂົ້າເຖິງ %s</string>
     <string name="remote_server_not_found">ບໍ່ພົບເຊີບເວີປາຍທາງ</string>

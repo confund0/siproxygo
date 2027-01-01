@@ -405,7 +405,6 @@
     <string name="type_console">Konsoll</string>
     <string name="missing_internet_permission">Internet behörighet krävs</string>
     <string name="me">Mig</string>
-    <string name="allow">Tillåt</string>
     <string name="no_permission_to_access_x">Ingen behörighet för att komma åt %s</string>
     <string name="remote_server_not_found">Fjärrserver hittades inte</string>
     <string name="remote_server_timeout">Timeout för fjärrserver</string>
@@ -882,7 +881,4 @@
     <string name="show_attachment_options">Visa bilagealternativ</string>
     <string name="collapsed">Kollapsad</string>
     <string name="expanded">Expanderad</string>
-    <string name="account_status_pending_oauth_authorization">Väntar på auktorisering</string>
-    <string name="could_not_process_oauth_redirect">Kunde inte bearbeta OAuth omdirigering</string>
-    <string name="could_not_redirect_to_identity_provider">Kunde inte omdirigera till identitetsleverantör</string>
 </resources>

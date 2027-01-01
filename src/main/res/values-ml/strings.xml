@@ -192,7 +192,6 @@
     <string name="type_pc">കമ്പ്യൂട്ടർ</string>
     <string name="type_phone">മൊബൈൽ ഫോൺ</string>
     <string name="me">ഞാൻ</string>
-    <string name="allow">അനുവദിക്കൂ</string>
     <plurals name="months">
         <item quantity="one">%d മാസം</item>
         <item quantity="other">%d മാസം</item>

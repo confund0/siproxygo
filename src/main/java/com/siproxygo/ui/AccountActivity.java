@@ -367,16 +367,16 @@ public class AccountActivity extends OmemoActivity
 
     @Override
     public void onAccountUpdate() {
-        this.account = findAccount();
-        if (this.account == null) {
-            if (!deleteStatusShown) {
-                runOnUiThread(this::finish);
-            }
-            return;
-        }
-        refreshUi();
         runOnUiThread(
                 () -> {
+                    this.account = findAccount();
+                    if (this.account == null) {
+                        if (!deleteStatusShown) {
+                            finish();
+                        }
+                        return;
+                    }
+                    refreshUi();
                     toastTestConnectionResult();
                     invalidateOptionsMenu();
                 });

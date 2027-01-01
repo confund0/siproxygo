@@ -399,7 +399,6 @@
     <string name="type_console">Konsola</string>
     <string name="missing_internet_permission">Wymagane uprawnienie do dostępu do Internetu</string>
     <string name="me">Ja</string>
-    <string name="allow">Pozwól</string>
     <string name="no_permission_to_access_x">Brak uprawnienia do dostępu do %s</string>
     <string name="remote_server_not_found">Nie znaleziono serwera</string>
     <string name="remote_server_timeout">Brak odpowiedzi od zdalnego serwera</string>
@@ -902,7 +901,4 @@
     <string name="show_attachment_options">Pokaż opcje załączników</string>
     <string name="collapsed">Zwinięte</string>
     <string name="expanded">Rozwinięte</string>
-    <string name="account_status_pending_oauth_authorization">Uwierzytelnienie w trakcie</string>
-    <string name="could_not_process_oauth_redirect">Nie można przetworzyć przekierowania OAuth</string>
-    <string name="could_not_redirect_to_identity_provider">Nie można przekierować do dostawcy tożsamości</string>
 </resources>

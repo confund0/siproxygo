@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.6 (2027-01-01)
+
+- Invites page: a new layout with From, To and Received lines. Check shows the group
+  (name and participants) before you join it. Contact requests have Accept instead of
+  Allow.
+- The menu shows the number of open invites, in bold when a new one came in.
+- A second call while one is ringing gets a busy answer and shows as a missed call.
+- Security and privacy fixes. Update recommended.
+
 ## 0.0.5 (2027-01-01)
 
 - Fixed a crash when sending a message to a contact with new encryption keys.

@@ -322,7 +322,7 @@ public class NotificationService {
             builder.addAction(
                     new NotificationCompat.Action.Builder(
                                     R.drawable.ic_check_24dp,
-                                    mXmppConnectionService.getString(R.string.allow),
+                                    mXmppConnectionService.getString(R.string.accept),
                                     createInviteActionIntent(
                                             XmppConnectionService.ACTION_ALLOW_INVITE, invite, 34))
                             .build());

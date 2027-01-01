@@ -395,7 +395,6 @@
     <string name="type_console">コンソール</string>
     <string name="missing_internet_permission">インターネット使用権限の付与</string>
     <string name="me">自分</string>
-    <string name="allow">許可</string>
     <string name="no_permission_to_access_x">%s にアクセスする権限がありません</string>
     <string name="remote_server_not_found">リモートサーバーが見つかりません</string>
     <string name="remote_server_timeout">リモートサーバーがタイムアウト</string>

@@ -394,7 +394,6 @@
     <string name="type_console">Konzole</string>
     <string name="missing_internet_permission">Udělte povolení pro přístup na Internet</string>
     <string name="me">Já</string>
-    <string name="allow">Povolit</string>
     <string name="no_permission_to_access_x">Chybí oprávnění přistupovat k %s</string>
     <string name="remote_server_not_found">Vzdálený server nebyl nalezen</string>
     <string name="remote_server_timeout">Vypršel čas spojení se vzdáleným serverem</string>

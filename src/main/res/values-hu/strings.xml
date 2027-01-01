@@ -377,7 +377,6 @@
     <string name="type_console">Konzol</string>
     <string name="missing_internet_permission">Engedélyezze az internet használatát</string>
     <string name="me">Én</string>
-    <string name="allow">Engedélyezés</string>
     <string name="no_permission_to_access_x">Nincs jogosultság hozzáférni ehhez: %s</string>
     <string name="remote_server_not_found">A távoli kiszolgáló nem található</string>
     <string name="remote_server_timeout">Távoli kiszolgáló időtúllépés</string>

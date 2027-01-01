@@ -251,7 +251,6 @@
     <string name="type_web">웹 브라우저</string>
     <string name="type_console">콘솔</string>
     <string name="me">나</string>
-    <string name="allow">허가</string>
     <string name="no_permission_to_access_x">%s에 접근할 권한이 없음</string>
     <string name="remote_server_not_found">원격 서버 찾을 수 없음</string>
     <string name="error_publish_avatar_offline">아바타를 게시하려면 연결된 상태여야 합니다.</string>

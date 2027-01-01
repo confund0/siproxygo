@@ -3,18 +3,14 @@ package com.siproxygo.xmpp;
 import android.content.Context;
 import android.os.SystemClock;
 import android.util.Log;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.google.common.base.Strings;
 import com.google.common.collect.ClassToInstanceMap;
 import com.google.common.collect.Collections2;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.primitives.Ints;
-import com.google.common.util.concurrent.FutureCallback;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
-import com.google.common.util.concurrent.MoreExecutors;
-import de.gultsch.common.MiniUri;
 import com.siproxygo.Config;
 import com.siproxygo.bisat.BisatConfig;
 import com.siproxygo.bisat.BisatLog;
@@ -36,7 +32,6 @@ import com.siproxygo.xmpp.manager.AbstractManager;
 import com.siproxygo.xmpp.manager.CarbonsManager;
 import com.siproxygo.xmpp.manager.DiscoManager;
 import com.siproxygo.xmpp.manager.MultiUserChatManager;
-import com.siproxygo.xmpp.manager.OAuthManager;
 import com.siproxygo.xmpp.manager.PresenceManager;
 import com.siproxygo.android.xmpp.IqProcessingException;
 import com.siproxygo.android.xmpp.model.Extension;
@@ -339,10 +334,6 @@ public class XmppConnection {
         changeState(Account.State.ONLINE);
     }
 
-    public OAuthManager.PendingAuthorization getPendingAuthorization() {
-        return getManager(OAuthManager.class).getPendingAuthorization();
-    }
-
     public void resetEverything() {
         resetAttemptCount();
         getManager(DiscoManager.class).clear();
@@ -563,26 +554,6 @@ public class XmppConnection {
 
     public void setAxolotlService(AxolotlService axolotlService) {
         this.axolotlService = axolotlService;
-    }
-
-    public void processOauthRedirect(final MiniUri.Application uri) {
-        final var future = getManager(OAuthManager.class).processOauthRedirect(uri);
-        Futures.addCallback(
-                future,
-                new FutureCallback<>() {
-                    @Override
-                    public void onSuccess(final OAuthManager.TokenResponse result) {
-                        account.setOauthAccessToken(result.accessToken());
-                        changeStateTerminal(Account.State.REGISTRATION_SUCCESSFUL);
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull Throwable t) {
-                        Log.d(Config.LOGTAG, "could not exchange token", t);
-                        changeStateTerminal(Account.State.UNAUTHORIZED);
-                    }
-                },
-                MoreExecutors.directExecutor());
     }
 
     public record StanzaRxTx(int rx, int tx) {}

@@ -56,13 +56,6 @@ public class AccountStatusTest {
     }
 
     @Test
-    public void pendingOauthOffersNext() {
-        final AccountStatus status = of(Account.State.PENDING_OAUTH_AUTHORIZATION);
-        assertEquals(R.string.next, status.textResId);
-        assertEquals(AccountStatus.Action.NONE, status.action);
-    }
-
-    @Test
     public void offlineOffersConnect() {
         final AccountStatus status = of(Account.State.OFFLINE);
         assertEquals(R.string.connect, status.textResId);

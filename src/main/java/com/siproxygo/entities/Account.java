@@ -85,7 +85,6 @@ public class Account extends AbstractEntity implements AvatarService.Avatar {
     private String pinnedChannelBinding;
     private String fastMechanism;
     private String fastToken;
-    private String oauthAccessToken;
     private ServiceOutageStatus serviceOutageStatus;
     private String offeredSpki;
 
@@ -338,14 +337,6 @@ public class Account extends AbstractEntity implements AvatarService.Avatar {
     public void resetFastToken() {
         this.fastMechanism = null;
         this.fastToken = null;
-    }
-
-    public void setOauthAccessToken(final String token) {
-        this.oauthAccessToken = token;
-    }
-
-    public String getOauthAccessToken() {
-        return this.oauthAccessToken;
     }
 
     public String getOfferedSpki() {
@@ -887,7 +878,6 @@ public class Account extends AbstractEntity implements AvatarService.Avatar {
         CONNECTION_TIMEOUT,
         UNAUTHORIZED,
         ACCOUNT_DISABLED(true, false),
-        PENDING_OAUTH_AUTHORIZATION(true, false),
         TEMPORARY_AUTH_FAILURE,
         SERVER_NOT_FOUND,
         REGISTRATION_SUCCESSFUL(false),
@@ -952,8 +942,6 @@ public class Account extends AbstractEntity implements AvatarService.Avatar {
                 case OFFLINE -> R.string.account_status_offline;
                 case UNAUTHORIZED -> R.string.account_status_unauthorized;
                 case ACCOUNT_DISABLED -> R.string.account_status_account_disabled;
-                case PENDING_OAUTH_AUTHORIZATION ->
-                        R.string.account_status_pending_oauth_authorization;
                 case SERVER_NOT_FOUND -> R.string.account_status_not_found;
                 case NO_INTERNET -> R.string.account_status_no_internet;
                 case AIRPLANE_MODE -> R.string.account_status_airplane_mode;

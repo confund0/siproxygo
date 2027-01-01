@@ -55,6 +55,7 @@ public class NewChatDialog extends DialogFragment {
     private static final String SCANNED = "scanned";
     private static final String ACCOUNT = "account";
     private static final String MODE = "mode";
+    private static final String INVITE = "invite";
 
     public enum Mode {
         CHAT,
@@ -108,6 +109,14 @@ public class NewChatDialog extends DialogFragment {
     public static NewChatDialog newInstance(final List<String> accounts, final Mode mode) {
         final NewChatDialog dialog = newInstance(accounts, null, null, false);
         dialog.requireArguments().putString(MODE, mode.name());
+        return dialog;
+    }
+
+    public static NewChatDialog forInvite(
+            final String account, final String room, final String inviteUuid) {
+        final NewChatDialog dialog = newInstance(List.of(account), room, account, false);
+        dialog.requireArguments().putString(MODE, Mode.CHANNEL.name());
+        dialog.requireArguments().putString(INVITE, inviteUuid);
         return dialog;
     }
 
@@ -169,7 +178,7 @@ public class NewChatDialog extends DialogFragment {
                     dialog.getButton(DialogInterface.BUTTON_POSITIVE)
                             .setOnClickListener(v -> onPositive());
                     dialog.getButton(DialogInterface.BUTTON_POSITIVE).setEnabled(hasAccount);
-                    if (scannedInput != null) {
+                    if (scannedInput != null || invite() != null) {
                         open();
                     }
                 });
@@ -206,6 +215,10 @@ public class NewChatDialog extends DialogFragment {
                 });
         binding.addressLayout.setEndIconOnClickListener(v -> scan());
         binding.openAnyway.setOnClickListener(v -> openAnyway());
+        if (invite() != null) {
+            binding.address.setEnabled(false);
+            binding.addressLayout.setEndIconVisible(false);
+        }
         return dialog;
     }
 
@@ -226,6 +239,11 @@ public class NewChatDialog extends DialogFragment {
         scannedInput = code.trim();
         binding.address.setText(code);
         open();
+    }
+
+    @Nullable
+    private String invite() {
+        return requireArguments().getString(INVITE);
     }
 
     @Override
@@ -331,7 +349,8 @@ public class NewChatDialog extends DialogFragment {
         }
         if (outcome.error() != null) {
             final boolean anyway =
-                    "notReachable".equals(outcome.error().code())
+                    invite() == null
+                            && "notReachable".equals(outcome.error().code())
                             && parsed != null
                             && NewChatLanding.canOpenAnyway(parsed);
             BisatLog.d(
@@ -359,6 +378,16 @@ public class NewChatDialog extends DialogFragment {
             return;
         }
         final ChatAddress a = outcome.address();
+        if (invite() != null && !(ChatAddress.ROOM.equals(a.kind()) && a.room() != null)) {
+            BisatLog.d("new_chat_invite_not_room", "account", jid(account), "kind", a.kind());
+            binding.addressLayout.setError(getString(R.string.invite_not_room));
+            return;
+        }
+        if (invite() != null && !a.room().exists()) {
+            BisatLog.d("new_chat_invite_no_room", "account", jid(account));
+            binding.addressLayout.setError(getString(R.string.invite_no_room));
+            return;
+        }
         if (ChatAddress.ROOM.equals(a.kind()) && a.room() != null) {
             preview = new Waiting(account, input, a);
             showPreview(a.room());
@@ -475,6 +504,11 @@ public class NewChatDialog extends DialogFragment {
         resetPreview();
         final ChatAddress a = p.address();
         final ChatAddress.Room room = a.room();
+        if (invite() != null) {
+            dismiss();
+            ((InvitesActivity) activity).joinInvite(invite());
+            return;
+        }
         if (room != null && room.exists()) {
             landOrAsk(activity, p.account(), p.input(), a);
             return;

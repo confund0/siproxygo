@@ -315,7 +315,6 @@
     <string name="type_web">Web nabigatzailea</string>
     <string name="type_console">Kontsola</string>
     <string name="me">Ni</string>
-    <string name="allow">Baimendu</string>
     <string name="no_permission_to_access_x">%s(e)ra sartzeko baimenik ez</string>
     <string name="remote_server_not_found">Urruneko zerbitzaria ez da aurkitu</string>
     <string name="remote_server_timeout">Denbora agortu da urruneko zerbitzarian</string>

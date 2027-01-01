@@ -396,7 +396,6 @@
     <string name="type_console">Console</string>
     <string name="missing_internet_permission">La permission d\'accéder à internet est nécessaire</string>
     <string name="me">Moi</string>
-    <string name="allow">Autoriser</string>
     <string name="no_permission_to_access_x">Permission d\'accéder à %s refusée</string>
     <string name="remote_server_not_found">Serveur distant non trouvé</string>
     <string name="remote_server_timeout">Dépassement du délai du serveur distant</string>
@@ -891,7 +890,4 @@
     <string name="show_attachment_options">Montrer les options de pièce jointe</string>
     <string name="collapsed">Réduit</string>
     <string name="expanded">Étendu</string>
-    <string name="account_status_pending_oauth_authorization">Autorisation en attente</string>
-    <string name="could_not_process_oauth_redirect">Impossible de suivre la redirection OAuth</string>
-    <string name="could_not_redirect_to_identity_provider">Impossible de rediriger vers le fournisseur d\'identité</string>
 </resources>

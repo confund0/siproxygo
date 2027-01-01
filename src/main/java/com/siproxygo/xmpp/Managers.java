@@ -22,7 +22,6 @@ import com.siproxygo.xmpp.manager.MessageDisplayedSynchronizationManager;
 import com.siproxygo.xmpp.manager.ModerationManager;
 import com.siproxygo.xmpp.manager.MultiUserChatManager;
 import com.siproxygo.xmpp.manager.NickManager;
-import com.siproxygo.xmpp.manager.OAuthManager;
 import com.siproxygo.xmpp.manager.PepManager;
 import com.siproxygo.xmpp.manager.PingManager;
 import com.siproxygo.xmpp.manager.PresenceManager;
@@ -63,7 +62,6 @@ public class Managers {
                 .put(ModerationManager.class, new ModerationManager(context, connection))
                 .put(MultiUserChatManager.class, new MultiUserChatManager(context, connection))
                 .put(NickManager.class, new NickManager(context, connection))
-                .put(OAuthManager.class, new OAuthManager(context, connection))
                 .put(PepManager.class, new PepManager(context, connection))
                 .put(PingManager.class, new PingManager(context, connection))
                 .put(PresenceManager.class, new PresenceManager(context, connection))

@@ -394,7 +394,6 @@
     <string name="type_console">Конзола</string>
     <string name="missing_internet_permission">Дайте разрешение за достъп до Интернет</string>
     <string name="me">Аз</string>
-    <string name="allow">Позволяване</string>
     <string name="no_permission_to_access_x">Няма позволение за достъп до %s</string>
     <string name="remote_server_not_found">Отдалеченият сървър не е намерен</string>
     <string name="remote_server_timeout">Времето за изчакване на отдалечения сървър изтече</string>

@@ -382,7 +382,6 @@
     <string name="type_console">Consola</string>
     <string name="missing_internet_permission">Concedir el permís d\'ús d\'Internet</string>
     <string name="me">Jo</string>
-    <string name="allow">Permetre</string>
     <string name="no_permission_to_access_x">No hi ha permís per accedir %s</string>
     <string name="remote_server_not_found">El servidor remot no s\'ha trobat</string>
     <string name="remote_server_timeout">Temps d\'espera del servidor remot</string>

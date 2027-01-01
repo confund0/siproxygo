@@ -343,7 +343,6 @@
     <string name="type_web">Webbrowser</string>
     <string name="type_console">Console</string>
     <string name="me">Ik</string>
-    <string name="allow">Toestaan</string>
     <string name="no_permission_to_access_x">Geen toestemming om toegang te krijgen tot %s</string>
     <string name="remote_server_not_found">Externe server niet gevonden</string>
     <string name="remote_server_timeout">Time-out bij externe server</string>

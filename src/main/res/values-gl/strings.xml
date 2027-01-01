@@ -397,7 +397,6 @@
     <string name="type_console">Consola</string>
     <string name="missing_internet_permission">Requírese permiso para internet</string>
     <string name="me">Eu</string>
-    <string name="allow">Permitir</string>
     <string name="no_permission_to_access_x">Se permiso para acceder %s</string>
     <string name="remote_server_not_found">Non se atopa o servidor remoto</string>
     <string name="remote_server_timeout">Espera do servidor remoto</string>
@@ -871,7 +870,4 @@
     <string name="show_attachment_options">Mostrar as opcións do anexo</string>
     <string name="collapsed">Pregado</string>
     <string name="expanded">Despregado</string>
-    <string name="account_status_pending_oauth_authorization">Autorización pendente</string>
-    <string name="could_not_process_oauth_redirect">Non se procesou a redirección OAuth</string>
-    <string name="could_not_redirect_to_identity_provider">Non se puido redirixir ao provedor de identidade</string>
 </resources>

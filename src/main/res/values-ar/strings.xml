@@ -305,7 +305,6 @@
     <string name="type_web">متصفح الواب</string>
     <string name="type_console">الواجهة الطرفية</string>
     <string name="me">أنا</string>
-    <string name="allow">إسمح</string>
     <string name="remote_server_not_found">لم يتم العثور على السيرفر البعدي</string>
     <string name="error_publish_avatar_offline">يجب أن تكون متصلا ليسمح لك بنشر الصورة الرمزية الخاصة بك.</string>
     <string name="show_error_message">أظهر رسالة الخطأ</string>

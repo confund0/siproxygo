@@ -402,7 +402,6 @@
     <string name="type_console">Konsol</string>
     <string name="missing_internet_permission">İnternet izni gereklidir</string>
     <string name="me">Ben</string>
-    <string name="allow">İzin ver</string>
     <string name="no_permission_to_access_x">%s e erişim hakkınız yok</string>
     <string name="remote_server_not_found">Uzak sunucu bulunamadı</string>
     <string name="remote_server_timeout">Uzak sunucu zaman aşımına uğradı</string>

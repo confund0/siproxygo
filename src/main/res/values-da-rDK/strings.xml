@@ -394,7 +394,6 @@
     <string name="type_console">Konsol</string>
     <string name="missing_internet_permission">Tilladelse til internetadgang er påkrævet</string>
     <string name="me">Mig</string>
-    <string name="allow">Tillad</string>
     <string name="no_permission_to_access_x">Ingen adgangstilladelse til %s</string>
     <string name="remote_server_not_found">Fjernserver ikke fundet</string>
     <string name="remote_server_timeout">Fjernserver timeout</string>
@@ -797,7 +796,6 @@
         <item quantity="one">Er du sikker på, at du vil slette denne fil?</item>
         <item quantity="other">Er du sikker på, at du vil slette disse filer?</item>
     </plurals>
-    <string name="account_status_pending_oauth_authorization">Afventer godkendelse</string>
     <string name="account_status_airplane_mode">Flytilstand</string>
     <string name="account_status_regis_invalid_captcha">Ugyldig CAPTCHA</string>
     <string name="sheet_music">Noder</string>
@@ -868,6 +866,4 @@
     <string name="show_attachment_options">Vis vedhæftningsmuligheder</string>
     <string name="collapsed">Sammenfoldet</string>
     <string name="expanded">Udvidet</string>
-    <string name="could_not_process_oauth_redirect">Kunne ikke behandle OAuth-omdirigeringen</string>
-    <string name="could_not_redirect_to_identity_provider">Kunne ikke omdirigere til identitetsudbyderen</string>
 </resources>

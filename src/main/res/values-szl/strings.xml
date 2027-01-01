@@ -413,7 +413,6 @@
     <string name="type_console">Kōnsola</string>
     <string name="missing_internet_permission">Dej zwōlo na dostymp do Internetu</string>
     <string name="me">Jo</string>
-    <string name="allow">Przizwōl</string>
     <string name="no_permission_to_access_x">Brak zwōle na dostymp do %s</string>
     <string name="remote_server_not_found">Niy szło znojś serwera</string>
     <string name="remote_server_timeout">Brak ôdpowiedzi ôd zdalnego serwera</string>

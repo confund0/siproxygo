@@ -394,7 +394,6 @@
     <string name="type_console">Bảng điều khiển</string>
     <string name="missing_internet_permission">Cho phép sử dụng Internet</string>
     <string name="me">Tôi</string>
-    <string name="allow">Cho phép</string>
     <string name="no_permission_to_access_x">Không có quyền truy cập%s</string>
     <string name="remote_server_not_found">Không tìm thấy máy chủ trên mạng</string>
     <string name="remote_server_timeout">Hết thời gian chờ cho máy chủ trên mạng</string>

@@ -27,13 +27,14 @@ public class InviteAdapter extends RecyclerView.Adapter<InviteAdapter.ViewHolder
         void onReject(RoomInvite invite);
 
         void onBlock(RoomInvite invite);
+
+        void onCheck(RoomInvite invite);
     }
 
     private final Context context;
     private final XmppConnectionService service;
     private final Listener listener;
     private final List<RoomInvite> invites = new ArrayList<>();
-    private boolean showAccount = false;
     private String busyUuid = null;
 
     public InviteAdapter(
@@ -43,10 +44,9 @@ public class InviteAdapter extends RecyclerView.Adapter<InviteAdapter.ViewHolder
         this.listener = listener;
     }
 
-    public void setInvites(final List<RoomInvite> invites, final boolean showAccount) {
+    public void setInvites(final List<RoomInvite> invites) {
         this.invites.clear();
         this.invites.addAll(invites);
-        this.showAccount = showAccount;
         this.busyUuid = null;
         notifyDataSetChanged();
     }
@@ -68,36 +68,46 @@ public class InviteAdapter extends RecyclerView.Adapter<InviteAdapter.ViewHolder
                 contact ? R.drawable.ic_person_24dp : R.drawable.ic_group_24dp);
         holder.binding.room.setText(contact ? contactLabel(invite) : roomLabel(account, invite));
         holder.binding.from.setVisibility(contact ? View.GONE : View.VISIBLE);
-        if (!contact) {
-            holder.binding.from.setText(fromLine(context, invite));
-        }
+        holder.binding.from.setText(
+                context.getString(
+                        R.string.invite_row_from, invite.getInviter().asBareJid().toString()));
+        holder.binding.account.setText(
+                context.getString(
+                        R.string.invite_row_to,
+                        account == null ? "" : account.getJid().asBareJid().toString()));
+        holder.binding.date.setText(
+                context.getString(R.string.invite_row_received, formatDate(invite.getReceived())));
         final String reason = invite.getReason();
-        holder.binding.reason.setText(reason);
+        holder.binding.reason.setText(context.getString(R.string.invite_row_message, reason));
         holder.binding.reason.setVisibility(
                 reason == null || reason.isEmpty() ? View.GONE : View.VISIBLE);
-        holder.binding.account.setVisibility(showAccount ? View.VISIBLE : View.GONE);
-        if (showAccount && account != null) {
-            holder.binding.account.setText(account.getJid().asBareJid().toString());
-        }
-        final boolean open = RoomInvite.STATE_OPEN.equals(invite.getState());
-        holder.binding.date.setText(formatDate(open ? invite.getReceived() : invite.getChanged()));
-        if (open) {
+        if (RoomInvite.STATE_OPEN.equals(invite.getState())) {
             holder.binding.state.setVisibility(View.GONE);
             holder.binding.openButtons.setVisibility(View.VISIBLE);
             final boolean busy = invite.getUuid().equals(busyUuid);
             final boolean online = account != null && account.isOnlineAndConnected();
             holder.binding.reject.setText(contact ? R.string.deny : R.string.reject);
-            holder.binding.join.setText(contact ? R.string.allow : R.string.join);
+            holder.binding.join.setText(contact ? R.string.accept : R.string.new_chat_check);
             holder.binding.reject.setEnabled(!busy);
             holder.binding.block.setEnabled(!busy);
             holder.binding.join.setEnabled(!busy && online);
             holder.binding.reject.setOnClickListener(v -> act(invite, listener::onReject));
             holder.binding.block.setOnClickListener(v -> act(invite, listener::onBlock));
-            holder.binding.join.setOnClickListener(v -> act(invite, listener::onJoin));
+            holder.binding.join.setOnClickListener(
+                    v -> {
+                        if (contact) {
+                            act(invite, listener::onJoin);
+                        } else {
+                            listener.onCheck(invite);
+                        }
+                    });
         } else {
             holder.binding.openButtons.setVisibility(View.GONE);
             holder.binding.state.setVisibility(View.VISIBLE);
-            holder.binding.state.setText(stateLabel(contact, invite.getState()));
+            holder.binding.state.setText(
+                    stateLabel(contact, invite.getState())
+                            + " · "
+                            + formatDate(invite.getChanged()));
             holder.binding.state.setTextColor(
                     ContextCompat.getColor(context, stateColor(invite.getState())));
         }
@@ -121,7 +131,7 @@ public class InviteAdapter extends RecyclerView.Adapter<InviteAdapter.ViewHolder
 
     private String stateLabel(final boolean contact, final String state) {
         if (RoomInvite.STATE_JOINED.equals(state)) {
-            return context.getString(contact ? R.string.invite_allowed : R.string.invite_joined);
+            return context.getString(contact ? R.string.invite_accepted : R.string.invite_joined);
         } else if (RoomInvite.STATE_REJECTED.equals(state)) {
             return context.getString(contact ? R.string.invite_denied : R.string.invite_rejected);
         } else {
@@ -157,7 +167,11 @@ public class InviteAdapter extends RecyclerView.Adapter<InviteAdapter.ViewHolder
 
     private String formatDate(final long time) {
         return DateUtils.formatDateTime(
-                context, time, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME);
+                context,
+                time,
+                DateUtils.FORMAT_SHOW_DATE
+                        | DateUtils.FORMAT_SHOW_YEAR
+                        | DateUtils.FORMAT_SHOW_TIME);
     }
 
     private Account findAccount(final String uuid) {

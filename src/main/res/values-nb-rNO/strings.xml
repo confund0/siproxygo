@@ -275,7 +275,6 @@
     <string name="type_web">Nettleser</string>
     <string name="type_console">Konsoll</string>
     <string name="me">Meg</string>
-    <string name="allow">Tillat</string>
     <string name="no_permission_to_access_x">Ingen tilgang til %s</string>
     <string name="remote_server_not_found">Fjerntjener ble ikke funnet</string>
     <string name="error_publish_avatar_offline">Du må være tilkoblet for å publisere din avatar.</string>
