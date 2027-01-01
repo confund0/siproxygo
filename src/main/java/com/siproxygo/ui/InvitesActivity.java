@@ -34,6 +34,7 @@ public class InvitesActivity extends XmppActivity
         super.onCreate(savedInstanceState);
         this.binding = DataBindingUtil.setContentView(this, R.layout.activity_invites);
         setSupportActionBar(binding.toolbar);
+        Activities.setStatusAndNavigationBarColors(this, binding.getRoot());
         configureActionBar(getSupportActionBar());
         binding.invitesList.setLayoutManager(new LinearLayoutManager(this));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText(R.string.invites_tab_open));

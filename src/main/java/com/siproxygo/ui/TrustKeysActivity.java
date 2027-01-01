@@ -424,12 +424,15 @@ public class TrustKeysActivity extends OmemoActivity implements OnKeyStatusUpdat
 
     @Override
     public void onKeyStatusUpdated(final AxolotlService.FetchStatus report) {
-        final boolean keysToTrust = reloadFingerprints();
-        if (keysToTrust || hasPendingKeyFetches() || hasNoOtherTrustedKeys()) {
-            refreshUi();
-        } else {
-            runOnUiThread(() -> finishOk(false));
-        }
+        runOnUiThread(
+                () -> {
+                    final boolean keysToTrust = reloadFingerprints();
+                    if (keysToTrust || hasPendingKeyFetches() || hasNoOtherTrustedKeys()) {
+                        refreshUi();
+                    } else {
+                        finishOk(false);
+                    }
+                });
     }
 
     private void finishOk(boolean disabled) {

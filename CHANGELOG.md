@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.5 (2027-01-01)
+
+- Fixed a crash when sending a message to a contact with new encryption keys.
+- The Invites page no longer runs under the status bar on Android 16.
+- Settings, Privacy: a hint that typing notifications, read receipts, last seen and
+  message correction are set per account on the account page.
+
 ## 0.0.4 (2027-01-01)
 
 - Group invites no longer join by themselves. Each invite shows a notification and an

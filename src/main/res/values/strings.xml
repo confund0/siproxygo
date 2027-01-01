@@ -447,6 +447,8 @@
     <string name="contacts_have_stopped_typing">%s have stopped typing</string>
     <string name="pref_chat_states">Typing notifications</string>
     <string name="pref_chat_states_summary">Let your contacts know when you are writing messages to them</string>
+    <string name="pref_moved_to_account_page">More on the account page</string>
+    <string name="pref_moved_to_account_page_summary">Typing notifications, read receipts and last seen are set per account: account page, Privacy tab. Message correction: Features tab.</string>
     <string name="show_location">Show location</string>
     <string name="no_application_found_to_display_location">No app found to display location</string>
     <string name="location">Location</string>
