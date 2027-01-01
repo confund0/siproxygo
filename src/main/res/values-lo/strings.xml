@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">ການຕັ້ງຄ່າ</string>
     <string name="action_accounts">ຈັດການບັນຊີ</string>
-    <string name="action_account">ຈັດການບັນຊີ</string>
     <string name="action_archive_chat">ເກັບການສົນທະນາໄວ້</string>
     <string name="action_contact_details">ລາຍລະອຽດຜູ້ຕິດຕໍ່</string>
     <string name="action_muc_details">ລາຍລະອຽດການສົນທະນາກຸ່ມ</string>
@@ -203,8 +202,6 @@
     <string name="could_not_destroy_channel">ບໍ່ສາມາດທຳລາຍຊ່ອງໄດ້</string>
     <string name="joining_conference">ກຳລັງເຂົ້າຮ່ວມການສົນທະນາກຸ່ມ…</string>
     <string name="leave">ອອກຈາກ</string>
-    <string name="contact_added_you">ຜູ້ຕິດຕໍ່ໄດ້ເພີ່ມເຈົ້າເຂົ້າໃນລາຍຊື່ຜູ້ຕິດຕໍ່</string>
-    <string name="add_back">ເພີ່ມກັບ</string>
     <string name="contact_has_read_up_to_this_point">%s ໄດ້ອ່ານຮອດຈຸດນີ້ແລ້ວ</string>
     <string name="contacts_have_read_up_to_this_point">%s ໄດ້ອ່ານຮອດຈຸດນີ້ແລ້ວ</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s ແລະ ອີກ %2$d ຄົນ ໄດ້ອ່ານຮອດຈຸດນີ້ແລ້ວ</string>
@@ -341,14 +338,6 @@
     <string name="title_undo_swipe_out_chat">ຈັດເກັບການສົນທະນາແລ້ວ</string>
     <string name="title_undo_swipe_out_group_chat">ອອກຈາກການລົມກຸ່ມສ່ວນຕົວແລ້ວ</string>
     <string name="title_undo_swipe_out_channel">ອອກຈາກຊ່ອງສາທາລະນະແລ້ວ</string>
-    <string name="pref_remove_trusted_certificates_title">ລຶບໃບຢັ້ງຢືນ</string>
-    <string name="pref_remove_trusted_certificates_summary">ລຶບໃບຢັ້ງຢືນທີ່ເຄີຍອະນຸມັດດ້ວຍຕົນເອງ</string>
-    <string name="toast_no_trusted_certs">ບໍ່ມີໃບຢັ້ງຢືນທີ່ອະນຸມັດດ້ວຍຕົນເອງ</string>
-    <string name="dialog_manage_certs_title">ລຶບໃບຢັ້ງຢືນ</string>
-    <string name="dialog_manage_certs_positivebutton">ລຶບລາຍການທີ່ເລືອກ</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="other">%d ໃບຢັ້ງຢືນຖືກລຶບແລ້ວ</item>
-    </plurals>
     <string name="pref_quick_action">ການດຳເນີນການດ່ວນ</string>
     <string name="choose_quick_action">ເລືອກການດຳເນີນການດ່ວນ</string>
     <string name="search_contacts">ຄົ້ນຫາຜູ້ຕິດຕໍ່</string>
@@ -442,7 +431,6 @@
     <string name="reconnect_on_other_host">ເຊື່ອມຕໍ່ໃໝ່ໃນໂຮສອື່ນ</string>
     <string name="missing_internet_permission">ກະລຸນາອະນຸຍາດໃຫ້ໃຊ້ງານອິນເຕີເນັດ</string>
     <string name="me">ຂ້ອຍ</string>
-    <string name="contact_asks_for_presence_subscription">ຜູ້ຕິດຕໍ່ຂໍຕິດຕາມສະຖານະ</string>
     <string name="allow">ອະນຸຍາດ</string>
     <string name="no_permission_to_place_call">ບໍ່ມີສິດໃນການໂທອອກ</string>
     <string name="no_permission_to_access_x">ບໍ່ມີສິດໃນການເຂົ້າເຖິງ %s</string>
@@ -512,11 +500,6 @@
     <string name="copy_to_clipboard">ຄັດລອກ</string>
     <string name="message_copied_to_clipboard">ຄັດລອກຂໍ້ຄວາມໄປທີ່ຄລິບບອດແລ້ວ</string>
     <string name="message">ຂໍ້ຄວາມ</string>
-    <string name="mtm_accept_cert">ຍອມຮັບໃບຢັ້ງຢືນທີ່ບໍ່ຮູ້ຈັກບໍ່?</string>
-    <string name="mtm_trust_anchor">ໃບຢັ້ງຢືນເຊີບເວີບໍ່ໄດ້ຖືກເຊັນໂດຍໜ່ວຍງານອອກໃບຢັ້ງຢືນ ທີ່ຮູ້ຈັກ.</string>
-    <string name="mtm_connect_anyway">ທ່ານຕ້ອງການເຊື່ອມຕໍ່ຕໍ່ໄປບໍ່?</string>
-    <string name="mtm_cert_details">ລາຍລະອຽດໃບຢັ້ງຢືນ:</string>
-    <string name="once">ຄັ້ງດຽວ</string>
     <string name="qr_code_scanner_needs_access_to_camera">ເຄື່ອງສະແກນລະຫັດ QR ຕ້ອງການເຂົ້າເຖິງກ້ອງຖ່າຍຮູບ</string>
     <string name="pref_scroll_to_bottom">ເລື່ອນລົງລຸ່ມສຸດ</string>
     <string name="pref_scroll_to_bottom_summary">ເລື່ອນລົງລຸ່ມຫຼັງຈາກສົ່ງຂໍ້ຄວາມ</string>
@@ -603,7 +586,6 @@
     <string name="yes">ແມ່ນ</string>
     <string name="no">ບໍ່</string>
     <string name="too_many_attempts">ພະຍາຍາມຫຼາຍເກີນໄປແລ້ວ</string>
-    <string name="reject_request">ປະຕິເສດຄຳຮ້ອງຂໍ</string>
     <string name="install_orbot">ຕິດຕັ້ງ Orbot</string>
     <string name="start_orbot">ເລີ່ມ Orbot</string>
     <string name="no_market_app_installed">ບໍ່ມີແອັບສູນລວມແອັບຕິດຕັ້ງໄວ້.</string>
@@ -749,11 +731,6 @@
     <string name="pref_allow_screenshots">ອະນຸຍາດໃຫ້ຖ່າຍພາບໜ້າຈໍ</string>
     <string name="pref_allow_screenshots_summary">ສະແດງເນື້ອໃນແອັບໃນສ່ວນສະຫຼັບແອັບ ແລະ ອະນຸຍາດໃຫ້ຖ່າຍພາບໜ້າຈໍໄດ້</string>
     <string name="pref_category_e2ee">ການເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ</string>
-    <string name="pref_title_trust_system_ca_store">ຜູ້ອອກໃບຢັ້ງຢືນ</string>
-    <string name="pref_title_trust_system_ca_store_summary">ເຊື່ອຖືໃບຢັ້ງຢືນ CA ຂອງລະບົບ</string>
-    <string name="detect_mim">ຕ້ອງການການຜູກມັດຊ່ອງທາງ</string>
-    <string name="detect_mim_summary">ການຜູກມັດຊ່ອງທາງສາມາດກວດສອບການໂຈມຕີ machine-in-the-middle ບາງຢ່າງໄດ້</string>
-    <string name="pref_category_server_connection">ການເຊື່ອມຕໍ່ເຊີບເວີ</string>
     <string name="pref_category_operating_system">ລະບົບປະຕິບັດການ</string>
     <string name="pref_privacy_summary">ການແຈ້ງເຕືອນການພິມ, ເຫັນຄັ້ງລ້າສຸດ, P2P Relays</string>
     <string name="pref_keyboard_options">ຄີບອດ</string>
@@ -812,8 +789,6 @@
     <string name="moderation_explained">ຂໍ້ຄວາມນີ້ຈະຖືກລຶບອອກສຳລັບທ່ານ ແລະ ຜູ້ເຂົ້າຮ່ວມທຸກຄົນໃນຊ່ອງສາທາລະນະນີ້.</string>
     <string name="do_not_show_this_warning_again">ບໍ່ຕ້ອງສະແດງຄຳເຕືອນນີ້ອີກ.</string>
     <string name="last_seen">ເຫັນຄັ້ງລ້າສຸດ %s</string>
-    <string name="strong_transport_security">ຄວາມປອດໄພໃນການຮັບສົ່ງຂໍ້ມູນທີ່ເຂັ້ມງວດ</string>
-    <string name="require_tls_v1_3">ຕ້ອງການໂປຣໂຕຄໍ TLS ເວີຊັນ 1.3 ສຳລັບທຸກການເຊື່ອມຕໍ່</string>
     <string name="empty_conversations_list_hint">ເມື່ອທ່ານເລີ່ມການສົນທະນາໃໝ່, ທ່ານຈະເຫັນລາຍການຢູ່ນີ້</string>
     <string name="number_reactions_are_restricted">ຈຳກັດການສະແດງຄວາມຮູ້ສຶກແລ້ວ.</string>
     <string name="this_reaction_isnt_allowed">ບໍ່ອະນຸຍາດໃຫ້ໃຊ້ຄວາມຮູ້ສຶກນີ້.</string>

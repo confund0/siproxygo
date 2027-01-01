@@ -7,7 +7,6 @@ import com.siproxygo.xmpp.manager.BlockingManager;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class BlockingHandler {
@@ -21,11 +20,8 @@ public final class BlockingHandler {
     }
 
     public void handle(final String kind, final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", kind, "account", jid());
+        final JSONObject event = EventPipe.parse(kind, json, jid());
+        if (event == null) {
             return;
         }
         final List<Jid> addresses = new ArrayList<>();

@@ -1,7 +1,6 @@
 package com.siproxygo.utils;
 
 import android.content.Context;
-import com.siproxygo.AppSettings;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.Socket;
@@ -72,8 +71,7 @@ public class TLSSocketFactory extends SSLSocketFactory {
             throws SSLProtocolException {
         if (socket instanceof SSLSocket sslSocket) {
             try {
-                SSLSockets.setSecurity(
-                        sslSocket, new AppSettings(context).isRequireTlsV13());
+                SSLSockets.setSecurity(sslSocket, true);
             } catch (final IllegalArgumentException e) {
                 throw new SSLProtocolException("Could not set security requirements on socket");
             }

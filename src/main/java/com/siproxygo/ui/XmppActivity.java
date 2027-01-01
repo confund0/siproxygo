@@ -84,7 +84,6 @@ import com.siproxygo.ui.util.PresenceSelector;
 import com.siproxygo.ui.util.SettingsUtils;
 import com.siproxygo.ui.util.SoftKeyboardUtils;
 import com.siproxygo.ui.widget.AddReactionDialog;
-import com.siproxygo.utils.AccountUtils;
 import com.siproxygo.utils.Compatibility;
 import com.siproxygo.xmpp.Jid;
 import com.siproxygo.xmpp.manager.MultiUserChatManager;
@@ -630,12 +629,6 @@ public abstract class XmppActivity extends ActionBarActivity
         if (itemId == R.id.action_settings) {
             startActivity(
                     new Intent(this, com.siproxygo.ui.activity.SettingsActivity.class));
-            return true;
-        } else if (itemId == R.id.action_accounts) {
-            AccountUtils.launchManageAccounts(this);
-            return true;
-        } else if (itemId == R.id.action_account) {
-            AccountUtils.launchManageAccount(this);
             return true;
         } else if (itemId == android.R.id.home) {
             finish();

@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Подешавања</string>
     <string name="action_accounts">Подеси налоге</string>
-    <string name="action_account">Подеси налог</string>
     <string name="action_contact_details">Детаљи контакта</string>
     <string name="action_muc_details">Детаљи групне преписке</string>
     <string name="channel_details">Детаљи канала</string>
@@ -178,8 +177,6 @@
     <string name="could_not_destroy_channel">Није могуће обрисати канал</string>
     <string name="joining_conference">Улазим у групну преписку…</string>
     <string name="leave">Напусти</string>
-    <string name="contact_added_you">Контакт те је додао на свој списак контаката</string>
-    <string name="add_back">Додај га код себе</string>
     <string name="contact_has_read_up_to_this_point">%s је прочитао/ла довде</string>
     <string name="contacts_have_read_up_to_this_point">%s су прочитали довде</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s + %2$d других су прочитали довде</string>
@@ -306,16 +303,6 @@
     <string name="location">Локација</string>
     <string name="title_undo_swipe_out_group_chat">Напустиo/ла си групну преписку</string>
     <string name="title_undo_swipe_out_channel">Напустиo/ла си јавни канал</string>
-    <string name="pref_remove_trusted_certificates_title">Уклони сертификате</string>
-    <string name="pref_remove_trusted_certificates_summary">Обриши ручно одобрене сертификате</string>
-    <string name="toast_no_trusted_certs">Нема ручно одобрених сертификата</string>
-    <string name="dialog_manage_certs_title">Уклањање сертификата</string>
-    <string name="dialog_manage_certs_positivebutton">Обриши изабрано</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d сертификат обрисан</item>
-        <item quantity="few">%d сертификата обрисана</item>
-        <item quantity="other">%d сертификата обрисано</item>
-    </plurals>
     <string name="pref_quick_action">Брза радња</string>
     <string name="choose_quick_action">Изабери брзу радњу</string>
     <string name="search_contacts">Претражи контакте</string>
@@ -399,7 +386,6 @@
     <string name="type_console">Конзола</string>
     <string name="missing_internet_permission">Интернет пермисија је неопходна</string>
     <string name="me">Ја</string>
-    <string name="contact_asks_for_presence_subscription">Контакт пита за пријаву присутности</string>
     <string name="allow">Дозволи</string>
     <string name="no_permission_to_access_x">Нема дозвола за приступ %s</string>
     <string name="remote_server_not_found">Удаљени сервер није пронађен</string>
@@ -551,15 +537,11 @@
     <string name="log_in">Пријави се</string>
     <string name="error_no_keys_to_trust_server_error">Нема употребљивих кључева за овај контакт.
 \nНови кључеви не могу да се добаве са сервера. Можда нешто није у реду са сервером твог контакта?</string>
-    <string name="mtm_connect_anyway">Да ли свеједно желиш да се повежеш?</string>
-    <string name="mtm_cert_details">Детаљи сертификата:</string>
-    <string name="once">Једном</string>
     <string name="pref_scroll_to_bottom">Премотај до краја</string>
     <string name="action_unfix_from_location">Одфиксирај позицију</string>
     <string name="error_trustkey_hint_mutual">Савет: У неким случајевима ово може да се среди обостраним додавањем у именик.</string>
     <string name="back">Назад</string>
     <string name="yes">Да</string>
-    <string name="reject_request">Одбиј захтев</string>
     <string name="attach">Накачи</string>
     <string name="help">Помоћ</string>
     <string name="switch_to_chat">Пређи на преписку</string>
@@ -664,7 +646,6 @@
     <string name="application_found_to_open_website">Није пронађена апликација за отварање сајта</string>
     <string name="pref_headsup_notifications">“Heads-up” обавештења</string>
     <string name="pref_headsup_notifications_summary">Приказуј “heads-up” обавештења</string>
-    <string name="mtm_trust_anchor">Серверски сертификат није потписан од стране неког познатог сертификационог тела.</string>
     <string name="pref_scroll_to_bottom_summary">Премотај на доле након слања поруке</string>
     <string name="edit_status_message_title">Измени Статусну Поруку</string>
     <string name="error_trustkey_device_list">Није могуће добавити листу уређаја</string>
@@ -752,11 +733,6 @@
     <string name="pref_title_interface">Сучеље</string>
     <string name="appearance">Изглед</string>
     <string name="pref_category_e2ee">E2E енкрипција</string>
-    <string name="pref_title_trust_system_ca_store">Сертификациона тела</string>
-    <string name="pref_title_trust_system_ca_store_summary">Веруј системским CA сертификатима</string>
-    <string name="detect_mim">Захтевај везивање канала</string>
-    <string name="detect_mim_summary">Везивање канала може да детектује неке “machine-in-the-middle” нападе</string>
-    <string name="pref_category_server_connection">Веза ка серверу</string>
     <string name="pref_category_operating_system">Оперативни Систем</string>
     <string name="pref_category_interaction">Интеракција</string>
     <string name="pref_category_on_this_device">На уређају</string>
@@ -770,7 +746,6 @@
     <string name="call_is_using_speaker_tap_to_switch_to_earpiece">Позив користи звучник, Притисни да пребациш на слушалицу.</string>
     <string name="flip_camera">Пребаци камеру</string>
     <string name="rtp_state_security_error">Проблем са овером</string>
-    <string name="mtm_accept_cert">Прихвати непознат сертификат?</string>
     <string name="pref_dynamic_colors_summary">Системске боје (Material You)</string>
     <string name="could_not_add_reaction">Није могуће ставити реакцију</string>
     <string name="add_reaction">Стави реакцију…</string>
@@ -824,8 +799,6 @@
         <item quantity="few">%1$d учесника</item>
         <item quantity="other">%1$d учесника</item>
     </plurals>
-    <string name="strong_transport_security">Појачана безбедност транспорта</string>
-    <string name="require_tls_v1_3">Захтевај Transport Layer Security (TLS) протокол верзије 1.3 за све везе</string>
     <string name="empty_conversations_list_hint">Кад започнеш нову преписку, видећеш је излистану овде</string>
     <string name="account_status_tls_error_protocol">Слаба безбедност транспорта (није TLS 1.3)</string>
     <string name="account_status_tls_error_untrusted">Неодобрен сертификат</string>

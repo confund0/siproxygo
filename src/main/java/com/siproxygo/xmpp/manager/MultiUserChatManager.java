@@ -20,6 +20,7 @@ import de.gultsch.common.FutureMerger;
 import com.siproxygo.AppSettings;
 import com.siproxygo.Config;
 import com.siproxygo.bisat.BisatLog;
+import com.siproxygo.bisat.GlueException;
 import com.siproxygo.bisat.GoGlue;
 import com.siproxygo.bisat.ResultHandler;
 import com.siproxygo.bisat.RoomForm;
@@ -28,6 +29,8 @@ import com.siproxygo.entities.Account;
 import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.Conversational;
 import com.siproxygo.entities.MucOptions;
+import com.siproxygo.entities.RawBlockable;
+import com.siproxygo.entities.RoomInvite;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.utils.CryptoHelper;
 import com.siproxygo.xmpp.Jid;
@@ -205,7 +208,7 @@ public class MultiUserChatManager extends AbstractManager {
                         mucOptions.setError(RoomHandler.joinError(result.error()));
                         service.updateConversationUi();
                     }
-                    joined.setException(new IllegalStateException(result.error().shortText()));
+                    joined.setException(new GlueException(result.error()));
                 });
         if (!joinJid.equals(conversation.getAddress())) {
             conversation.setContactJid(joinJid);
@@ -331,22 +334,194 @@ public class MultiUserChatManager extends AbstractManager {
             BisatLog.d("glue_invite_blocked", "account", self, "room", invite.to, "by", invite.by);
             return;
         }
-        final var contact =
-                getManager(RosterManager.class).getContactFromContactList(invite.by.asBareJid());
-        final boolean fromContact = contact != null && contact.showInContactList();
-        if (!fromContact && !new AppSettings(context).isAcceptInvitesFromStrangers()) {
+        if (!isContact(invite.by) && !new AppSettings(context).isAcceptInvitesFromStrangers()) {
             BisatLog.d("glue_invite_stranger", "account", self, "room", invite.to, "by", invite.by);
             return;
         }
-        BisatLog.d("glue_invite_accepted", "account", self, "room", invite.to, "by", invite.by);
-        final var c = service.findOrCreateConversation(account, invite.to, true, false);
-        c.getMucOptions().setPassword(invite.password);
-        service.databaseBackend.updateConversation(c);
-        if (fromContact) {
-            joinFollowingInvite(c);
+        final var db = service.databaseBackend;
+        final var open = db.findOpenInvite(account, invite.to, invite.by);
+        final RoomInvite row;
+        if (open != null) {
+            open.received(invite.by, invite.reason, invite.password, invite.direct);
+            db.updateInvite(open);
+            row = open;
         } else {
-            join(c);
+            row =
+                    new RoomInvite(
+                            account.getUuid(),
+                            invite.to,
+                            invite.by,
+                            invite.reason,
+                            invite.password,
+                            invite.direct);
+            db.insertInvite(row);
         }
+        service.getNotificationService().notifyInvite(row);
+        BisatLog.d(
+                "glue_invite_stored",
+                "account",
+                self,
+                "room",
+                invite.to,
+                "by",
+                invite.by,
+                "new",
+                open == null);
+        service.updateConversationUi();
+    }
+
+    private boolean isContact(final Jid address) {
+        final var contact =
+                getManager(RosterManager.class).getContactFromContactList(address.asBareJid());
+        return contact != null && contact.showInContactList();
+    }
+
+    private RoomInvite openRow(final RoomInvite shown, final String action) {
+        final var row = service.databaseBackend.findInvite(shown.getUuid());
+        if (row == null || !RoomInvite.STATE_OPEN.equals(row.getState())) {
+            BisatLog.d(
+                    "invite_not_open",
+                    "account",
+                    getAccount().getJid().asBareJid(),
+                    "room",
+                    shown.getRoom(),
+                    "action",
+                    action,
+                    "state",
+                    row == null ? null : row.getState());
+            return null;
+        }
+        return row;
+    }
+
+    public void joinInvite(final RoomInvite shown) {
+        connection.post(() -> joinOpenInvite(shown));
+    }
+
+    public void rejectInvite(final RoomInvite shown) {
+        connection.post(() -> rejectOpenInvite(shown));
+    }
+
+    public void blockInvite(final RoomInvite shown) {
+        connection.post(() -> blockOpenInvite(shown));
+    }
+
+    public void inviteAction(final String uuid, final String action) {
+        connection.post(
+                () -> {
+                    final var invite = service.databaseBackend.findInvite(uuid);
+                    if (invite == null || !getAccount().getUuid().equals(invite.getAccount())) {
+                        BisatLog.d(
+                                "invite_action_unknown",
+                                "account",
+                                getAccount().getJid().asBareJid(),
+                                "action",
+                                action,
+                                "invite",
+                                uuid);
+                        return;
+                    }
+                    if (RoomInvite.KIND_CONTACT.equals(invite.getKind())) {
+                        getManager(PresenceManager.class).inviteAction(uuid, action);
+                    } else if (XmppConnectionService.ACTION_JOIN_INVITE.equals(action)) {
+                        joinOpenInvite(invite);
+                    } else if (XmppConnectionService.ACTION_REJECT_INVITE.equals(action)) {
+                        rejectOpenInvite(invite);
+                    } else if (XmppConnectionService.ACTION_BLOCK_INVITE.equals(action)) {
+                        blockOpenInvite(invite);
+                    }
+                });
+    }
+
+
+    private void joinOpenInvite(final RoomInvite shown) {
+        final var invite = openRow(shown, "join");
+        if (invite == null) {
+            return;
+        }
+        final var self = getAccount().getJid().asBareJid();
+        final var c = service.findOrCreateConversation(getAccount(), invite.getRoom(), true, false);
+        c.getMucOptions().setPassword(invite.getPassword());
+        service.databaseBackend.updateConversation(c);
+        Futures.addCallback(
+                joinFollowingInvite(c),
+                new FutureCallback<>() {
+                    @Override
+                    public void onSuccess(final Void unused) {
+                        final var still = openRow(invite, "join");
+                        if (still == null) {
+                            return;
+                        }
+                        closeInvite(still, RoomInvite.STATE_JOINED);
+                        BisatLog.d("invite_join", "account", self, "room", invite.getRoom());
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull final Throwable t) {
+                        BisatLog.d(
+                                "invite_join_failed",
+                                "account",
+                                self,
+                                "room",
+                                invite.getRoom(),
+                                "code",
+                                t instanceof GlueException ge ? ge.error().code() : t.toString());
+                    }
+                },
+                MoreExecutors.directExecutor());
+    }
+
+    private void rejectOpenInvite(final RoomInvite shown) {
+        final var invite = openRow(shown, "reject");
+        if (invite == null) {
+            return;
+        }
+        final boolean decline = !invite.isDirect() && isContact(invite.getInviter());
+        final var room = invite.getRoom().toString();
+        if (decline) {
+            final var inviter = invite.getInviter().toString();
+            connection.call(
+                    "DeclineInvite", glue -> glue.declineInvite(room, inviter, ""), null);
+        } else {
+            connection.call("DismissInvite", glue -> glue.dismissInvite(room), null);
+        }
+        closeInvite(invite, RoomInvite.STATE_REJECTED);
+        BisatLog.d(
+                "invite_reject",
+                "account",
+                getAccount().getJid().asBareJid(),
+                "room",
+                invite.getRoom(),
+                "decline",
+                decline);
+    }
+
+    private void blockOpenInvite(final RoomInvite shown) {
+        final var invite = openRow(shown, "block");
+        if (invite == null) {
+            return;
+        }
+        final var account = getAccount();
+        final Jid sender =
+                invite.isDirect() ? invite.getInviter().asBareJid() : invite.getRoom().asBareJid();
+        getManager(BlockingManager.class).block(new RawBlockable(account, sender), false, null);
+        connection.call(
+                "DismissInvite", glue -> glue.dismissInvite(invite.getRoom().toString()), null);
+        closeInvite(invite, RoomInvite.STATE_BLOCKED);
+        BisatLog.d(
+                "invite_block",
+                "account",
+                account.getJid().asBareJid(),
+                "room",
+                invite.getRoom(),
+                "blocked",
+                sender);
+    }
+
+    private void closeInvite(final RoomInvite invite, final String state) {
+        invite.setState(state);
+        service.databaseBackend.updateInvite(invite);
+        service.getNotificationService().cancelInvite(invite);
         service.updateConversationUi();
     }
 
@@ -869,5 +1044,5 @@ public class MultiUserChatManager extends AbstractManager {
                 .buildOrThrow();
     }
 
-    public record Invite(Jid to, Jid by, String password) {}
+    public record Invite(Jid to, Jid by, String reason, String password, boolean direct) {}
 }

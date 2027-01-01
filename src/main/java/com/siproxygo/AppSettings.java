@@ -47,9 +47,6 @@ public class AppSettings {
     public static final String ENTER_IS_SEND = "enter_is_send";
     public static final String SCROLL_TO_BOTTOM = "scroll_to_bottom";
 
-    public static final String TRUST_SYSTEM_CA_STORE = "trust_system_ca_store";
-    public static final String REQUIRE_CHANNEL_BINDING = "channel_binding_required";
-    public static final String REQUIRE_TLS_V1_3 = "require_tls_v1_3";
     public static final String NOTIFICATION_RINGTONE = "notification_ringtone";
     public static final String NOTIFICATION_HEADS_UP = "notification_headsup";
     public static final String NOTIFICATION_VIBRATE = "vibrate_on_notification";
@@ -76,6 +73,8 @@ public class AppSettings {
     public static final String DISCO = "disco";
     public static final String CHANNEL_FILTER_SCRIPTS = "channel_filter_scripts";
     public static final String CHANNEL_FILTER_SERVERS = "channel_filter_servers";
+    public static final String CHANNEL_FILTER_MIN_USERS = "channel_filter_min_users";
+    public static final String CHANNEL_FILTER_MAX_USERS = "channel_filter_max_users";
     public static final String CHANNEL_DISCOVERY_OPT_IN = "channel_discovery_opt_in";
 
     private static final String ACCEPT_INVITES_FROM_STRANGERS = "accept_invites_from_strangers";
@@ -128,10 +127,6 @@ public class AppSettings {
                 .edit()
                 .putString(NOTIFICATION_RINGTONE, uri == null ? null : uri.toString())
                 .apply();
-    }
-
-    public boolean isTrustSystemCAStore() {
-        return getBooleanPreference(TRUST_SYSTEM_CA_STORE, R.bool.trust_system_ca_store);
     }
 
     public boolean isAllowScreenshots() {
@@ -211,6 +206,28 @@ public class AppSettings {
         final SharedPreferences sharedPreferences =
                 PreferenceManager.getDefaultSharedPreferences(context);
         sharedPreferences.edit().putStringSet(CHANNEL_FILTER_SERVERS, servers).apply();
+    }
+
+    public int getChannelFilterMinUsers() {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        return sharedPreferences.getInt(CHANNEL_FILTER_MIN_USERS, 0);
+    }
+
+    public int getChannelFilterMaxUsers() {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        return sharedPreferences.getInt(CHANNEL_FILTER_MAX_USERS, 0);
+    }
+
+    public void setChannelFilterUserRange(final int min, final int max) {
+        final SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(context);
+        sharedPreferences
+                .edit()
+                .putInt(CHANNEL_FILTER_MIN_USERS, min)
+                .putInt(CHANNEL_FILTER_MAX_USERS, max)
+                .apply();
     }
 
     public boolean isChannelDiscoveryOptIn() {
@@ -467,14 +484,6 @@ public class AppSettings {
         final SharedPreferences sharedPreferences =
                 PreferenceManager.getDefaultSharedPreferences(context);
         sharedPreferences.edit().putBoolean(SEND_CRASH_REPORTS, value).apply();
-    }
-
-    public boolean isRequireChannelBinding() {
-        return getBooleanPreference(REQUIRE_CHANNEL_BINDING, R.bool.require_channel_binding);
-    }
-
-    public boolean isRequireTlsV13() {
-        return getBooleanPreference(REQUIRE_TLS_V1_3, R.bool.require_tls_v1_3);
     }
 
     public synchronized long getInstallationId() {

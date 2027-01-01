@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Ρυθμίσεις</string>
     <string name="action_accounts">Διαχείριση λογαριασμών</string>
-    <string name="action_account">Διαχείριση λογαριασμού</string>
     <string name="action_contact_details">Λεπτομέρειες επαφής</string>
     <string name="action_muc_details">Λεπτομέρειες ομαδικής συνομιλίας</string>
     <string name="channel_details">Λεπτομέρειες καναλιού</string>
@@ -177,8 +176,6 @@
     <string name="could_not_destroy_channel">Δεν ήταν δυνατή η διαγραφή του καναλιού</string>
     <string name="joining_conference">Συμμετοχή σε ομαδική συνομιλία…</string>
     <string name="leave">Έξοδος</string>
-    <string name="contact_added_you">Η επαφή σάς πρόσθεσε στην λίστα επαφών</string>
-    <string name="add_back">Προσθήκη επίσης</string>
     <string name="contact_has_read_up_to_this_point">Ο/Η %s έχει διαβάσει μέχρι αυτό το σημείο</string>
     <string name="contacts_have_read_up_to_this_point">Οι χρήστες %s έχουν διαβάσει μέχρι αυτό το σημείο</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">Ο χρήστης %1$s +%2$d ακόμα έχουν διαβάσει μέχρι αυτό το σημείο</string>
@@ -305,15 +302,6 @@
     <string name="location">Τοποθεσία</string>
     <string name="title_undo_swipe_out_group_chat">Αποχώρησε από την συζήτηση ιδιωτικής ομάδας</string>
     <string name="title_undo_swipe_out_channel">Αποχώρησε από το δημόσιο κανάλι</string>
-    <string name="pref_remove_trusted_certificates_title">Αφαίρεση πιστοποιητικών</string>
-    <string name="pref_remove_trusted_certificates_summary">Διαγραφή των χειροκίνητα επιβεβαιωμένων πιστοποιητικών</string>
-    <string name="toast_no_trusted_certs">Δεν υπάρχουν χειροκίνητα επιβεβαιωμένα πιστοποιητικα</string>
-    <string name="dialog_manage_certs_title">Αφαίρεση πιστοποιητικών</string>
-    <string name="dialog_manage_certs_positivebutton">Διαγραφή επιλογής</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d πιστοποιητικό διαγράφηκε</item>
-        <item quantity="other">%d πιστοποιητικά διαγράφηκαν</item>
-    </plurals>
     <string name="pref_quick_action">Γρήγορη Ενέργεια</string>
     <string name="choose_quick_action">Επιλογή γρήγορης ενέργειας</string>
     <string name="search_contacts">Αναζήτηση επαφών</string>
@@ -399,7 +387,6 @@
     <string name="type_console">Κονσόλα</string>
     <string name="missing_internet_permission">Απαιτείται άδεια πρόσβασης στο Διαδίκτυο</string>
     <string name="me">Εγώ</string>
-    <string name="contact_asks_for_presence_subscription">Η επαφή ζητά συνδρομή σε υπηρεσία παρουσίας</string>
     <string name="allow">Να επιτραπεί</string>
     <string name="no_permission_to_access_x">Δεν υπάρχει δικαίωμα για πρόσβαση στο %s</string>
     <string name="remote_server_not_found">Δεν βρέθηκε ο απομακρυσμένος διακομιστής</string>
@@ -471,11 +458,6 @@
     <string name="copy_to_clipboard">Αντιγραφή</string>
     <string name="message_copied_to_clipboard">Το μήνυμα αντιγράφηκε στο πρόχειρο</string>
     <string name="message">Μήνυμα</string>
-    <string name="mtm_accept_cert">Αποδοχή άγνωστου πιστοποιητικού;</string>
-    <string name="mtm_trust_anchor">Το πιστοποιητικό του διακομιστή δεν είναι υπογεγραμμένο από κάποια γνωστή Αρχή Πιστοποίησης.</string>
-    <string name="mtm_connect_anyway">Θέλετε να συνδεθείτε έτσι κι αλλιώς;</string>
-    <string name="mtm_cert_details">Λεπτομέρειες πιστοποιητικού:</string>
-    <string name="once">Μια φορά</string>
     <string name="qr_code_scanner_needs_access_to_camera">Ο σαρωτής κώδικα QR χρειάζεται πρόσβαση στην φωτογραφική μηχανή</string>
     <string name="pref_scroll_to_bottom">Κύλιση στο τέλος</string>
     <string name="pref_scroll_to_bottom_summary">Κύλιση στο τέλος μετά από αποστολή μηνύματος</string>
@@ -552,7 +534,6 @@
     <string name="yes">Ναι</string>
     <string name="no">Όχι</string>
     <string name="too_many_attempts">Υπερβολικά πολλές προσπάθειες</string>
-    <string name="reject_request">Απόρριψη αίτησης</string>
     <string name="install_orbot">Εγκατάσταση Orbot</string>
     <string name="start_orbot">Εκκίνηση Orbot</string>
     <string name="no_market_app_installed">Δεν υπάρχει εγκατεστημένη εφαργμογή διαχείρισης εφαρμογών.</string>
@@ -740,11 +721,6 @@
     <string name="pref_allow_screenshots">Επιτρέψτε τις λήψεις στιγμιότυπων οθόνης</string>
     <string name="pref_allow_screenshots_summary">Εμφάνιση περιεχομένου εφαρμογής στον διακόπτη εφαρμογών και δυνατότητα λήψης στιγμιότυπων οθόνης</string>
     <string name="pref_category_e2ee">Κρυπτογράφηση από άκρο σε άκρο</string>
-    <string name="pref_title_trust_system_ca_store">Αρχές έκδοσης πιστοποιητικών</string>
-    <string name="pref_title_trust_system_ca_store_summary">Εμπιστευθείτε τα πιστοποιητικά CA του συστήματος</string>
-    <string name="detect_mim">Απαίτηση δέσμευσης καναλιού</string>
-    <string name="detect_mim_summary">Η σύνδεση καναλιών μπορεί να ανιχνεύσει ορισμένες επιθέσεις τύπου machine-in-the-middle</string>
-    <string name="pref_category_server_connection">Σύνδεση διακομιστή</string>
     <string name="pref_category_operating_system">Λειτουργικό σύστημα</string>
     <string name="pref_privacy_summary">Ειδοποιήσεις πληκτρολόγησης, Τελευταία εμφάνιση, Αναμεταδότες P2P</string>
     <string name="pref_keyboard_options">Πληκτρολόγιο</string>
@@ -831,8 +807,6 @@
     <string name="moderation_explained">Αυτό το μήνυμα θα διαγραφεί για εσάς και για κάθε συμμετέχοντα σε αυτό το δημόσιο κανάλι.</string>
     <string name="do_not_show_this_warning_again">Να μην εμφανιστεί ξανά αυτή η προειδοποίηση.</string>
     <string name="last_seen">τελευταία εμφάνιση %s</string>
-    <string name="strong_transport_security">Ισχυρή ασφάλεια μεταφοράς</string>
-    <string name="require_tls_v1_3">Απαίτηση της χρήσης του πρωτοκόλλου Transport Layer Security (TLS) έκδοσης 1.3 για όλες τις συνδέσεις</string>
     <string name="empty_conversations_list_hint">Μόλις ξεκινήσετε μια νέα συνομιλία, θα τη δείτε να εμφανίζεται εδώ</string>
     <string name="number_reactions_are_restricted">Επιτεύχθηκε το όριο αντιδράσεων.</string>
     <string name="this_reaction_isnt_allowed">Αυτή η αντίδραση δεν επιτρέπεται.</string>

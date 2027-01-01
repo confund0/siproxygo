@@ -6,14 +6,13 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.databinding.DataBindingUtil;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.siproxygo.Config;
 import com.siproxygo.R;
 import com.siproxygo.databinding.ActivityManageAccountsBinding;
@@ -21,7 +20,6 @@ import com.siproxygo.entities.Account;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.services.XmppConnectionService.OnAccountUpdate;
 import com.siproxygo.ui.adapter.AccountAdapter;
-import com.siproxygo.ui.util.MenuDoubleTabUtil;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,7 +45,6 @@ public class ManageAccountActivity extends XmppActivity
             actionBar.setHomeButtonEnabled(this.accountList.size() > 0);
             actionBar.setDisplayHomeAsUpEnabled(this.accountList.size() > 0);
         }
-        invalidateOptionsMenu();
         mAccountAdapter.notifyDataSetChanged();
     }
 
@@ -69,6 +66,25 @@ public class ManageAccountActivity extends XmppActivity
                 (arg0, view, position, arg3) -> switchToAccount(accountList.get(position)));
         binding.accountList.setOnItemLongClickListener(
                 (arg0, view, position, arg3) -> showDeleteMenu(view, accountList.get(position)));
+        binding.fab.setOnClickListener(view -> showNewAccountDialog());
+    }
+
+    private void showNewAccountDialog() {
+        final MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
+        builder.setTitle(R.string.new_account);
+        builder.setMessage(R.string.new_account_dialog_hint);
+        builder.setNeutralButton(R.string.cancel, null);
+        builder.setNegativeButton(
+                R.string.create_account,
+                (dialog, which) -> startActivity(new Intent(this, CreateAccountActivity.class)));
+        builder.setPositiveButton(
+                R.string.action_add_account,
+                (dialog, which) -> {
+                    final Intent intent = new Intent(this, AccountActivity.class);
+                    intent.putExtra(AccountActivity.EXTRA_NEW_ACCOUNT, true);
+                    startActivity(intent);
+                });
+        builder.create().show();
     }
 
     private boolean showDeleteMenu(final View anchor, final Account account) {
@@ -91,32 +107,6 @@ public class ManageAccountActivity extends XmppActivity
     @Override
     protected void onBackendConnected() {
         refreshUiReal();
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.manageaccounts, menu);
-        menu.setGroupDividerEnabled(true);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (MenuDoubleTabUtil.shouldIgnoreTap()) {
-            return false;
-        }
-        final int itemId = item.getItemId();
-        if (itemId == R.id.action_add_account) {
-            final Intent intent = new Intent(this, AccountActivity.class);
-            intent.putExtra(AccountActivity.EXTRA_NEW_ACCOUNT, true);
-            startActivity(intent);
-            return true;
-        } else if (itemId == R.id.action_create_account) {
-            startActivity(new Intent(this, CreateAccountActivity.class));
-            return true;
-        } else {
-            return super.onOptionsItemSelected(item);
-        }
     }
 
     @Override

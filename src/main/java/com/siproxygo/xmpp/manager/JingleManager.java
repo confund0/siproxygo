@@ -10,6 +10,7 @@ import com.google.common.base.Objects;
 import com.google.common.base.Optional;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.siproxygo.AppSettings;
 import com.siproxygo.Config;
@@ -322,6 +323,10 @@ public class JingleManager extends AbstractManager {
             final boolean stranger) {
         final Conversation conversation =
                 this.service.findOrCreateConversation(getAccount(), with.asBareJid(), false, false);
+        if (conversation.findRtpSession(sessionId, Message.STATUS_RECEIVED) != null) {
+            Log.d(Config.LOGTAG, getAccount().getJid().asBareJid() + ": known call " + sessionId);
+            return;
+        }
         final Message message =
                 new Message(
                         conversation, Message.STATUS_RECEIVED, Message.TYPE_RTP_SESSION, sessionId);
@@ -663,6 +668,19 @@ public class JingleManager extends AbstractManager {
             }
         }
         return false;
+    }
+
+    public void glueStopped() {
+        synchronized (this.rtpSessionProposals) {
+            for (final var proposal : ImmutableList.copyOf(this.rtpSessionProposals.keySet())) {
+                proposalFailed(proposal, RtpEndUserState.CONNECTIVITY_ERROR);
+            }
+        }
+        for (final AbstractJingleConnection connection : this.connections.values()) {
+            if (connection instanceof JingleRtpConnection rtpConnection) {
+                rtpConnection.glueStopped();
+            }
+        }
     }
 
     private void proposalDeclined(

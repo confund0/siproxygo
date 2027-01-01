@@ -46,7 +46,6 @@ import com.siproxygo.ui.util.TabTitles;
 import com.siproxygo.ui.util.MenuDoubleTabUtil;
 import com.siproxygo.ui.util.MucDetailsContextMenuHelper;
 import com.siproxygo.ui.util.SoftKeyboardUtils;
-import com.siproxygo.utils.AccountUtils;
 import com.siproxygo.xmpp.manager.BookmarkManager;
 import com.siproxygo.xmpp.manager.MultiUserChatManager;
 import com.siproxygo.android.xmpp.model.muc.Affiliation;
@@ -392,7 +391,6 @@ public class ConferenceDetailsActivity extends XmppActivity
         share.setVisible(!groupChat);
         final MenuItem destroy = menu.findItem(R.id.action_destroy_room);
         destroy.setTitle(groupChat ? R.string.destroy_room : R.string.destroy_channel);
-        AccountUtils.showHideMenuItems(menu);
         final MenuItem customNotifications = menu.findItem(R.id.action_custom_notifications);
         customNotifications.setVisible(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R);
         this.searchMenuItem = menu.findItem(R.id.action_search);

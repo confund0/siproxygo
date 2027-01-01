@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Impostazioni</string>
     <string name="action_accounts">Gestisci profili</string>
-    <string name="action_account">Gestisci profilo</string>
     <string name="action_contact_details">Dettagli del contatto</string>
     <string name="action_muc_details">Dettagli chat di gruppo</string>
     <string name="channel_details">Dettagli canale</string>
@@ -183,8 +182,6 @@
     <string name="could_not_destroy_channel">Distruzione canale fallita</string>
     <string name="joining_conference">Ingresso nella chat di gruppo…</string>
     <string name="leave">Abbandona</string>
-    <string name="contact_added_you">Il contatto ti ha aggiunto alla sua lista contatti</string>
-    <string name="add_back">Aggiungi anche tu</string>
     <string name="contact_has_read_up_to_this_point">%s ha letto fino a questo punto</string>
     <string name="contacts_have_read_up_to_this_point">%s hanno letto fino a questo punto</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s + altri %2$d hanno letto fino a questo punto</string>
@@ -315,16 +312,6 @@
     <string name="location">Posizione</string>
     <string name="title_undo_swipe_out_group_chat">Chat di gruppo privata abbandonata</string>
     <string name="title_undo_swipe_out_channel">Canale pubblico abbandonato</string>
-    <string name="pref_remove_trusted_certificates_title">Elimina i certificati</string>
-    <string name="pref_remove_trusted_certificates_summary">Cancella manualmente i certificati già accettati</string>
-    <string name="toast_no_trusted_certs">Non sono presenti certificati accettati manualmente</string>
-    <string name="dialog_manage_certs_title">Elimina i certificati</string>
-    <string name="dialog_manage_certs_positivebutton">Cancella la selezione</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">Cancellato il %d certificato</item>
-        <item quantity="many">Cancellati %d certificati</item>
-        <item quantity="other">Cancellati %d certificati</item>
-    </plurals>
     <string name="pref_quick_action">Azione rapida</string>
     <string name="choose_quick_action">Scegli azione rapida</string>
     <string name="search_contacts">Cerca contatti</string>
@@ -414,7 +401,6 @@
     <string name="type_console">Console</string>
     <string name="missing_internet_permission">Autorizzazione per internet necessaria</string>
     <string name="me">Io</string>
-    <string name="contact_asks_for_presence_subscription">Il contatto chiede la sottoscrizione della presenza</string>
     <string name="allow">Consenti</string>
     <string name="no_permission_to_access_x">Nessuna autorizzazione per accedere a %s</string>
     <string name="remote_server_not_found">Server remoto non trovato</string>
@@ -492,11 +478,6 @@
     <string name="copy_to_clipboard">Copia</string>
     <string name="message_copied_to_clipboard">Messaggio copiato negli appunti</string>
     <string name="message">Messaggio</string>
-    <string name="mtm_accept_cert">Accetti il certificato sconosciuto?</string>
-    <string name="mtm_trust_anchor">Il certificato del server non è firmato da una Certificate Authority nota.</string>
-    <string name="mtm_connect_anyway">Vuoi connetterti comunque?</string>
-    <string name="mtm_cert_details">Dettagli certificato:</string>
-    <string name="once">Una volta sola</string>
     <string name="qr_code_scanner_needs_access_to_camera">Lo scanner di codici QR ha bisogno di accedere alla fotocamera</string>
     <string name="pref_scroll_to_bottom">Scorri in fondo</string>
     <string name="pref_scroll_to_bottom_summary">Scorri in basso dopo l\'invio di un messaggio</string>
@@ -574,7 +555,6 @@
     <string name="yes">Sì</string>
     <string name="no">No</string>
     <string name="too_many_attempts">Troppi tentativi</string>
-    <string name="reject_request">Rifiuta la richiesta</string>
     <string name="install_orbot">Installa Orbot</string>
     <string name="start_orbot">Avvia Orbot</string>
     <string name="no_market_app_installed">Nessuna app market installata.</string>
@@ -745,14 +725,9 @@
     <string name="corresponding_chats_closed">Chat corrispondenti archiviate.</string>
     <string name="pref_dynamic_colors">Colori dinamici</string>
     <string name="pref_dynamic_colors_summary">Colori di sistema (Material You)</string>
-    <string name="pref_title_trust_system_ca_store_summary">Fidati dei certificati CA di sistema</string>
-    <string name="detect_mim">Richiedi associazione dei canali</string>
-    <string name="pref_category_server_connection">Connessione ai server</string>
     <string name="pref_privacy_summary">Notifiche di scrittura, ultima attività, relay P2P</string>
     <string name="barcode_does_not_contain_fingerprints_for_this_chat">Il codice QR non contiene impronte per questa chat.</string>
     <string name="rtp_state_contact_offline">Contatto non disponibile</string>
-    <string name="detect_mim_summary">L\'associazione dei canali può rilevare alcuni attacchi machine-in-the-middle</string>
-    <string name="pref_title_trust_system_ca_store">Autorità di certificazione</string>
     <string name="pref_large_font">Caratteri grandi</string>
     <string name="pref_large_font_summary">Aumenta la dimensione dei caratteri nei messaggi</string>
     <string name="pref_accept_invites_from_strangers">Inviti da estranei</string>
@@ -819,8 +794,6 @@
     <string name="moderation_explained">Questo messaggio verrà eliminato per te e per tutti i partecipanti di questo canale pubblico.</string>
     <string name="last_seen">ultimo accesso %s</string>
     <string name="account_status_tls_error_protocol">Sicurezza del trasporto debole (non TLS 1.3)</string>
-    <string name="strong_transport_security">Sicurezza del trasporto robusta</string>
-    <string name="require_tls_v1_3">Richiedi la versione 1.3 di Transport Layer Security (TLS) per tutte le connessioni</string>
     <plurals name="x_participants">
         <item quantity="one">%1$d partecipante</item>
         <item quantity="many">%1$d partecipanti</item>

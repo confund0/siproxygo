@@ -54,6 +54,7 @@ public class CallHandlerTest {
             "{\"sid\":\"s1\",\"from\":\"bob@example.org/phone\",\"media\":[\"audio\"],\"delay\":0}";
 
     private Rig rig;
+    private Updates rtpUpdateListener;
 
     @Before
     public void setUp() throws Exception {
@@ -355,6 +356,18 @@ public class CallHandlerTest {
         assertFalse(successful(row()));
         rig.emit("callEnded", "{\"sid\":\"s1\",\"reason\":\"success\",\"elsewhere\":true}");
         assertTrue(successful(row()));
+    }
+
+    @Test
+    public void busyCallSentTwiceWritesOneRow() throws Exception {
+        rig.emit(
+                "callIncoming",
+                "{\"sid\":\"s0\",\"from\":\"carol@example.org/pc\",\"media\":[\"audio\"],"
+                        + "\"delay\":0}");
+        rig.emit("callIncoming", INCOMING);
+        rig.emit("callIncoming", INCOMING);
+        assertNull(manager().findRtpConnection("s1"));
+        assertEquals(1, rig.service.find(rig.account, BOB.asBareJid()).countMessages());
     }
 
     @Test
@@ -889,8 +902,8 @@ public class CallHandlerTest {
         final var rtp = running();
         final int from = rig.glue().calls.size();
         onExecutor(() -> rtp.onConnectionChange(PeerConnection.PeerConnectionState.CONNECTED));
-        final Updates updates = new Updates();
-        rig.service.setOnRtpConnectionUpdateListener(updates);
+        rtpUpdateListener = new Updates();
+        rig.service.setOnRtpConnectionUpdateListener(rtpUpdateListener);
         rig.emit(
                 "result",
                 "{\"id\":\"req-"
@@ -902,8 +915,8 @@ public class CallHandlerTest {
         final var info = rig.connection.getManager(DiscoManager.class).get(BOB);
         assertNotNull(info);
         assertTrue(info.hasFeature(Namespace.JINGLE_FEATURE_VIDEO));
-        assertEquals(1, updates.count.get());
-        rig.service.removeRtpConnectionUpdateListener(updates);
+        assertEquals(1, rtpUpdateListener.count.get());
+        rig.service.removeRtpConnectionUpdateListener(rtpUpdateListener);
     }
 
     @Test
@@ -962,6 +975,33 @@ public class CallHandlerTest {
         assertNull(endState(proposal));
         assertFalse(manager().matchingProposal(BOB).isPresent());
         assertNull(outgoingRow(proposal.sessionId));
+    }
+
+    @Test
+    public void glueStopFailsTheRingingProposal() throws Exception {
+        final var proposal = proposed();
+        rig.emit(
+                "callRinging",
+                "{\"sid\":\"" + proposal.sessionId + "\",\"from\":\"bob@example.org/phone\"}");
+        assertTrue(JingleManager.isBusy(List.of(rig.account)));
+        rig.reconnect();
+        assertEquals(RtpEndUserState.CONNECTIVITY_ERROR, endState(proposal));
+        assertFalse(manager().matchingProposal(BOB).isPresent());
+        assertFalse(JingleManager.isBusy(List.of(rig.account)));
+    }
+
+    @Test
+    public void glueStopEndsTheRingingIncomingCall() throws Exception {
+        final var rtp = ringing();
+        final var old = rig.glue();
+        final int from = old.calls.size();
+        assertTrue(JingleManager.isBusy(List.of(rig.account)));
+        rig.reconnect();
+        assertEquals(State.TERMINATED_CONNECTIVITY_ERROR, rtp.getState());
+        assertNull(manager().findRtpConnection("s1"));
+        assertFalse(JingleManager.isBusy(List.of(rig.account)));
+        assertEquals(List.of(), rig.callsAfterFor(old, from));
+        assertTrue(rig.glue().calls.stream().noneMatch(c -> c.startsWith("endCall")));
     }
 
     private void proposalEnded(final JingleManager.RtpSessionProposal proposal, final String reason)

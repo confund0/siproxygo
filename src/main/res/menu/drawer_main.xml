@@ -14,6 +14,10 @@
         android:icon="@drawable/ic_tag_24dp"
         android:title="@string/show_filter_channels" />
     <item
+        android:id="@+id/drawer_invites"
+        android:icon="@drawable/ic_mail_24dp"
+        android:title="@string/invites" />
+    <item
         android:id="@+id/drawer_disco"
         android:icon="@drawable/ic_manage_search_24dp"
         android:title="@string/drawer_disco" />

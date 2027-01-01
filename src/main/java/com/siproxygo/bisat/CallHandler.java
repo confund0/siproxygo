@@ -29,12 +29,13 @@ public final class CallHandler {
         this.connection = connection;
     }
 
+    void stopped() {
+        connection.getManager(JingleManager.class).glueStopped();
+    }
+
     public void handle(final String kind, final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", kind, "account", jid());
+        final JSONObject event = EventPipe.parse(kind, json, jid());
+        if (event == null) {
             return;
         }
         final String sid = event.optString("sid");

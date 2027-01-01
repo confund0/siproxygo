@@ -24,6 +24,7 @@ public class BlockingHandlerTest {
     private static final Jid EVIL = Jid.of("evil.example");
 
     private Rig rig;
+    private OnUpdateBlocklist blocklistListener;
 
     @Before
     public void setUp() throws Exception {
@@ -59,8 +60,8 @@ public class BlockingHandlerTest {
     @Test
     public void blocklistChangedFiresBlocklistUi() throws Exception {
         final int[] fired = new int[1];
-        final OnUpdateBlocklist listener = status -> fired[0]++;
-        rig.service.setOnUpdateBlocklistListener(listener);
+        blocklistListener = status -> fired[0]++;
+        rig.service.setOnUpdateBlocklistListener(blocklistListener);
         rig.emit("blocklistChanged", "{\"jids\":[\"spam@example.org\"],\"blocked\":true,\"all\":false}");
         assertEquals(1, fired[0]);
         rig.emit("blocklistChanged", "{\"jids\":[\"spam@example.org\"],\"blocked\":false,\"all\":false}");

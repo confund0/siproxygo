@@ -23,14 +23,14 @@ public class NickHandlerTest {
     private Rig rig;
     private final int[] conversationUi = new int[1];
     private final int[] accountUi = new int[1];
+    private final XmppConnectionService.OnConversationUpdate conversations =
+            () -> conversationUi[0]++;
+    private final XmppConnectionService.OnAccountUpdate accounts = () -> accountUi[0]++;
 
     @Before
     public void setUp() throws Exception {
         rig = new Rig("alice@example.org/SiproxyGo.abcd");
         rig.online();
-        final XmppConnectionService.OnConversationUpdate conversations =
-                () -> conversationUi[0]++;
-        final XmppConnectionService.OnAccountUpdate accounts = () -> accountUi[0]++;
         rig.service.setOnConversationListChangedListener(conversations);
         rig.service.setOnAccountListChangedListener(accounts);
         bob().setOption(Contact.Options.IN_ROSTER);

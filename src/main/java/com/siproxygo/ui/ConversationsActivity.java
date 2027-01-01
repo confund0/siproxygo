@@ -494,6 +494,8 @@ public class ConversationsActivity extends QrCodeScanningActivity
             StartConversationActivity.launchGroups(this);
         } else if (id == R.id.drawer_channels) {
             StartConversationActivity.launchChannels(this);
+        } else if (id == R.id.drawer_invites) {
+            startActivity(new Intent(this, InvitesActivity.class));
         } else if (id == R.id.drawer_disco) {
             DiscoDialog.ask(this);
         } else if (id == R.id.drawer_accounts) {

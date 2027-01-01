@@ -21,7 +21,6 @@
     <string name="owner">Omanik</string>
     <string name="moderator">Moderaator</string>
     <string name="participant">Osaleja</string>
-    <string name="action_account">Halda kasutajakontot</string>
     <string name="action_archive_chat">Arhiveeri vestlus</string>
     <string name="action_unblock_contact">Eemalda kontakti blokeering</string>
     <string name="action_unblock_participant">Eemalda osaleja blokeering</string>
@@ -221,7 +220,6 @@
     <string name="could_not_destroy_channel">Kanali kustutamine ei õnnestunud</string>
     <string name="joining_conference">Liitume vestlusrühmaga…</string>
     <string name="leave">Lahku</string>
-    <string name="add_back">Lisa tagasi</string>
     <string name="contacts_have_read_up_to_this_point">%s on siiamaani lugenud</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s ja %2$d muud kasutajat on siiamaani lugenud</string>
     <string name="everyone_has_read_up_to_this_point">Kõik on lugenud siiamaani</string>
@@ -299,14 +297,11 @@
     <string name="log_in">Logi sisse</string>
     <string name="pref_allow_screenshots_summary">Näita rakenduse sisu rakenduste vahetajas ning luba teha ekraanitõmmiseid</string>
     <string name="pref_category_e2ee">Läbiv krüptimine</string>
-    <string name="pref_title_trust_system_ca_store">Sertifitseerimiskeskused</string>
-    <string name="pref_title_trust_system_ca_store_summary">Usalda süsteemi sertifitseerimiskeskuseid</string>
     <string name="pref_allow_screenshots">Luba ekraanitõmmiste tegemine</string>
     <string name="pref_accept_invites_from_strangers_summary">Nõustu kutsetega võõrastelt vestlusrühmas osalemiseks</string>
     <string name="could_not_add_reaction">Reaktsiooni lisamine ei õnnestunud</string>
     <string name="add_reaction">Lisa reaktsioon…</string>
     <string name="unblock_contact">Eemalda kontakti blokeering</string>
-    <string name="contact_added_you">Vestluspartner lisas sind kontaktide loendisse</string>
     <string name="disable_notifications">Keela teavitused</string>
     <string name="conference_kicked">Sa oled sellest vestlusrühmast välja müksatud</string>
     <string name="user_has_left_conference">%1$s on lahkunud vestlusrühmast</string>
@@ -340,10 +335,6 @@
     <string name="vector_graphic">vektorgraafika</string>
     <string name="unable_to_start_recording">Ei õnnestunud alustada salvestamist</string>
     <string name="start_orbot">Käivita Orbot</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d sertifikaat on kustutatud</item>
-        <item quantity="other">%d sertifikaati on kustutatud</item>
-    </plurals>
     <string name="request_presence_updates">Esmalt palu oma kontakti, et ta lubaks olekuteadete saatmise.
 \n
 \n<small>Seda kasutatakse sinu kontakti XMPP-kliendi tuvastamiseks</small>.</string>
@@ -397,11 +388,6 @@
     <string name="location">Asukoht</string>
     <string name="title_undo_swipe_out_chat">Vestlus on arhiveeritud</string>
     <string name="title_undo_swipe_out_channel">Lahkusid avalikult kanalilt</string>
-    <string name="pref_remove_trusted_certificates_title">Eemalda sertifikaadid</string>
-    <string name="pref_remove_trusted_certificates_summary">Kustuta käsitsi kinnitatud sertifikaadid</string>
-    <string name="toast_no_trusted_certs">Käsitsi kinnitatud sertifikaate pole</string>
-    <string name="dialog_manage_certs_title">Eemalda sertifikaadid</string>
-    <string name="dialog_manage_certs_positivebutton">Kustuta valik</string>
     <string name="pref_quick_action">Kiirtoiming</string>
     <string name="send_private_message">Saada privaatne sõnum</string>
     <string name="username">Kasutajanimi</string>
@@ -431,7 +417,6 @@
     </plurals>
     <string name="not_a_valid_port">See pole korrektne pordi number</string>
     <string name="create_account">Loo kasutajakonto</string>
-    <string name="reject_request">Lükka päring tagasi</string>
     <string name="install_orbot">Paigalda Orbot</string>
     <string name="ebook">e-raamat</string>
     <string name="create_dialog_channel_name">Kanali nimi</string>
@@ -518,7 +503,6 @@
     <string name="type_tablet">Tahvelarvuti</string>
     <string name="type_web">Veebibrauser</string>
     <string name="type_console">Konsool</string>
-    <string name="mtm_trust_anchor">Serveri sertifikaat pole allkirjastatud ühegi tunnustaud sertifitseerimiskeskuse (CA) poolt.</string>
     <string name="error_trustkey_general">%1$s ei suuda saata krüptitud sõnumit kasutajale %2$s. Võib-olla kasutab teine osapool aegunud serveritarkvara või tema vestlusrakendus ei oska OMEMO abil krüptimist kasutada.</string>
     <string name="qr_code_scanner_needs_access_to_camera">QR-koodi skaneerimiseks on vajalik õigus kasutada kaamerat</string>
     <string name="show_error_message">Näita veateadet</string>
@@ -540,10 +524,6 @@
     <string name="copy_to_clipboard">Kopeeri</string>
     <string name="message_copied_to_clipboard">Sõnum on kopeeritud lõikelauale</string>
     <string name="message">Sõnum</string>
-    <string name="mtm_accept_cert">Kas soovid nõustuda tundmatu sertifikaadiga?</string>
-    <string name="mtm_connect_anyway">Kas sa ikkagi soovid ühenduse luua?</string>
-    <string name="mtm_cert_details">Sertifikaadi üksikasjad:</string>
-    <string name="once">Üks kord</string>
     <string name="pref_scroll_to_bottom">Keri alla välja</string>
     <string name="pref_scroll_to_bottom_summary">Peale sõnumi saatmist keri vaade alla</string>
     <string name="edit_status_message_title">Muuda olekuteadet</string>
@@ -584,7 +564,6 @@
     <string name="gif">GIF</string>
     <string name="missing_internet_permission">Vajalikud on õigused internetiühenduse kasutamiseks</string>
     <string name="me">Mina</string>
-    <string name="contact_asks_for_presence_subscription">Sinu kontakt soovib kasutada olekuteadete tellimist</string>
     <string name="allow">Luba</string>
     <string name="reconnect_on_other_host">Loo ühendus teises hostis</string>
     <string name="no_microphone_permission">Anna rakendusele %1$s õigus kasutada mikrofoni</string>
@@ -755,9 +734,6 @@
     <string name="pref_automatic_download">Automaatne allalaadimine</string>
     <string name="appearance">Välimus</string>
     <string name="pref_light_dark_mode">Hele või tume kujundus</string>
-    <string name="detect_mim">Nõua edastuskanaliga sidumist</string>
-    <string name="detect_mim_summary">Edastuskanaliga sidumine võib aidata vahendusrünnete tuvastamisel</string>
-    <string name="pref_category_server_connection">Ühendus serveriga</string>
     <string name="pref_category_operating_system">Operatsioonisüsteem</string>
     <string name="pref_privacy_summary">Kirjutamisteatised, viimati nähtud, edastus võrdõogusvõrgus</string>
     <string name="pref_keyboard_options">Klahvistik</string>
@@ -823,8 +799,6 @@
         <item quantity="one">%1$d osaleja</item>
         <item quantity="other">%1$d osalejat</item>
     </plurals>
-    <string name="strong_transport_security">Parim võrguühenduse turvalisus</string>
-    <string name="require_tls_v1_3">Eelda kõikide ühenduste jaoks TLS-protokolli versiooni 1.3 kasutamist</string>
     <string name="empty_conversations_list_hint">Kui alustad uut vestlust, siis ta saab olema leitav siit</string>
     <string name="account_status_tls_error_protocol">Kehv võrguühenduse turvalisus (TLS 1.3 puudub)</string>
     <string name="account_status_tls_error_untrusted">Sertifikaat pole usaldusväärne</string>

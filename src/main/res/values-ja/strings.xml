@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">設定</string>
     <string name="action_accounts">アカウントを管理</string>
-    <string name="action_account">アカウントを管理</string>
     <string name="action_contact_details">連絡先の詳細</string>
     <string name="action_muc_details">グループチャットの詳細</string>
     <string name="channel_details">談話室の詳細</string>
@@ -181,8 +180,6 @@
     <string name="could_not_destroy_channel">談話室を破棄できません</string>
     <string name="joining_conference">グループチャットに参加しています…</string>
     <string name="leave">退出</string>
-    <string name="contact_added_you">連絡先があなたを連絡先リストに追加しました</string>
-    <string name="add_back">連絡先を追加</string>
     <string name="contact_has_read_up_to_this_point">%s はここまで読みました</string>
     <string name="contacts_have_read_up_to_this_point">%s はここまで読みました</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s +%2$d人がここまで読みました</string>
@@ -311,14 +308,6 @@
     <string name="location">位置</string>
     <string name="title_undo_swipe_out_group_chat">非公開グループチャットを退出しました</string>
     <string name="title_undo_swipe_out_channel">公開談話室を退出しました</string>
-    <string name="pref_remove_trusted_certificates_title">証明書を削除</string>
-    <string name="pref_remove_trusted_certificates_summary">手動で承認した証明書を削除</string>
-    <string name="toast_no_trusted_certs">手動で承認した証明書がありません</string>
-    <string name="dialog_manage_certs_title">証明書を削除</string>
-    <string name="dialog_manage_certs_positivebutton">選択したものを削除</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="other">%d個の証明書を削除しました</item>
-    </plurals>
     <string name="pref_quick_action">クイックアクション</string>
     <string name="choose_quick_action">クイックアクションを選択</string>
     <string name="search_contacts">連絡先を検索</string>
@@ -406,7 +395,6 @@
     <string name="type_console">コンソール</string>
     <string name="missing_internet_permission">インターネット使用権限の付与</string>
     <string name="me">自分</string>
-    <string name="contact_asks_for_presence_subscription">連絡先が出席情報サブスクリプションを求めています</string>
     <string name="allow">許可</string>
     <string name="no_permission_to_access_x">%s にアクセスする権限がありません</string>
     <string name="remote_server_not_found">リモートサーバーが見つかりません</string>
@@ -472,11 +460,6 @@
     <string name="copy_to_clipboard">コピー</string>
     <string name="message_copied_to_clipboard">メッセージをクリップボードにコピーしました</string>
     <string name="message">メッセージ</string>
-    <string name="mtm_accept_cert">未知の証明書を受け入れますか?</string>
-    <string name="mtm_trust_anchor">サーバー証明書が既知の認証局によって署名されていません。</string>
-    <string name="mtm_connect_anyway">それでも接続を希望しますか?</string>
-    <string name="mtm_cert_details">証明書の詳細:</string>
-    <string name="once">一度だけ</string>
     <string name="qr_code_scanner_needs_access_to_camera">QR コードスキャナーはカメラにアクセスが必要です</string>
     <string name="pref_scroll_to_bottom">一番下へスクロール</string>
     <string name="pref_scroll_to_bottom_summary">メッセージ送信後に下へスクロールします</string>
@@ -554,7 +537,6 @@
     <string name="yes">はい</string>
     <string name="no">いいえ</string>
     <string name="too_many_attempts">試行が多すぎます</string>
-    <string name="reject_request">要求を拒否</string>
     <string name="install_orbot">Orbot をインストール</string>
     <string name="start_orbot">Orbot を開始</string>
     <string name="no_market_app_installed">マーケットアプリがインストールされていません。</string>
@@ -704,7 +686,6 @@
     <string name="pref_allow_screenshots_summary">アプリのスイッチャーでアプリのコンテンツを表示し、スクリーンショットの撮影を許可します</string>
     <string name="pref_title_security">セキュリティ</string>
     <string name="pref_category_e2ee">端末間暗号化</string>
-    <string name="pref_title_trust_system_ca_store">認証局</string>
     <string name="notifications">通知</string>
     <string name="pref_attachments_summary">ファイルサイズ、画像圧縮、ビデオ品質</string>
     <string name="pref_automatic_download">自動ダウンロード</string>
@@ -714,8 +695,6 @@
     <string name="pref_category_application">アプリケーション</string>
     <string name="pref_category_operating_system">オペレーティングシステム</string>
     <string name="pref_keyboard_options">キーボード</string>
-    <string name="pref_category_server_connection">サーバー接続</string>
-    <string name="pref_title_trust_system_ca_store_summary">システムの CA を信頼します</string>
     <string name="pref_accept_invites_from_strangers_summary">見知らぬ人からのグループチャットへの招待を受け入れます</string>
     <string name="pref_accept_invites_from_strangers">見知らぬ人からの招待</string>
     <string name="pref_use_colorful_bubbles_summary">送受信メッセージの個別の背景色</string>
@@ -723,8 +702,6 @@
     <string name="pref_large_font">大きなフォント</string>
     <string name="title_activity_share_with">…で共有</string>
     <string name="pref_dynamic_colors">ダイナミックカラー</string>
-    <string name="detect_mim">談話室束縛が必要です</string>
-    <string name="detect_mim_summary">談話室束縛はいくつかの中間機攻撃を検知できます</string>
     <string name="barcode_does_not_contain_fingerprints_for_this_chat">QRコードにこのチャットの指紋が含まれていません。</string>
     <string name="pref_fullscreen_notification">全画面通知</string>
     <string name="pref_fullscreen_notification_summary">端末がロックされているとき、このアプリが全画面を占める着信通知を表示することを許可する。</string>

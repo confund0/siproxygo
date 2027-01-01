@@ -120,6 +120,15 @@ public final class EventPipe {
                 });
     }
 
+    static JSONObject parse(final String kind, final String json, final Object jid) {
+        try {
+            return new JSONObject(json);
+        } catch (final JSONException e) {
+            BisatLog.w("glue_event_bad", "kind", kind, "account", jid);
+            return null;
+        }
+    }
+
     public int next() {
         final GoGlue old;
         final int next;
@@ -132,9 +141,10 @@ public final class EventPipe {
         post(resultHandler::stopped);
         post(messageHandler::stopped);
         post(fileTransferHandler::stopped);
+        post(callHandler::stopped);
         if (old != null) {
             BisatLog.d("glue_stop", "account", jid());
-            old.stop();
+            post(old::stop);
         }
         return next;
     }
@@ -228,7 +238,17 @@ public final class EventPipe {
                         }
                         return;
                     }
-                    final String id = call.apply(current);
+                    final String id;
+                    try {
+                        id = call.apply(current);
+                    } catch (final RuntimeException e) {
+                        BisatLog.w(
+                                "glue_call_failed", "account", jid(), "op", op, "error", e.toString());
+                        if (onResult != null) {
+                            onResult.accept(new ResultHandler.Result(op, ResultHandler.FAILED));
+                        }
+                        return;
+                    }
                     BisatLog.d("glue_call", "account", jid(), "op", op, "id", id);
                     if (onProgress != null && onResult != null) {
                         progress.put(id, onProgress);
@@ -260,6 +280,10 @@ public final class EventPipe {
     private void dispatch(final int g, final String kind, final String json) {
         if (!isCurrent(g)) {
             BisatLog.d("glue_event_dropped", "account", jid(), "kind", kind, "reason", "stale");
+            return;
+        }
+        if (!kind.equals("result") && !service.getAccounts().contains(account)) {
+            BisatLog.d("glue_event_dropped", "account", jid(), "kind", kind, "reason", "deleted");
             return;
         }
         dispatching = g;
@@ -320,11 +344,8 @@ public final class EventPipe {
     }
 
     private void progress(final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", "progress", "account", jid());
+        final JSONObject event = parse("progress", json, jid());
+        if (event == null) {
             return;
         }
         final String id = event.optString("reqId");

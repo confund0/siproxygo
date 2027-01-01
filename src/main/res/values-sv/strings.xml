@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Inställningar</string>
     <string name="action_accounts">Hantera konton</string>
-    <string name="action_account">Hantera konto</string>
     <string name="action_contact_details">Kontaktdetaljer</string>
     <string name="action_muc_details">Gruppchattdetaljer</string>
     <string name="channel_details">Gruppdetaljer</string>
@@ -189,8 +188,6 @@
     <string name="could_not_destroy_channel">Det gick inte att förstöra kanalen</string>
     <string name="joining_conference">Går med i gruppchatt…</string>
     <string name="leave">Lämna</string>
-    <string name="contact_added_you">Kontakten har lagt till dig i sin kontaktlista</string>
-    <string name="add_back">Lägg också till kontakt</string>
     <string name="contact_has_read_up_to_this_point">%s har läst fram till denna punkt</string>
     <string name="contacts_have_read_up_to_this_point">%s har läst fram till denna punkt</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s +%2$d andra har läst fram till denna punkt</string>
@@ -320,15 +317,6 @@
     <string name="location">Position</string>
     <string name="title_undo_swipe_out_group_chat">Lämnade privat gruppchatt</string>
     <string name="title_undo_swipe_out_channel">Lämnade publik kanal</string>
-    <string name="pref_remove_trusted_certificates_title">Ta bort certifikat</string>
-    <string name="pref_remove_trusted_certificates_summary">Ta bort manuellt godkända certifikat</string>
-    <string name="toast_no_trusted_certs">Inga manuellt godkända certifikat</string>
-    <string name="dialog_manage_certs_title">Ta bort certifikaten</string>
-    <string name="dialog_manage_certs_positivebutton">Ta bort val</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d certifikat borttaget</item>
-        <item quantity="other">%d certifikat borttagna</item>
-    </plurals>
     <string name="pref_quick_action">Snabbfunktion</string>
     <string name="choose_quick_action">Välj snabbfunktion</string>
     <string name="search_contacts">Sök kontakter</string>
@@ -417,7 +405,6 @@
     <string name="type_console">Konsoll</string>
     <string name="missing_internet_permission">Internet behörighet krävs</string>
     <string name="me">Mig</string>
-    <string name="contact_asks_for_presence_subscription">Kontakt ber om närvaroprenumeration</string>
     <string name="allow">Tillåt</string>
     <string name="no_permission_to_access_x">Ingen behörighet för att komma åt %s</string>
     <string name="remote_server_not_found">Fjärrserver hittades inte</string>
@@ -489,11 +476,6 @@
     <string name="copy_to_clipboard">Kopiera</string>
     <string name="message_copied_to_clipboard">Meddelandet har kopierats till urklipp</string>
     <string name="message">Meddelande</string>
-    <string name="mtm_accept_cert">Acceptera okänt certifikat\?</string>
-    <string name="mtm_trust_anchor">Servercertifikatet är inte signerat av en känd certifikatutfärdare.</string>
-    <string name="mtm_connect_anyway">Vill du ansluta ändå?</string>
-    <string name="mtm_cert_details">Certifikatdetaljer:</string>
-    <string name="once">En gång</string>
     <string name="qr_code_scanner_needs_access_to_camera">QR-läsaren behöver åtkomst till kameran</string>
     <string name="pref_scroll_to_bottom">Bläddra till botten</string>
     <string name="pref_scroll_to_bottom_summary">Bläddra ner efter att du har skickat ett meddelande</string>
@@ -561,7 +543,6 @@
     <string name="yes">Ja</string>
     <string name="no">Nej</string>
     <string name="too_many_attempts">För många försök</string>
-    <string name="reject_request">Avvisa begäran</string>
     <string name="install_orbot">Installera Orbot</string>
     <string name="start_orbot">Starta Orbot</string>
     <string name="ebook">e-bok</string>
@@ -727,7 +708,6 @@
     <string name="switch_to_chat">Byt till chatt</string>
     <string name="pref_fullscreen_notification">Fullskärmsaviseringar</string>
     <string name="copy_email_address">Kopiera e-postadress</string>
-    <string name="pref_category_server_connection">Server-anslutning</string>
     <string name="pref_category_operating_system">Operativsystem</string>
     <string name="pref_summary_appearance">Tema, Färger, Skärmdumpar, Inmatning</string>
     <string name="pref_accept_invites_from_strangers">Inbjudningar från främlingar</string>
@@ -774,7 +754,6 @@
     <string name="flip_camera">Vänd på kameran</string>
     <string name="pref_align_start">Vänster-justerade meddelanden</string>
     <string name="last_seen">sågs senast %s</string>
-    <string name="strong_transport_security">Stark transport-säkerhet</string>
     <string name="call_is_using_earpiece">Samtalet använder hörselsnäcka.</string>
     <string name="call_is_using_speaker">Samtalet använder högtalare.</string>
     <string name="call_is_using_bluetooth">Samtalet använder blåtand.</string>
@@ -783,7 +762,6 @@
     <string name="show_to_contacts_only">Visa endast för kontakter</string>
     <string name="account_status_service_outage_known">Tjänsten är nere (Känt problem)</string>
     <string name="could_not_moderate_message">Kunde inte moderera meddelandet</string>
-    <string name="pref_title_trust_system_ca_store_summary">Lita på systemets CA-certifikat</string>
     <string name="call_is_using_wired_headset">Samtal använder trådbaserade hörlurar</string>
     <string name="pref_chat_bubbles_summary">Bakgrundsfärg, Storlek på typsnitt, Avatarer</string>
     <string name="do_not_show_this_warning_again">Visa inte den här varningen igen.</string>
@@ -815,15 +793,11 @@
     </plurals>
     <string name="pref_summary_security">Totalsträckskryptering, blind tillit före verifiering, MITM-detektering</string>
     <string name="pref_notifications_summary">Nådperiod, ringsignal, vibration, främlingar</string>
-    <string name="pref_title_trust_system_ca_store">Certifikatutfärdare</string>
-    <string name="detect_mim">Kräv kanalbindning</string>
-    <string name="detect_mim_summary">Kanalbindning kan upptäcka vissa machine-in-the-middle-attacker</string>
     <string name="pref_privacy_summary">Skrivindikeringar, senast sedd, P2P-reläer</string>
     <string name="pref_category_engagement_notifications">Interaktionsnotiser</string>
     <string name="custom_notifications_enable">Aktivera anpassade aviseringsinställningar (prioritet, ljud, vibration) för den här konversationen?</string>
     <string name="account_status_service_outage_scheduled">Planerad nedtid</string>
     <string name="pref_account_avatar_summary">Visa profilbilder för konton på utgående meddelanden för enkel identifiering och hantering.</string>
-    <string name="require_tls_v1_3">Kräv Transport Layer Security (TLS) protokollversion 1.3 för alla anslutningar</string>
     <string name="number_reactions_are_restricted">Reaktionsgräns nådd.</string>
     <string name="this_reaction_isnt_allowed">Den här reaktionen är inte tillåten.</string>
     <string name="peer_to_peer">Peer-to-peer</string>

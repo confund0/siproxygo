@@ -295,7 +295,8 @@ public class ChannelDiscoveryService {
                         items -> {
                             final var infoFutures =
                                     Collections2.transform(
-                                            items, jid -> discoverRoom(connection, jid));
+                                            items.subList(0, Math.min(items.size(), MAX_RESULTS)),
+                                            jid -> discoverRoom(connection, jid));
                             return Futures.successfulAsList(infoFutures);
                         },
                         MoreExecutors.directExecutor());

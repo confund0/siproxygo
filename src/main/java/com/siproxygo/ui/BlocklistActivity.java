@@ -1,6 +1,7 @@
 package com.siproxygo.ui;
 
 import android.os.Bundle;
+import android.view.Menu;
 import android.text.Editable;
 import android.widget.Toast;
 import androidx.fragment.app.Fragment;
@@ -32,6 +33,13 @@ public class BlocklistActivity extends AbstractSearchableListItemActivity
                 });
         this.binding.fab.show();
         this.binding.fab.setOnClickListener(v -> showEnterJidDialog());
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(final Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        menu.removeItem(R.id.action_view);
+        return true;
     }
 
     @Override

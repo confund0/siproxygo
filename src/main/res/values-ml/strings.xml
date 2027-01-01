@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">ക്രമീകരണങ്ങൾ</string>
     <string name="action_accounts">അക്കൗണ്ടുകൾ നിയന്ത്രിക്കൂ</string>
-    <string name="action_account">അക്കൗണ്ട് നിയന്ത്രിക്കൂ</string>
     <string name="action_contact_details">കോൺ‌ടാക്റ്റ് വിശദാംശങ്ങൾ</string>
     <string name="action_muc_details">ഗ്രൂപ്പ് ചാറ്റ് വിശദാംശങ്ങൾ</string>
     <string name="channel_details">ചാനൽ വിവരങ്ങൾ</string>
@@ -115,7 +114,6 @@
     <string name="destroy_room">ഗ്രൂപ്പ് ചാറ്റ് നശിപ്പിക്കൂ</string>
     <string name="destroy_channel">ചാനൽ നശിപ്പിക്കൂ</string>
     <string name="joining_conference">ഗ്രൂപ്പ് ചാറ്റിൽ ചേരുന്നു...</string>
-    <string name="add_back">തിരികെ ചേർക്കൂ</string>
     <string name="contact_has_read_up_to_this_point">%s ഇത് വരെ വായിച്ചിട്ടുണ്ട്</string>
     <string name="contacts_have_read_up_to_this_point">%s ഇത് വരെ വായിച്ചിട്ടുണ്ട്</string>
     <string name="everyone_has_read_up_to_this_point">എല്ലാവരും ഇത് വരെ വായിച്ചിട്ടുണ്ട്</string>
@@ -205,7 +203,6 @@
     <string name="yesterday">ഇന്നലെ</string>
     <string name="copy_to_clipboard">ക്ലിപ്പ്ബോർഡിലേയ്ക്ക് പകർത്തുക</string>
     <string name="message">സന്ദേശം</string>
-    <string name="once">ഒരിക്കൽ</string>
     <string name="share">പങ്കിടുക</string>
     <string name="search_messages">സന്ദേശങ്ങൾ തിരയുക</string>
     <string name="gif">GIF</string>

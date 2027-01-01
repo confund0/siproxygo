@@ -34,6 +34,9 @@ public class OmemoHandlerTest {
                     + "\"active\":false,\"label\":\"Gajim on laptop\",\"lastSeen\":1767225600000}]";
 
     private Rig rig;
+    private XmppConnectionService.OnShowErrorToast toastListener;
+    private XmppConnectionService.OnAccountUpdate accountListener;
+    private OnKeyStatusUpdated keyStatusListener;
 
     @Before
     public void setUp() throws Exception {
@@ -96,11 +99,11 @@ public class OmemoHandlerTest {
     public void failedOrUnknownTrustChangeShowsToast() throws Exception {
         rig.emit("devices", "{\"jid\":\"bob@example.org\",\"devices\":" + TWO + "}");
         final List<Integer> toasts = new java.util.ArrayList<>();
-        final XmppConnectionService.OnShowErrorToast toast = toasts::add;
+        toastListener = toasts::add;
         final AtomicInteger accountUi = new AtomicInteger();
-        final XmppConnectionService.OnAccountUpdate accounts = accountUi::incrementAndGet;
-        rig.service.setOnShowErrorToastListener(toast);
-        rig.service.setOnAccountListChangedListener(accounts);
+        accountListener = accountUi::incrementAndGet;
+        rig.service.setOnShowErrorToastListener(toastListener);
+        rig.service.setOnAccountListChangedListener(accountListener);
         final int from = rig.glue().calls.size();
         final var service = rig.account.getAxolotlService();
         service.setFingerprintTrust("05ffeeddcc44556677", FingerprintStatus.createActive(false));
@@ -117,8 +120,8 @@ public class OmemoHandlerTest {
         assertEquals(from + 1, rig.glue().calls.size());
         assertEquals(List.of(R.string.error_trustkeys_title, R.string.error_trustkeys_title), toasts);
         assertEquals(2, accountUi.get());
-        rig.service.removeOnShowErrorToastListener(toast);
-        rig.service.removeOnAccountListChangedListener(accounts);
+        rig.service.removeOnShowErrorToastListener(toastListener);
+        rig.service.removeOnAccountListChangedListener(accountListener);
     }
 
     @Test
@@ -439,23 +442,23 @@ public class OmemoHandlerTest {
     @Test
     public void keyMismatchShowsWarningAndRefreshesTrustUi() throws Exception {
         final List<Integer> toasts = new java.util.ArrayList<>();
-        final XmppConnectionService.OnShowErrorToast toast = toasts::add;
+        toastListener = toasts::add;
         final AtomicInteger fired = new AtomicInteger();
-        final OnKeyStatusUpdated keys = report -> fired.incrementAndGet();
-        rig.service.setOnShowErrorToastListener(toast);
-        rig.service.setOnKeyStatusUpdatedListener(keys);
+        keyStatusListener = report -> fired.incrementAndGet();
+        rig.service.setOnShowErrorToastListener(toastListener);
+        rig.service.setOnKeyStatusUpdatedListener(keyStatusListener);
         rig.emit("keyMismatch", "{\"jid\":\"bob@example.org\",\"device\":9}");
         assertEquals(List.of(R.string.omemo_key_mismatch), toasts);
         assertEquals(1, fired.get());
-        rig.service.removeOnShowErrorToastListener(toast);
-        rig.service.removeOnNewKeysAvailableListener(keys);
+        rig.service.removeOnShowErrorToastListener(toastListener);
+        rig.service.removeOnNewKeysAvailableListener(keyStatusListener);
     }
 
     @Test
     public void fetchStateDrivesTrustKeysView() throws Exception {
         final AtomicInteger fired = new AtomicInteger();
-        final OnKeyStatusUpdated listener = report -> fired.incrementAndGet();
-        rig.service.setOnKeyStatusUpdatedListener(listener);
+        keyStatusListener = report -> fired.incrementAndGet();
+        rig.service.setOnKeyStatusUpdatedListener(keyStatusListener);
         final var service = rig.account.getAxolotlService();
         final int from = rig.glue().calls.size();
         service.fetchDeviceIds(BOB);
@@ -472,7 +475,7 @@ public class OmemoHandlerTest {
         rig.emit("result", "{\"id\":\"req-" + (from + 1) + "\",\"value\":[]}");
         assertFalse(service.hasErrorFetchingDeviceList(List.of(BOB)));
         assertEquals(2, fired.get());
-        rig.service.removeOnNewKeysAvailableListener(listener);
+        rig.service.removeOnNewKeysAvailableListener(keyStatusListener);
     }
 
     @Test

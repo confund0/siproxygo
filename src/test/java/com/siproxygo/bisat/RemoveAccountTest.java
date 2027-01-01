@@ -25,6 +25,8 @@ import org.robolectric.shadows.ShadowSystemClock;
 public class RemoveAccountTest {
 
     private static final String LOG_LINE = "event=account_remove account=alice@example.org result=";
+    private static final String OWN_DEVICE_LINE =
+            "event=own_device_remove account=alice@example.org result=";
 
     private Rig rig;
     private File store;
@@ -58,6 +60,7 @@ public class RemoveAccountTest {
         } catch (final IllegalStateException e) {
             assertEquals("Application is not Conversations", e.getMessage());
         }
+        rig.drain();
         rig.drain();
     }
 
@@ -99,9 +102,83 @@ public class RemoveAccountTest {
         assertTrue(log, log.contains(LOG_LINE + "stanza"));
     }
 
-    @Test
-    public void localDeleteDeletesTheStoreAfterTheStop() throws Exception {
+    private int deleteOnline() throws Exception {
+        final int index = rig.glue().calls.size();
         deleteAccount();
+        assertEquals(List.of("removeOwnDevice"), rig.callsAfter(index));
+        assertEquals(0, rig.glue().stops);
+        assertTrue(store.exists());
+        assertFalse(rig.service.getAccounts().contains(rig.account));
+        return index;
+    }
+
+    private String ownDeviceResult(final int index, final String tail) {
+        return "{\"id\":\"req-" + index + "\",\"op\":\"RemoveOwnDevice\"" + tail + "}";
+    }
+
+    @Test
+    public void successRemovesOwnDeviceThenStops() throws Exception {
+        final int index = deleteOnline();
+        rig.emit("result", ownDeviceResult(index, ""));
+        assertEquals(1, rig.glue().stops);
+        assertEquals(Boolean.TRUE, storeAtStop);
+        assertFalse(store.exists());
+        final String log = Rig.log();
+        assertTrue(log, log.contains(OWN_DEVICE_LINE + "ok"));
+    }
+
+    @Test
+    public void stanzaErrorStillDeletesLocally() throws Exception {
+        final int index = deleteOnline();
+        rig.emit(
+                "result",
+                ownDeviceResult(
+                        index,
+                        ",\"error\":{\"code\":\"stanza\",\"condition\":\"not-allowed\","
+                                + "\"text\":\"no\"}"));
+        assertEquals(1, rig.glue().stops);
+        assertEquals(Boolean.TRUE, storeAtStop);
+        assertFalse(store.exists());
+        final String log = Rig.log();
+        assertTrue(log, log.contains(OWN_DEVICE_LINE + "stanza"));
+    }
+
+    @Test
+    public void messageWhileWaitingIsDropped() throws Exception {
+        deleteOnline();
+        rig.emit(
+                "message",
+                "{\"id\":\"m1\",\"from\":\"bob@example.org/phone\","
+                        + "\"to\":\"alice@example.org/SiproxyGo.abcd\",\"type\":\"chat\","
+                        + "\"body\":\"hi\",\"stanzaId\":\"s1\",\"sent\":false,\"delay\":0,"
+                        + "\"device\":0,\"markable\":true,\"refId\":\"m1\"}");
+        assertTrue(
+                rig.service.getConversations().stream()
+                        .noneMatch(c -> c.getAccount() == rig.account));
+        final String log = Rig.log();
+        assertTrue(log, log.contains("kind=message reason=deleted"));
+    }
+
+    @Test
+    public void glueStopWhileWaitingStillDeletes() throws Exception {
+        deleteOnline();
+        rig.connection.disconnect();
+        rig.drain();
+        rig.drain();
+        assertEquals(1, rig.glue().stops);
+        assertEquals(Boolean.TRUE, storeAtStop);
+        assertFalse(store.exists());
+        final String log = Rig.log();
+        assertTrue(log, log.contains(OWN_DEVICE_LINE + "stopped"));
+    }
+
+    @Test
+    public void offlineAccountSkipsTheCall() throws Exception {
+        rig.emit("{\"state\":\"disconnected\"}");
+        assertFalse(rig.account.getStatus() == Account.State.ONLINE);
+        final int index = rig.glue().calls.size();
+        deleteAccount();
+        assertFalse(rig.callsAfter(index).contains("removeOwnDevice"));
         assertEquals(1, rig.glue().stops);
         assertEquals(Boolean.TRUE, storeAtStop);
         assertFalse(store.exists());

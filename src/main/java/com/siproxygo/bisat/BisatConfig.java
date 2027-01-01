@@ -75,6 +75,7 @@ public final class BisatConfig {
                     .put("host", host)
                     .put("port", port)
                     .put("storePath", store.getAbsolutePath())
+                    .put("firstCatchUp", 100)
                     .put("storeKey", account.getBisatStoreKey())
                     .put("clientName", BuildConfig.APP_NAME)
                     .put("debug", BisatLog.debug())

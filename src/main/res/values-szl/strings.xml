@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Sztelōnki</string>
     <string name="action_accounts">Sztelōnki kōnt</string>
-    <string name="action_account">Sztelōnki kōnta</string>
     <string name="action_contact_details">Informacyje kōntaktu</string>
     <string name="action_muc_details">Informacyje kōnferyncyje</string>
     <string name="channel_details">Informacyje kanału</string>
@@ -190,8 +189,6 @@
     <string name="could_not_destroy_channel">Niy szło wymazać kanału</string>
     <string name="joining_conference">Przistympowanie do kōnferyncyje…</string>
     <string name="leave">Ôpuść izba</string>
-    <string name="contact_added_you">Kōntakt przidoł cie do listy kōntaktōw</string>
-    <string name="add_back">Tyż przidej</string>
     <string name="contact_has_read_up_to_this_point">Kōntakt %s przeczytoł dotōnd</string>
     <string name="contacts_have_read_up_to_this_point">Kōntakty %s przeczytały dotōnd</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">Kōntakty %1$s i %2$d inszych przeczytało dotōnd</string>
@@ -324,16 +321,6 @@
     <string name="location">Lokalizacyjo</string>
     <string name="title_undo_swipe_out_group_chat">Ôpuś prywatno kōnferyncyjo</string>
     <string name="title_undo_swipe_out_channel">Ôpuś publiczny kanał</string>
-    <string name="pref_remove_trusted_certificates_title">Wymaż certyfikaty</string>
-    <string name="pref_remove_trusted_certificates_summary">Ôbier zadufane certyfikaty do wymazanio</string>
-    <string name="toast_no_trusted_certs">Brak ryncznie zadufanych certyfikatōw</string>
-    <string name="dialog_manage_certs_title">Wymaż certyfikaty</string>
-    <string name="dialog_manage_certs_positivebutton">Wymaż zaznaczōne</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">Wymazany %d certyfikat</item>
-        <item quantity="few">Wymazane %d certyfikaty</item>
-        <item quantity="other">Wymazane %d certyfikatōw</item>
-    </plurals>
     <string name="pref_quick_action">Gibko akcyjo</string>
     <string name="choose_quick_action">Ôbier gibko akcyjo</string>
     <string name="search_contacts">Przeszukej kōntakty</string>
@@ -426,7 +413,6 @@
     <string name="type_console">Kōnsola</string>
     <string name="missing_internet_permission">Dej zwōlo na dostymp do Internetu</string>
     <string name="me">Jo</string>
-    <string name="contact_asks_for_presence_subscription">Kōntakt prosi ô udostympniynie statusu</string>
     <string name="allow">Przizwōl</string>
     <string name="no_permission_to_access_x">Brak zwōle na dostymp do %s</string>
     <string name="remote_server_not_found">Niy szło znojś serwera</string>
@@ -504,11 +490,6 @@
     <string name="copy_to_clipboard">Skopiyruj do skrytki</string>
     <string name="message_copied_to_clipboard">Wiadōmość skopiyrowano do skrytki</string>
     <string name="message">Wiadōmość</string>
-    <string name="mtm_accept_cert">Zaakceptować niyznōmy certyfikat\?</string>
-    <string name="mtm_trust_anchor">Certyfikat ôd serwera niy ma podpisany ôd znōmego Amtu Certyfikacyje.</string>
-    <string name="mtm_connect_anyway">Chcesz kōntynuować połōnczynie\?</string>
-    <string name="mtm_cert_details">Informacyje certyfikatu:</string>
-    <string name="once">Roz</string>
     <string name="qr_code_scanner_needs_access_to_camera">Skaner kodōw QR potrzebuje dostympu do aparatu</string>
     <string name="pref_scroll_to_bottom">Przewiń na spodek</string>
     <string name="pref_scroll_to_bottom_summary">Przewiń na spodek po wysłaniu wiadōmości</string>
@@ -585,7 +566,6 @@
     <string name="yes">Ja</string>
     <string name="no">Niy</string>
     <string name="too_many_attempts">Za moc prōb</string>
-    <string name="reject_request">Ôdciepżōndanie</string>
     <string name="install_orbot">Zainstaluj Orbot</string>
     <string name="start_orbot">Puść Orbot</string>
     <string name="no_market_app_installed">Żodno marketowo aplikacyjo niy je zainstalowano.</string>

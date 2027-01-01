@@ -158,7 +158,6 @@ import com.siproxygo.xmpp.manager.EntityTimeManager;
 import com.siproxygo.xmpp.manager.JingleManager;
 import com.siproxygo.xmpp.manager.ModerationManager;
 import com.siproxygo.xmpp.manager.MultiUserChatManager;
-import com.siproxygo.xmpp.manager.PresenceManager;
 import com.siproxygo.android.model.AttachmentChoice;
 import com.siproxygo.android.provider.ApplicationProvider;
 import com.siproxygo.android.provider.VCardProvider;
@@ -539,33 +538,6 @@ public class ConversationFragment extends XmppFragment
                 }
             };
     private final OnClickListener mBlockClickListener = this::showBlockSubmenu;
-    private final OnClickListener mAddBackClickListener =
-            new OnClickListener() {
-
-                @Override
-                public void onClick(View v) {
-                    final Contact contact = conversation == null ? null : conversation.getContact();
-                    if (contact != null) {
-                        requireXmppActivity().xmppConnectionService.createContact(contact);
-                        requireXmppActivity().switchToContactDetails(contact);
-                    }
-                }
-            };
-    private final View.OnLongClickListener mLongPressBlockListener = this::showBlockSubmenu;
-    private final OnClickListener mAllowPresenceSubscription =
-            new OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    final Contact contact = conversation == null ? null : conversation.getContact();
-                    if (contact != null) {
-                        final var connection = contact.getAccount().getXmppConnection();
-                        connection
-                                .getManager(PresenceManager.class)
-                                .subscribed(contact.getAddress().asBareJid());
-                        hideSnackbar();
-                    }
-                }
-            };
     protected OnClickListener clickToDecryptListener =
             new OnClickListener() {
 
@@ -3190,24 +3162,12 @@ public class ConversationFragment extends XmppFragment
 
     private boolean showBlockSubmenu(View view) {
         final Jid jid = conversation.getAddress();
-        final boolean showReject =
-                !conversation.isWithStranger()
-                        && conversation
-                                .getContact()
-                                .getOption(Contact.Options.PENDING_SUBSCRIPTION_REQUEST);
         PopupMenu popupMenu = new PopupMenu(getActivity(), view);
         popupMenu.inflate(R.menu.block);
         popupMenu.getMenu().findItem(R.id.block_contact).setVisible(jid.getLocal() != null);
-        popupMenu.getMenu().findItem(R.id.reject).setVisible(showReject);
         popupMenu.setOnMenuItemClickListener(menuItem -> {
             final int itemId = menuItem.getItemId();
-            if (itemId == R.id.reject) {
-                requireXmppActivity()
-                        .xmppConnectionService
-                        .stopPresenceUpdatesTo(conversation.getContact());
-                updateSnackBar(conversation);
-                return true;
-            } else if (itemId == R.id.block_domain) {
+            if (itemId == R.id.block_domain) {
                 final Blockable blockable =
                         conversation.getAccount().getRoster().getContact(jid.getDomain());
                 BlockContactDialog.show(requireXmppActivity(), blockable);
@@ -3225,7 +3185,6 @@ public class ConversationFragment extends XmppFragment
         final Account account = conversation.getAccount();
         final XmppConnection connection = account.getXmppConnection();
         final int mode = conversation.getMode();
-        final Contact contact = mode == Conversation.MODE_SINGLE ? conversation.getContact() : null;
         if (conversation.getStatus() == Conversation.STATUS_ARCHIVED) {
             return;
         }
@@ -3241,21 +3200,6 @@ public class ConversationFragment extends XmppFragment
                     this.mEnableAccountListener);
         } else if (conversation.isBlocked()) {
             showSnackbar(R.string.contact_blocked, R.string.unblock, this.mUnblockClickListener);
-        } else if (contact != null
-                && !contact.showInRoster()
-                && contact.getOption(Contact.Options.PENDING_SUBSCRIPTION_REQUEST)) {
-            showSnackbar(
-                    R.string.contact_added_you,
-                    R.string.add_back,
-                    this.mAddBackClickListener,
-                    this.mLongPressBlockListener);
-        } else if (contact != null
-                && contact.getOption(Contact.Options.PENDING_SUBSCRIPTION_REQUEST)) {
-            showSnackbar(
-                    R.string.contact_asks_for_presence_subscription,
-                    R.string.allow,
-                    this.mAllowPresenceSubscription,
-                    this.mLongPressBlockListener);
         } else if (mode == Conversation.MODE_MULTI
                 && !conversation.getMucOptions().online()
                 && account.getStatus() == Account.State.ONLINE) {
@@ -3726,14 +3670,6 @@ public class ConversationFragment extends XmppFragment
 
     protected void showSnackbar(
             final int message, final int action, final OnClickListener clickListener) {
-        showSnackbar(message, action, clickListener, null);
-    }
-
-    protected void showSnackbar(
-            final int message,
-            final int action,
-            final OnClickListener clickListener,
-            final View.OnLongClickListener longClickListener) {
         this.binding.snackbar.setVisibility(View.VISIBLE);
         this.binding.snackbar.setOnClickListener(null);
         this.binding.snackbarMessage.setText(message);
@@ -3743,7 +3679,6 @@ public class ConversationFragment extends XmppFragment
             this.binding.snackbarAction.setText(action);
         }
         this.binding.snackbarAction.setOnClickListener(clickListener);
-        this.binding.snackbarAction.setOnLongClickListener(longClickListener);
     }
 
     private void appendLeftDetail(final MucOptions mucOptions) {

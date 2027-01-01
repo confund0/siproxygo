@@ -105,6 +105,10 @@ public class AxolotlService {
         omemo().clearOtherDevices(onResult);
     }
 
+    public void removeOwnDevice(final Consumer<ResultHandler.Result> onResult) {
+        omemo().removeOwnDevice(onResult);
+    }
+
     public boolean hasEmptyDeviceList(final Jid jid) {
         return omemo().devices(jid).isEmpty();
     }
@@ -275,10 +279,6 @@ public class AxolotlService {
 
     public void regenerateKeys(final boolean wipeOther) {
         Log.d(Config.LOGTAG, "bisat: unported AxolotlService.regenerateKeys");
-    }
-
-    public void deleteOmemoIdentity() {
-        Log.d(Config.LOGTAG, "bisat: unported AxolotlService.deleteOmemoIdentity");
     }
 
 

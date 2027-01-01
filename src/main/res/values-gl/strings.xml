@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Axustes</string>
     <string name="action_accounts">Xestionar contas</string>
-    <string name="action_account">Xestionar conta</string>
     <string name="action_contact_details">Detalles do contacto</string>
     <string name="action_muc_details">Detalles da parola en grupo</string>
     <string name="channel_details">Detalles da canle</string>
@@ -180,8 +179,6 @@
     <string name="could_not_destroy_channel">Non se puido eliminar a canle</string>
     <string name="joining_conference">Entrando na conversa do grupo…</string>
     <string name="leave">Saír</string>
-    <string name="contact_added_you">Contacto engadido a túa lista de contactos</string>
-    <string name="add_back">Volver a engadir</string>
     <string name="contact_has_read_up_to_this_point">%s leu até aquí</string>
     <string name="contacts_have_read_up_to_this_point">%s leron até aquí</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s + %2$d outras leron até aquí</string>
@@ -312,15 +309,6 @@
     <string name="location">Localización</string>
     <string name="title_undo_swipe_out_group_chat">Saír da parola en grupo privada</string>
     <string name="title_undo_swipe_out_channel">Deixar a canle pública</string>
-    <string name="pref_remove_trusted_certificates_title">Eliminar certificados</string>
-    <string name="pref_remove_trusted_certificates_summary">Borrar os certificados aprobados manualmente</string>
-    <string name="toast_no_trusted_certs">Sen certificados aprobados manualmente</string>
-    <string name="dialog_manage_certs_title">Eliminar certificados</string>
-    <string name="dialog_manage_certs_positivebutton">Borrar seleción</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d certificado eliminado</item>
-        <item quantity="other">%d certificados eleminados</item>
-    </plurals>
     <string name="pref_quick_action">Acción rápida</string>
     <string name="choose_quick_action">Elixe a acción rápida</string>
     <string name="search_contacts">Buscar contactos</string>
@@ -409,7 +397,6 @@
     <string name="type_console">Consola</string>
     <string name="missing_internet_permission">Requírese permiso para internet</string>
     <string name="me">Eu</string>
-    <string name="contact_asks_for_presence_subscription">O contacto pide a suscrición de presenza</string>
     <string name="allow">Permitir</string>
     <string name="no_permission_to_access_x">Se permiso para acceder %s</string>
     <string name="remote_server_not_found">Non se atopa o servidor remoto</string>
@@ -481,11 +468,6 @@
     <string name="copy_to_clipboard">Copiar</string>
     <string name="message_copied_to_clipboard">Mensaxe copiada ao portapapeis</string>
     <string name="message">Mensaxe</string>
-    <string name="mtm_accept_cert">¿Aceptar certificado descoñecido?</string>
-    <string name="mtm_trust_anchor">O certificado do servidor non está asinado por unha autoridade de certificación coñecida.</string>
-    <string name="mtm_connect_anyway">Queres conectarte de todos os xeitos?</string>
-    <string name="mtm_cert_details">Detalles do certificado:</string>
-    <string name="once">Unha vez</string>
     <string name="qr_code_scanner_needs_access_to_camera">O escaner de código QR necesita acceso á cámara</string>
     <string name="pref_scroll_to_bottom">Desprazarse ata a parte inferior</string>
     <string name="pref_scroll_to_bottom_summary">Desprazarse cara abaixo logo de enviar unha mensaxe</string>
@@ -563,7 +545,6 @@
     <string name="yes">Si</string>
     <string name="no">Non</string>
     <string name="too_many_attempts">Demasiados intentos</string>
-    <string name="reject_request">Rexeitar solicitude</string>
     <string name="install_orbot">Instalar Orbot</string>
     <string name="start_orbot">Iniciar Orbot</string>
     <string name="no_market_app_installed">Non hai tenda de apps instalada.</string>
@@ -717,7 +698,6 @@
     <string name="pref_light_dark_mode">Modo claro/escuro</string>
     <string name="pref_allow_screenshots">Permitir capturar pantalla</string>
     <string name="pref_category_e2ee">Cifraxe extremo-a-extremo</string>
-    <string name="pref_title_trust_system_ca_store">Autoridades de certificación</string>
     <string name="pref_category_operating_system">Sistema operativo</string>
     <string name="pref_keyboard_options">Teclado</string>
     <string name="pref_category_application">Aplicación</string>
@@ -730,13 +710,9 @@
     <string name="pref_category_sending">Ao enviar</string>
     <string name="pref_automatic_download">Descarga automática</string>
     <string name="pref_allow_screenshots_summary">Mostrar contido da app no intercambiador de apps e permitir capturas de pantalla</string>
-    <string name="pref_category_server_connection">Conexión ao servidor</string>
-    <string name="pref_title_trust_system_ca_store_summary">Confiar nos certificados das CA do sistema</string>
     <string name="pref_title_interface">Interface</string>
     <string name="pref_notifications_summary">Período de graza, Ton, Vibración, Estraños</string>
     <string name="pref_privacy_summary">Notificacións de escritura, Último uso, Relés P2P</string>
-    <string name="detect_mim_summary">A vinculación de canles pode detectar algúns ataques tipo máquina-interposta</string>
-    <string name="detect_mim">Requerir Vinculación de Canles</string>
     <string name="send_encrypted_message">Enviar mensaxe cifrada</string>
     <string name="pref_large_font">Letra grande</string>
     <string name="pref_large_font_summary">Aumentar o tamaño da letra das mensaxes</string>
@@ -807,8 +783,6 @@
         <item quantity="one">%1$d Participante</item>
         <item quantity="other">%1$d Participantes</item>
     </plurals>
-    <string name="require_tls_v1_3">Requerir Transport Layer Security (TLS) Protocol Version 1.3 para todas as conexións</string>
-    <string name="strong_transport_security">Seguridade en tránsito forte</string>
     <string name="empty_conversations_list_hint">Cando inicies unha nova conversa, aparecerá nesta lista</string>
     <string name="account_status_tls_error_protocol">Seguridade en tránsito feble (sen TLS 1.3)</string>
     <string name="account_status_tls_error_untrusted">Certificado sen verificar</string>

@@ -97,8 +97,8 @@ android {
 
     defaultConfig {
         minSdk = 26
-        versionCode = 3
-        versionName = '0.0.3'
+        versionCode = 4
+        versionName = '0.0.4'
         applicationId = 'com.siproxygo'
         resValue('string', 'applicationId', applicationId)
         def appName = "SiproxyGo"

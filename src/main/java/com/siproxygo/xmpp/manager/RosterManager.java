@@ -10,6 +10,7 @@ import com.siproxygo.Config;
 import com.siproxygo.android.AbstractPhoneContact;
 import com.siproxygo.entities.Contact;
 import com.siproxygo.entities.Roster;
+import com.siproxygo.entities.RoomInvite;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.utils.ReplacingSerialSingleThreadExecutor;
 import com.siproxygo.xmpp.Jid;
@@ -40,10 +41,11 @@ public class RosterManager extends AbstractManager implements Roster {
 
     public void setRosterItems(final Collection<Entry> items) {
         final List<Contact> changed = new ArrayList<>();
+        final Map<Jid, String> answered = new HashMap<>();
         synchronized (this.contacts) {
             markAllAsNotInRoster();
             for (final var item : items) {
-                changed.add(processRosterItem(item, false));
+                changed.add(processRosterItem(item, false, answered));
             }
         }
         for (final Contact contact : changed) {
@@ -51,16 +53,26 @@ public class RosterManager extends AbstractManager implements Roster {
         }
         this.triggerUiUpdates();
         this.writeToDatabaseAsync();
+        closeAnsweredInvites(answered);
     }
 
     public void modifyRosterItem(final Entry item, final boolean removed) {
         final Contact contact;
+        final Map<Jid, String> answered = new HashMap<>();
         synchronized (this.contacts) {
-            contact = processRosterItem(item, removed);
+            contact = processRosterItem(item, removed, answered);
         }
         service.getAvatarService().clear(contact);
         this.triggerUiUpdates();
         this.writeToDatabaseAsync();
+        closeAnsweredInvites(answered);
+    }
+
+    private void closeAnsweredInvites(final Map<Jid, String> answered) {
+        final var presences = getManager(PresenceManager.class);
+        for (final var entry : answered.entrySet()) {
+            presences.closeAnsweredInvite(entry.getKey(), entry.getValue(), "roster");
+        }
     }
 
     private void triggerUiUpdates() {
@@ -69,11 +81,13 @@ public class RosterManager extends AbstractManager implements Roster {
         this.service.getShortcutService().refresh();
     }
 
-    private Contact processRosterItem(final Entry item, final boolean removed) {
+    private Contact processRosterItem(
+            final Entry item, final boolean removed, final Map<Jid, String> answered) {
         final Jid jid = item.jid();
         final var contact = getContactInternal(jid);
         boolean bothPre =
                 contact.getOption(Contact.Options.TO) && contact.getOption(Contact.Options.FROM);
+        final boolean fromPre = contact.getOption(Contact.Options.FROM);
         if (!contact.getOption(Contact.Options.DIRTY_PUSH)) {
             contact.setServerName(item.name());
             contact.setGroups(item.groups());
@@ -86,6 +100,11 @@ public class RosterManager extends AbstractManager implements Roster {
             contact.setOption(Contact.Options.IN_ROSTER);
             contact.resetOption(Contact.Options.DIRTY_PUSH);
             contact.setSubscription(item.subscription(), item.ask());
+        }
+        if (removed) {
+            answered.put(jid.asBareJid(), RoomInvite.STATE_REJECTED);
+        } else if (!fromPre && contact.getOption(Contact.Options.FROM)) {
+            answered.put(jid.asBareJid(), RoomInvite.STATE_JOINED);
         }
         boolean both =
                 contact.getOption(Contact.Options.TO) && contact.getOption(Contact.Options.FROM);

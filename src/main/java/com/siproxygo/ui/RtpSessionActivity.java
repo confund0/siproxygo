@@ -127,6 +127,7 @@ public class RtpSessionActivity extends XmppActivity
     private static final int REQUEST_ACCEPT_CONTENT = 0x1112;
     private static final int REQUEST_ADD_CONTENT = 0x1113;
     private WeakReference<JingleRtpConnection> rtpConnectionReference;
+    private int pendingPermissionRequest;
 
     private ActivityRtpSessionBinding binding;
     private PowerManager.WakeLock mProximityWakeLock;
@@ -308,7 +309,11 @@ public class RtpSessionActivity extends XmppActivity
     }
 
     private void rejectCall(View view) {
-        requireRtpConnection().rejectCall();
+        try {
+            requireRtpConnection().rejectCall();
+        } catch (final IllegalStateException e) {
+            Log.d(Config.LOGTAG, "reject of an ended call: " + e.getMessage());
+        }
         finish();
     }
 
@@ -485,10 +490,10 @@ public class RtpSessionActivity extends XmppActivity
     @Override
     protected void onBackendConnected() {
         final var intent = getIntent();
-        if (intent == null) {
-            return;
+        if (intent != null) {
+            initializeWithIntent(Event.ON_BACKEND_CONNECTED, intent);
         }
-        initializeWithIntent(Event.ON_BACKEND_CONNECTED, intent);
+        pendingPermissionRequest = 0;
     }
 
     private void initializeWithIntent(final Event event, @NonNull final Intent intent) {
@@ -569,16 +574,17 @@ public class RtpSessionActivity extends XmppActivity
     public void onRequestPermissionsResult(
             int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (grantResults.length == 0) {
+            return;
+        }
         final PermissionUtils.PermissionResult permissionResult =
                 PermissionUtils.removeOptionalRtpPermissions(permissions, grantResults);
         if (PermissionUtils.allGranted(permissionResult.grantResults())) {
-            if (requestCode == REQUEST_ACCEPT_CALL) {
-                acceptCall();
-            } else if (requestCode == REQUEST_ACCEPT_CONTENT) {
-                acceptContentAdd();
-            } else if (requestCode == REQUEST_ADD_CONTENT) {
-                switchToVideo();
+            if (xmppConnectionService == null) {
+                pendingPermissionRequest = requestCode;
+                return;
             }
+            runPermittedRequest(requestCode);
         } else {
             @StringRes int res;
             final String firstDenied =
@@ -595,6 +601,16 @@ public class RtpSessionActivity extends XmppActivity
             }
             Toast.makeText(this, getString(res, getString(R.string.app_name)), Toast.LENGTH_SHORT)
                     .show();
+        }
+    }
+
+    private void runPermittedRequest(final int requestCode) {
+        if (requestCode == REQUEST_ACCEPT_CALL) {
+            acceptCall();
+        } else if (requestCode == REQUEST_ACCEPT_CONTENT) {
+            acceptContentAdd();
+        } else if (requestCode == REQUEST_ADD_CONTENT) {
+            switchToVideo();
         }
     }
 
@@ -777,11 +793,16 @@ public class RtpSessionActivity extends XmppActivity
             putScreenInCallMode();
         }
         setWidth(currentState);
-        updateVideoViews(currentState);
+        updateVideoViews(currentState, requireRtpConnection());
         updateStateDisplay(currentState, media, contentAddition);
-        updateButtonConfiguration(currentState, media, contentAddition);
+        updateButtonConfiguration(currentState, media, contentAddition, requireRtpConnection());
         updateIncomingCallScreen(currentState);
         invalidateOptionsMenu();
+        if (pendingPermissionRequest != 0) {
+            final int requestCode = pendingPermissionRequest;
+            pendingPermissionRequest = 0;
+            runPermittedRequest(requestCode);
+        }
         return false;
     }
 
@@ -932,14 +953,15 @@ public class RtpSessionActivity extends XmppActivity
     }
 
     private void updateButtonConfiguration(final RtpEndUserState state) {
-        updateButtonConfiguration(state, Collections.emptySet(), null);
+        updateButtonConfiguration(state, Collections.emptySet(), null, null);
     }
 
     @SuppressLint("RestrictedApi")
     private void updateButtonConfiguration(
             final RtpEndUserState state,
             final Set<Media> media,
-            final ContentAddition contentAddition) {
+            final ContentAddition contentAddition,
+            final JingleRtpConnection rtpConnection) {
         if (state == RtpEndUserState.ENDING_CALL
                 || isPictureInPicture()
                 || this.buttonsHiddenAfterTimeout) {
@@ -1003,7 +1025,7 @@ public class RtpSessionActivity extends XmppActivity
             setVisibleAndShow(this.binding.endCall);
             this.binding.acceptCall.setVisibility(View.INVISIBLE);
         }
-        updateInCallButtonConfiguration(state, media);
+        updateInCallButtonConfiguration(state, media, rtpConnection);
     }
 
     private static void setVisibleAndShow(final FloatingActionButton button) {
@@ -1020,30 +1042,31 @@ public class RtpSessionActivity extends XmppActivity
     }
 
     private void updateInCallButtonConfiguration() {
+        final JingleRtpConnection rtpConnection = requireRtpConnection();
         updateInCallButtonConfiguration(
-                requireRtpConnection().getEndUserState(), requireRtpConnection().getMedia());
+                rtpConnection.getEndUserState(), rtpConnection.getMedia(), rtpConnection);
     }
 
     @SuppressLint("RestrictedApi")
     private void updateInCallButtonConfiguration(
-            final RtpEndUserState state, final Set<Media> media) {
+            final RtpEndUserState state,
+            final Set<Media> media,
+            final JingleRtpConnection rtpConnection) {
         final var showButtons = !isPictureInPicture() && !buttonsHiddenAfterTimeout;
         if (STATES_CONSIDERED_CONNECTED.contains(state) && showButtons) {
             Preconditions.checkArgument(!media.isEmpty(), "Media must not be empty");
             if (media.contains(Media.VIDEO)) {
-                final JingleRtpConnection rtpConnection = requireRtpConnection();
                 updateInCallButtonConfigurationVideo(
                         rtpConnection.isVideoEnabled(), rtpConnection.isCameraSwitchable());
             } else {
-                final CallIntegration callIntegration = requireRtpConnection().getCallIntegration();
+                final CallIntegration callIntegration = rtpConnection.getCallIntegration();
                 updateInCallButtonConfigurationSpeaker(
                         callIntegration.getSelectedAudioDevice(),
                         callIntegration.getAudioDevices().size());
                 this.binding.inCallActionFarRight.setVisibility(View.GONE);
             }
             if (media.contains(Media.AUDIO)) {
-                updateInCallButtonConfigurationMicrophone(
-                        requireRtpConnection().isMicrophoneEnabled());
+                updateInCallButtonConfigurationMicrophone(rtpConnection.isMicrophoneEnabled());
             } else {
                 this.binding.inCallActionLeft.setVisibility(View.GONE);
             }
@@ -1252,7 +1275,8 @@ public class RtpSessionActivity extends XmppActivity
         updateButtonConfiguration(
                 rtpConnection.getEndUserState(),
                 rtpConnection.getMedia(),
-                rtpConnection.getPendingContentAddition());
+                rtpConnection.getPendingContentAddition(),
+                rtpConnection);
     }
 
     private void resetVisibilityExecutorShowButtons() {
@@ -1260,7 +1284,8 @@ public class RtpSessionActivity extends XmppActivity
         showInCallButtons();
     }
 
-    private void updateVideoViews(final RtpEndUserState state) {
+    private void updateVideoViews(
+            final RtpEndUserState state, final JingleRtpConnection rtpConnection) {
         if (END_CARD.contains(state) || state == RtpEndUserState.ENDING_CALL) {
             binding.localVideo.setVisibility(View.GONE);
             binding.localVideo.release();
@@ -1303,7 +1328,7 @@ public class RtpSessionActivity extends XmppActivity
         if (localVideoTrack.isPresent() && !isPictureInPicture()) {
             ensureSurfaceViewRendererIsSetup(binding.localVideo);
             binding.localVideo.setZOrderMediaOverlay(true);
-            binding.localVideo.setMirror(requireRtpConnection().isFrontCamera());
+            binding.localVideo.setMirror(rtpConnection.isFrontCamera());
             addSink(localVideoTrack.get(), binding.localVideo);
         } else {
             binding.localVideo.setVisibility(View.GONE);
@@ -1324,7 +1349,7 @@ public class RtpSessionActivity extends XmppActivity
                 getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
                 binding.remoteVideoWrapper.setVisibility(View.GONE);
             }
-            if (isPictureInPicture() && !requireRtpConnection().isMicrophoneEnabled()) {
+            if (isPictureInPicture() && !rtpConnection.isMicrophoneEnabled()) {
                 binding.pipLocalMicOffIndicator.setVisibility(View.VISIBLE);
             } else {
                 binding.pipLocalMicOffIndicator.setVisibility(View.GONE);
@@ -1487,7 +1512,9 @@ public class RtpSessionActivity extends XmppActivity
             updateRtpSessionProposalState(account, with, state);
             return;
         }
-        if (emptyReference(this.rtpConnectionReference)) {
+        final WeakReference<JingleRtpConnection> reference = this.rtpConnectionReference;
+        final JingleRtpConnection rtpConnection = reference == null ? null : reference.get();
+        if (rtpConnection == null) {
             if (END_CARD.contains(state)) {
                 Log.d(Config.LOGTAG, "not reinitializing session");
                 return;
@@ -1495,11 +1522,11 @@ public class RtpSessionActivity extends XmppActivity
             reInitializeActivityWithRunningRtpSession(account, with, sessionId);
             return;
         }
-        final AbstractJingleConnection.Id id = requireRtpConnection().getId();
-        final Set<Media> media = getMedia();
+        final AbstractJingleConnection.Id id = rtpConnection.getId();
+        final Set<Media> media = rtpConnection.getMedia();
         lockOrientation(media);
-        final ContentAddition contentAddition = getPendingContentAddition();
-        final Contact contact = getWith();
+        final ContentAddition contentAddition = rtpConnection.getPendingContentAddition();
+        final Contact contact = id.account.getRoster().getContact(id.with);
         if (account == id.account && id.with.equals(with) && id.sessionId.equals(sessionId)) {
             if (state == RtpEndUserState.ENDED) {
                 finish();
@@ -1508,14 +1535,13 @@ public class RtpSessionActivity extends XmppActivity
             resetVisibilityToggleExecutor();
             runOnUiThread(() -> {
                 updateStateDisplay(state, media, contentAddition);
-                updateButtonConfiguration(state, media, contentAddition);
-                updateVideoViews(state);
+                updateButtonConfiguration(state, media, contentAddition, rtpConnection);
+                updateVideoViews(state, rtpConnection);
                 updateIncomingCallScreen(state, contact);
                 updateSupportWarning(state, contact);
                 invalidateOptionsMenu();
             });
             if (END_CARD.contains(state)) {
-                final JingleRtpConnection rtpConnection = requireRtpConnection();
                 resetIntent(account, with, state, rtpConnection.getMedia());
                 releaseVideoTracks(rtpConnection);
                 this.rtpConnectionReference = null;
@@ -1578,7 +1604,7 @@ public class RtpSessionActivity extends XmppActivity
         if (Jid.of(withExtra).asBareJid().equals(with)) {
             runOnUiThread(() -> {
                 updateStateDisplay(state);
-                updateButtonConfiguration(state, media, null);
+                updateButtonConfiguration(state, media, null, null);
                 updateIncomingCallScreen(state);
                 updateSupportWarning(state, account.getRoster().getContact(with));
                 invalidateOptionsMenu();

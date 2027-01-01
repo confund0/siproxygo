@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Cài đặt</string>
     <string name="action_accounts">Quản lý tài khoản</string>
-    <string name="action_account">Quản lý tài khoản</string>
     <string name="action_contact_details">Thông tin liên hệ</string>
     <string name="action_muc_details">Chi tiết cuộc trò chuyện nhóm</string>
     <string name="channel_details">Chi tiết kênh</string>
@@ -180,8 +179,6 @@
     <string name="could_not_destroy_channel">Không thể phá huỷ kênh</string>
     <string name="joining_conference">Đang tham gia cuộc trò chuyện nhóm…</string>
     <string name="leave">Rời khỏi</string>
-    <string name="contact_added_you">Liên hệ đã thêm bạn vào danh bạ</string>
-    <string name="add_back">Thêm họ vào</string>
     <string name="contact_has_read_up_to_this_point">%s đã đọc đến điểm này</string>
     <string name="contacts_have_read_up_to_this_point">%s đã đọc cho đến lúc này</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s +%2$d người khác đã đọc cho đến lúc này</string>
@@ -308,14 +305,6 @@
     <string name="location">Vị trí</string>
     <string name="title_undo_swipe_out_group_chat">Đã rời khỏi cuộc trò chuyện nhóm riêng tư</string>
     <string name="title_undo_swipe_out_channel">Đã rời khỏi kênh công khai</string>
-    <string name="pref_remove_trusted_certificates_title">Xoá các chứng nhận</string>
-    <string name="pref_remove_trusted_certificates_summary">Xoá thủ công các chứng nhận đã phê duyệt</string>
-    <string name="toast_no_trusted_certs">Không có chứng nhận được phê duyệt thủ công</string>
-    <string name="dialog_manage_certs_title">Xoá các chứng nhận</string>
-    <string name="dialog_manage_certs_positivebutton">Xoá lựa chọn</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="other">Đã xoá %d chứng nhận</item>
-    </plurals>
     <string name="pref_quick_action">Thao tác nhanh</string>
     <string name="choose_quick_action">Chọn thao tác nhanh</string>
     <string name="search_contacts">Tìm kiếm liên hệ</string>
@@ -405,7 +394,6 @@
     <string name="type_console">Bảng điều khiển</string>
     <string name="missing_internet_permission">Cho phép sử dụng Internet</string>
     <string name="me">Tôi</string>
-    <string name="contact_asks_for_presence_subscription">Liên hệ yêu cầu đăng ký sự có mặt</string>
     <string name="allow">Cho phép</string>
     <string name="no_permission_to_access_x">Không có quyền truy cập%s</string>
     <string name="remote_server_not_found">Không tìm thấy máy chủ trên mạng</string>
@@ -469,11 +457,6 @@
     <string name="copy_to_clipboard">Sao chép vào bộ nhớ tạm</string>
     <string name="message_copied_to_clipboard">Đã chép tin nhắn vào clipboard</string>
     <string name="message">Tin nhắn</string>
-    <string name="mtm_accept_cert">Chấp nhận chứng chỉ không xác định?</string>
-    <string name="mtm_trust_anchor">Chứng chỉ máy chủ này không được một người có quyền chứng chỉ đã biết ký.</string>
-    <string name="mtm_connect_anyway">Bạn có muốn vẫn kết nối không?</string>
-    <string name="mtm_cert_details">Chi tiết chứng chỉ:</string>
-    <string name="once">Một lần</string>
     <string name="qr_code_scanner_needs_access_to_camera">Trình quét mã QR cần quyền truy cập máy ảnh</string>
     <string name="pref_scroll_to_bottom">Cuộn xuống dưới cùng</string>
     <string name="pref_scroll_to_bottom_summary">Cuộn xuống sau khi gửi một tin nhắn</string>
@@ -550,7 +533,6 @@
     <string name="yes">Có</string>
     <string name="no">Không</string>
     <string name="too_many_attempts">Quá nhiều lần thử</string>
-    <string name="reject_request">Từ chối yêu cầu</string>
     <string name="install_orbot">Cài đặt Orbot</string>
     <string name="start_orbot">Khởi động Orbot</string>
     <string name="no_market_app_installed">Không có ứng dụng chợ nào được cài đặt.</string>

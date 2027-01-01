@@ -106,7 +106,11 @@ public class ChannelFilter {
     }
 
     public static List<Room> apply(
-            final List<Room> rooms, final Set<Script> scripts, final Set<String> domains) {
+            final List<Room> rooms,
+            final Set<Script> scripts,
+            final Set<String> domains,
+            final int minUsers,
+            final int maxUsers) {
         final List<Room> result = new ArrayList<>();
         for (final Room room : rooms) {
             if (!scripts.isEmpty() && !scripts.containsAll(scriptsOf(room.getName()))) {
@@ -114,6 +118,14 @@ public class ChannelFilter {
             }
             if (!onServer(room.address, domains)) {
                 continue;
+            }
+            if (room.numberOfUsers >= 0) {
+                if (minUsers > 0 && room.numberOfUsers < minUsers) {
+                    continue;
+                }
+                if (maxUsers > 0 && room.numberOfUsers > maxUsers) {
+                    continue;
+                }
             }
             result.add(room);
         }

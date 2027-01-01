@@ -98,8 +98,6 @@
     <string name="save_as_bookmark">שמור בתור סימנייה</string>
     <string name="delete_bookmark">מחק סימנייה</string>
     <string name="leave">עזוב</string>
-    <string name="contact_added_you">איש קשר הוסיף אותך אל רשימת קשר</string>
-    <string name="add_back">הוסף בחזרה</string>
     <string name="contact_has_read_up_to_this_point">%s קרא עד לנקודה זו</string>
     <string name="publish">פרסם</string>
     <string name="publishing">מעלה…</string>
@@ -168,17 +166,6 @@
     <string name="pref_chat_states">התראות הקלדה</string>
     <string name="show_location">הראה מיקום</string>
     <string name="location">מיקום</string>
-    <string name="pref_remove_trusted_certificates_title">מחק חתימות דיגטליות</string>
-    <string name="pref_remove_trusted_certificates_summary">מחק חתימות דיגטליות שאומתו באופן ידני</string>
-    <string name="toast_no_trusted_certs">אין חתימות דיגטליות שאושרו ידנית</string>
-    <string name="dialog_manage_certs_title">מחק חתימות דיגטליות</string>
-    <string name="dialog_manage_certs_positivebutton">מחק פריטים שנבחרו</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d חתימה נמחקה</item>
-        <item quantity="two">%d חתימות נמחקו</item>
-        <item quantity="many">%d חתימות נמחקו</item>
-        <item quantity="other">%d חתימות נמחקו</item>
-    </plurals>
     <string name="pref_quick_action">פעולה מהירה</string>
     <string name="choose_quick_action">בחר פעולה מהירה</string>
     <string name="send_private_message">שלח הודעה פרטית</string>
@@ -202,7 +189,6 @@
     <string name="presence_online">מקוון</string>
     <string name="message_copied_to_clipboard">ההודעה הועתקה</string>
     <string name="title_activity_show_location">הראה מיקום</string>
-    <string name="action_account">נהל חשבון</string>
     <string name="action_muc_details">פרטי צ\'אט קבוצתי</string>
     <string name="channel_details">פרטי הערוץ</string>
     <string name="crash_report_title">%1$s קרס</string>

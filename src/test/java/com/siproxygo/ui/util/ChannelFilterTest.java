@@ -58,14 +58,16 @@ public class ChannelFilterTest {
     public void apply_mixedTitle_needsEveryScriptTicked() {
         final Room room = new Room("room@yax.im", "中文 chat room", null, null, null);
         assertTrue(
-                ChannelFilter.apply(List.of(room), EnumSet.of(Script.LATIN), ImmutableSet.of())
+                ChannelFilter.apply(List.of(room), EnumSet.of(Script.LATIN), ImmutableSet.of(), 0, 0)
                         .isEmpty());
         assertEquals(
                 1,
                 ChannelFilter.apply(
                                 List.of(room),
                                 EnumSet.of(Script.LATIN, Script.CHINESE),
-                                ImmutableSet.of())
+                                ImmutableSet.of(),
+                                0,
+                                0)
                         .size());
     }
 
@@ -89,7 +91,51 @@ public class ChannelFilterTest {
     public void apply_emptySets_returnsAll() {
         final Room room = new Room("room@yax.im", "中文", null, null, null);
         final List<Room> result =
-                ChannelFilter.apply(List.of(room), ImmutableSet.of(), ImmutableSet.of());
+                ChannelFilter.apply(List.of(room), ImmutableSet.of(), ImmutableSet.of(), 0, 0);
         assertEquals(1, result.size());
+    }
+
+    @Test
+    public void apply_rangeFromOnly_dropsBelow() {
+        final Room below = new Room("below@yax.im", "below", null, null, 5);
+        final Room above = new Room("above@yax.im", "above", null, null, 50);
+        final List<Room> result =
+                ChannelFilter.apply(
+                        List.of(below, above), ImmutableSet.of(), ImmutableSet.of(), 10, 0);
+        assertEquals(List.of(above), result);
+    }
+
+    @Test
+    public void apply_rangeToOnly_dropsAbove() {
+        final Room below = new Room("below@yax.im", "below", null, null, 5);
+        final Room above = new Room("above@yax.im", "above", null, null, 50);
+        final List<Room> result =
+                ChannelFilter.apply(
+                        List.of(below, above), ImmutableSet.of(), ImmutableSet.of(), 0, 10);
+        assertEquals(List.of(below), result);
+    }
+
+    @Test
+    public void apply_rangeBoth_keepsInside() {
+        final Room below = new Room("below@yax.im", "below", null, null, 5);
+        final Room inside = new Room("inside@yax.im", "inside", null, null, 20);
+        final Room above = new Room("above@yax.im", "above", null, null, 50);
+        final List<Room> result =
+                ChannelFilter.apply(
+                        List.of(below, inside, above),
+                        ImmutableSet.of(),
+                        ImmutableSet.of(),
+                        10,
+                        30);
+        assertEquals(List.of(inside), result);
+    }
+
+    @Test
+    public void apply_rangeUnknownCount_stillKept() {
+        final Room unknown = new Room("unknown@yax.im", "unknown", null, null, null);
+        final List<Room> result =
+                ChannelFilter.apply(
+                        List.of(unknown), ImmutableSet.of(), ImmutableSet.of(), 10, 30);
+        assertEquals(List.of(unknown), result);
     }
 }

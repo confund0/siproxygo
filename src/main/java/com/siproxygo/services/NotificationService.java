@@ -58,10 +58,13 @@ import com.siproxygo.entities.Contact;
 import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.Conversational;
 import com.siproxygo.entities.Message;
+import com.siproxygo.entities.RoomInvite;
 import com.siproxygo.persistance.FileBackend;
 import com.siproxygo.ui.AccountActivity;
 import com.siproxygo.ui.ConversationsActivity;
+import com.siproxygo.ui.InvitesActivity;
 import com.siproxygo.ui.RtpSessionActivity;
+import com.siproxygo.ui.adapter.InviteAdapter;
 import com.siproxygo.utils.AccountUtils;
 import com.siproxygo.utils.Compatibility;
 import com.siproxygo.utils.GeoHelper;
@@ -108,6 +111,7 @@ public class NotificationService {
     private static final int DELIVERY_FAILED_NOTIFICATION_ID = NOTIFICATION_ID_MULTIPLIER * 14;
     public static final int ONGOING_VIDEO_TRANSCODING_NOTIFICATION_ID =
             NOTIFICATION_ID_MULTIPLIER * 14;
+    private static final int INVITE_NOTIFICATION_ID = NOTIFICATION_ID_MULTIPLIER * 16;
     private final XmppConnectionService mXmppConnectionService;
     private final LinkedHashMap<String, ArrayList<Message>> notifications = new LinkedHashMap<>();
     private final HashMap<Conversation, AtomicInteger> mBacklogMessageCounter = new HashMap<>();
@@ -264,6 +268,130 @@ public class NotificationService {
                         .build());
         deliveryFailedChannel.setGroup("chats");
         notificationManager.createNotificationChannel(deliveryFailedChannel);
+
+        final NotificationChannel invitesChannel =
+                new NotificationChannel(
+                        "invites",
+                        c.getString(R.string.invites),
+                        NotificationManager.IMPORTANCE_DEFAULT);
+        invitesChannel.setShowBadge(true);
+        invitesChannel.setGroup("chats");
+        notificationManager.createNotificationChannel(invitesChannel);
+    }
+
+    public void notifyInvite(final RoomInvite invite) {
+        final boolean contact = RoomInvite.KIND_CONTACT.equals(invite.getKind());
+        String text =
+                contact
+                        ? invite.getInviter().asBareJid().toString()
+                        : InviteAdapter.fromLine(mXmppConnectionService, invite);
+        if (!Strings.isNullOrEmpty(invite.getReason())) {
+            text = text + ": " + invite.getReason();
+        }
+        final Builder builder = new NotificationCompat.Builder(mXmppConnectionService, "invites");
+        builder.setContentTitle(
+                contact
+                        ? mXmppConnectionService.getString(R.string.contact_request_title)
+                        : mXmppConnectionService.getString(
+                                R.string.invite_notification_title, invite.getRoom().toString()));
+        builder.setContentText(text);
+        builder.setLargeIcon(
+                drawableToBitmap(contact ? R.drawable.ic_person_24dp : R.drawable.ic_group_24dp));
+        final Account account = mXmppConnectionService.findAccountByUuid(invite.getAccount());
+        if (account != null && mXmppConnectionService.getAccounts().size() > 1) {
+            builder.setSubText(account.getJid().asBareJid().toString());
+        }
+        builder.setSmallIcon(R.drawable.ic_app_icon_notification);
+        builder.setAutoCancel(true);
+        builder.setContentIntent(createInviteContentIntent());
+        if (contact) {
+            builder.addAction(
+                    new NotificationCompat.Action.Builder(
+                                    R.drawable.ic_close_24dp,
+                                    mXmppConnectionService.getString(R.string.deny),
+                                    createInviteActionIntent(
+                                            XmppConnectionService.ACTION_DENY_INVITE, invite, 33))
+                            .build());
+            builder.addAction(
+                    new NotificationCompat.Action.Builder(
+                                    R.drawable.ic_do_not_disturb_on_24dp,
+                                    mXmppConnectionService.getString(R.string.block),
+                                    createInviteActionIntent(
+                                            XmppConnectionService.ACTION_BLOCK_INVITE, invite, 32))
+                            .build());
+            builder.addAction(
+                    new NotificationCompat.Action.Builder(
+                                    R.drawable.ic_check_24dp,
+                                    mXmppConnectionService.getString(R.string.allow),
+                                    createInviteActionIntent(
+                                            XmppConnectionService.ACTION_ALLOW_INVITE, invite, 34))
+                            .build());
+        } else {
+            builder.addAction(
+                    new NotificationCompat.Action.Builder(
+                                    R.drawable.ic_check_24dp,
+                                    mXmppConnectionService.getString(R.string.join),
+                                    createInviteActionIntent(
+                                            XmppConnectionService.ACTION_JOIN_INVITE, invite, 30))
+                            .build());
+            builder.addAction(
+                    new NotificationCompat.Action.Builder(
+                                    R.drawable.ic_close_24dp,
+                                    mXmppConnectionService.getString(R.string.reject),
+                                    createInviteActionIntent(
+                                            XmppConnectionService.ACTION_REJECT_INVITE, invite, 31))
+                            .build());
+            builder.addAction(
+                    new NotificationCompat.Action.Builder(
+                                    R.drawable.ic_do_not_disturb_on_24dp,
+                                    mXmppConnectionService.getString(R.string.block),
+                                    createInviteActionIntent(
+                                            XmppConnectionService.ACTION_BLOCK_INVITE, invite, 32))
+                            .build());
+        }
+        notify("invite", generateRequestCode(invite.getUuid(), 0) + INVITE_NOTIFICATION_ID, builder.build());
+    }
+
+    private android.graphics.Bitmap drawableToBitmap(final int resId) {
+        final android.graphics.drawable.Drawable drawable =
+                androidx.core.content.ContextCompat.getDrawable(mXmppConnectionService, resId);
+        final int size = AvatarService.getSystemUiAvatarSize(mXmppConnectionService);
+        final android.graphics.Bitmap bitmap =
+                android.graphics.Bitmap.createBitmap(
+                        size, size, android.graphics.Bitmap.Config.ARGB_8888);
+        final android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
+        drawable.mutate().setTint(0xFF757575);
+        drawable.setBounds(0, 0, size, size);
+        drawable.draw(canvas);
+        return bitmap;
+    }
+
+    public void cancelInvite(final RoomInvite invite) {
+        cancel("invite", generateRequestCode(invite.getUuid(), 0) + INVITE_NOTIFICATION_ID);
+    }
+
+    private PendingIntent createInviteContentIntent() {
+        final Intent intent = new Intent(mXmppConnectionService, InvitesActivity.class);
+        return PendingIntent.getActivity(
+                mXmppConnectionService,
+                0,
+                intent,
+                s()
+                        ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
+                        : PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
+    private PendingIntent createInviteActionIntent(
+            final String action, final RoomInvite invite, final int actionId) {
+        final Intent intent = new Intent(mXmppConnectionService, XmppConnectionService.class);
+        intent.setAction(action);
+        intent.putExtra("account", invite.getAccount());
+        intent.putExtra("invite", invite.getUuid());
+        return PendingIntent.getService(
+                mXmppConnectionService,
+                generateRequestCode(invite.getUuid(), actionId),
+                intent,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.R)

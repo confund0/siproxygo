@@ -113,6 +113,26 @@ public class ChannelDiscoveryTest {
     }
 
     @Test
+    public void localSearchAsksInfoOfTheFirst100RoomsOnly() throws Exception {
+        final Rig rig = new Rig("alice@example.org/SiproxyGo.abcd");
+        rig.online();
+        final int from = rig.glue().calls.size();
+        rig.service.discoverChannels(
+                "", ChannelDiscoveryService.Method.LOCAL, Set.of(), rooms -> {});
+        rig.drain();
+        result(rig, from, "RoomServices", "[\"conference.example.org\"]");
+        final StringBuilder items = new StringBuilder("[");
+        for (int i = 0; i < 150; i++) {
+            items.append(i == 0 ? "" : ",").append("{\"jid\":\"r").append(i);
+            items.append("@conference.example.org\"}");
+        }
+        result(rig, from + 1, "DiscoItems", items.append("]").toString());
+        final List<String> calls = rig.callsAfter(from + 2);
+        assertEquals(100, calls.size());
+        assertEquals("discoInfo r99@conference.example.org ", calls.get(99));
+    }
+
+    @Test
     public void firstSearchGivesOnlyMatchingRooms() throws Exception {
         final Rig rig = new Rig("alice@example.org/SiproxyGo.abcd");
         rig.online();
@@ -180,7 +200,7 @@ public class ChannelDiscoveryTest {
         final Room alpha = found.rooms.get(0);
         assertEquals(Jid.of("alpha@muc.example.com"), alpha.getRoom());
         assertEquals("Alpha", alpha.getName());
-        assertEquals(0, alpha.numberOfUsers);
+        assertEquals(-1, alpha.numberOfUsers);
         assertTrue(alpha.membersOnly);
         final Room zed = found.rooms.get(1);
         assertEquals(Jid.of("zed@conference.example.net"), zed.getRoom());

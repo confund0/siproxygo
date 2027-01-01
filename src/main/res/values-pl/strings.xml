@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Ustawienia</string>
     <string name="action_accounts">Zarządzaj kontami</string>
-    <string name="action_account">Zarządzaj kontem</string>
     <string name="action_contact_details">Szczegóły kontaktu</string>
     <string name="action_muc_details">Szczegóły konferencji</string>
     <string name="channel_details">Szczegóły kanału</string>
@@ -184,8 +183,6 @@
     <string name="could_not_destroy_channel">Nie można usunąć kanału</string>
     <string name="joining_conference">Dołączanie do konferencji…</string>
     <string name="leave">Opuść pokój</string>
-    <string name="contact_added_you">Kontakt dodał ciebie do swojej listy kontaktów</string>
-    <string name="add_back">Również dodaj</string>
     <string name="contact_has_read_up_to_this_point">%s przeczytał do tego miejsca</string>
     <string name="contacts_have_read_up_to_this_point">%s przeczytali do tego miejsca</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s i %2$d osób przeczytało do tego miejsca</string>
@@ -314,17 +311,6 @@
     <string name="location">Lokalizacja</string>
     <string name="title_undo_swipe_out_group_chat">Opuszczono prywatną rozmowę grupową</string>
     <string name="title_undo_swipe_out_channel">Opuszczono publiczny kanał</string>
-    <string name="pref_remove_trusted_certificates_title">Usuń certyfikaty</string>
-    <string name="pref_remove_trusted_certificates_summary">Wybierz zaufane certyfikaty do usunięcia</string>
-    <string name="toast_no_trusted_certs">Brak ręcznie zaufanych certyfikatów</string>
-    <string name="dialog_manage_certs_title">Usuń certyfikaty</string>
-    <string name="dialog_manage_certs_positivebutton">Usuń zaznaczone</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">Usunięto %d certyfikat</item>
-        <item quantity="few">Usunięto %d certyfikaty</item>
-        <item quantity="many">Usunięto %d certyfikatów</item>
-        <item quantity="other">Usunięto %d certyfikatów</item>
-    </plurals>
     <string name="pref_quick_action">Szybka akcja</string>
     <string name="choose_quick_action">Wybierz szybką akcję</string>
     <string name="search_contacts">Przeszukuj kontakty</string>
@@ -413,7 +399,6 @@
     <string name="type_console">Konsola</string>
     <string name="missing_internet_permission">Wymagane uprawnienie do dostępu do Internetu</string>
     <string name="me">Ja</string>
-    <string name="contact_asks_for_presence_subscription">Kontakt prosi o udostępnienie statusu</string>
     <string name="allow">Pozwól</string>
     <string name="no_permission_to_access_x">Brak uprawnienia do dostępu do %s</string>
     <string name="remote_server_not_found">Nie znaleziono serwera</string>
@@ -497,11 +482,6 @@
     <string name="copy_to_clipboard">Skopiuj</string>
     <string name="message_copied_to_clipboard">Wiadomość skopiowana do schowka</string>
     <string name="message">Wiadomość</string>
-    <string name="mtm_accept_cert">Zaakceptować nieznany certyfikat?</string>
-    <string name="mtm_trust_anchor">Certyfikat serwera nie jest podpisany przez znany Urząd Certyfikacji.</string>
-    <string name="mtm_connect_anyway">Czy chcesz kontynuować połączenie?</string>
-    <string name="mtm_cert_details">Szczegóły certyfikatu:</string>
-    <string name="once">Tylko raz</string>
     <string name="qr_code_scanner_needs_access_to_camera">Skaner kodów QR potrzebuje dostępu do aparatu</string>
     <string name="pref_scroll_to_bottom">Przesuń na dół</string>
     <string name="pref_scroll_to_bottom_summary">Przesuń na dół po wysłaniu wiadomości</string>
@@ -578,7 +558,6 @@
     <string name="yes">Tak</string>
     <string name="no">Nie</string>
     <string name="too_many_attempts">Za dużo prób</string>
-    <string name="reject_request">Odrzuć żądanie</string>
     <string name="install_orbot">Zainstaluj Orbot</string>
     <string name="start_orbot">Uruchom Orbot</string>
     <string name="no_market_app_installed">Aplikacja marketu niezainstalowana.</string>
@@ -747,14 +726,9 @@
     <string name="pref_allow_screenshots">Pozwól na zrzuty ekranu</string>
     <string name="pref_allow_screenshots_summary">Pokazuj zawartość aplikacji w Ostatnio Używanych i pozwalaj na robienie zrzutów ekranu</string>
     <string name="pref_category_e2ee">Szyfrowanie od końca do końca</string>
-    <string name="pref_title_trust_system_ca_store">Urzędy certyfikacji</string>
-    <string name="pref_title_trust_system_ca_store_summary">Ufaj systemowym certyfikatom CA</string>
-    <string name="pref_category_server_connection">Połączenie z serwerem</string>
     <string name="pref_category_operating_system">System operacyjny</string>
     <string name="pref_privacy_summary">Powiadomienia o pisaniu, ostatnia aktywność, przekaźniki P2P</string>
     <string name="appearance">Wygląd</string>
-    <string name="detect_mim">Wymagaj przywiązania kanału</string>
-    <string name="detect_mim_summary">Przywiązanie kanału może wykryć niektóre ataki machine­‐in­‐the­‐middle</string>
     <string name="pref_keyboard_options">Klawiatura</string>
     <string name="pref_category_engagement_notifications">Powiadomienia o aktywności</string>
     <string name="pref_category_application">Aplikacja</string>
@@ -832,8 +806,6 @@
         <item quantity="many">%1$d uczestników</item>
         <item quantity="other">%1$d uczestników</item>
     </plurals>
-    <string name="require_tls_v1_3">Wymaganie protokołu Transport Layer Security (TLS) w wersji 1.3 dla wszystkich połączeń</string>
-    <string name="strong_transport_security">Silne zabezpieczenie transportu</string>
     <string name="empty_conversations_list_hint">Po rozpoczęciu nowej rozmowy zobaczysz ją tutaj</string>
     <string name="account_status_tls_error_protocol">Niskie bezpieczeństwo transportu (brak TLS 1.3)</string>
     <string name="account_status_tls_error_untrusted">Niezaufany certyfikat</string>

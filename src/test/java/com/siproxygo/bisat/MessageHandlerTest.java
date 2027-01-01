@@ -32,6 +32,7 @@ public class MessageHandlerTest {
     private static final Jid BOB = Jid.of("bob@example.org");
 
     private Rig rig;
+    private XmppConnectionService.OnConversationUpdate conversationListener;
 
     @Before
     public void setUp() throws Exception {
@@ -104,8 +105,8 @@ public class MessageHandlerTest {
     @Test
     public void messageFiresConversationUi() throws Exception {
         final int[] fired = new int[1];
-        final XmppConnectionService.OnConversationUpdate listener = () -> fired[0]++;
-        rig.service.setOnConversationListChangedListener(listener);
+        conversationListener = () -> fired[0]++;
+        rig.service.setOnConversationListChangedListener(conversationListener);
         rig.emit("message", message("m1", "s1", "hi"));
         assertTrue(fired[0] > 0);
     }

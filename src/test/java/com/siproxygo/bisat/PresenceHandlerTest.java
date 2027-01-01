@@ -31,6 +31,7 @@ public class PresenceHandlerTest {
     private static final Jid BOB = Jid.of("bob@example.org");
 
     private Rig rig;
+    private XmppConnectionService.OnRosterUpdate rosterListener;
 
     @Before
     public void setUp() throws Exception {
@@ -107,19 +108,10 @@ public class PresenceHandlerTest {
     }
 
     @Test
-    public void subscriptionRequestMarksContactAndOpensConversation() throws Exception {
-        rig.emit("subscriptionRequest", "{\"from\":\"bob@example.org\",\"status\":\"hi, it's Bob\"}");
-        assertTrue(bob().getOption(Contact.Options.PENDING_SUBSCRIPTION_REQUEST));
-        final var conversation = rig.service.find(rig.account, BOB);
-        assertEquals(1, conversation.countMessages());
-        assertEquals("hi, it's Bob", conversation.getLatestMessage().getBody());
-    }
-
-    @Test
     public void subscriptionRequestFiresRosterUi() throws Exception {
         final int[] fired = new int[1];
-        final XmppConnectionService.OnRosterUpdate listener = () -> fired[0]++;
-        rig.service.setOnRosterUpdateListener(listener);
+        rosterListener = () -> fired[0]++;
+        rig.service.setOnRosterUpdateListener(rosterListener);
         rig.emit("subscriptionRequest", "{\"from\":\"bob@example.org\",\"status\":\"\"}");
         assertEquals(1, fired[0]);
     }
@@ -238,15 +230,15 @@ public class PresenceHandlerTest {
     @Test
     public void backgroundSendsIdleAndForegroundEndsIt() throws Exception {
         broadcastLastActivity();
-        final XmppConnectionService.OnRosterUpdate listener = () -> {};
-        rig.service.setOnRosterUpdateListener(listener);
+        rosterListener = () -> {};
+        rig.service.setOnRosterUpdateListener(rosterListener);
         rig.drain();
         final int from = rig.glue().calls.size();
         final long before = System.currentTimeMillis();
-        rig.service.removeOnRosterUpdateListener(listener);
+        rig.service.removeOnRosterUpdateListener(rosterListener);
         rig.drain();
         final long since = rig.service.getLastActivity();
-        rig.service.setOnRosterUpdateListener(listener);
+        rig.service.setOnRosterUpdateListener(rosterListener);
         rig.drain();
         assertTrue(since >= before);
         assertEquals(List.of("setIdleSince " + since, "setIdleSince 0"), rig.callsAfter(from));
@@ -260,12 +252,12 @@ public class PresenceHandlerTest {
         rig.online(other);
         final FakeGoGlue aliceGlue = rig.glues.get(0);
         final FakeGoGlue carolGlue = rig.glue();
-        final XmppConnectionService.OnRosterUpdate listener = () -> {};
-        rig.service.setOnRosterUpdateListener(listener);
+        rosterListener = () -> {};
+        rig.service.setOnRosterUpdateListener(rosterListener);
         rig.drain();
         final int fromAlice = aliceGlue.calls.size();
         final int fromCarol = carolGlue.calls.size();
-        rig.service.removeOnRosterUpdateListener(listener);
+        rig.service.removeOnRosterUpdateListener(rosterListener);
         rig.drain();
         rig.drain(other.getXmppConnection());
         assertTrue(hasIdleCall(rig.callsAfterFor(aliceGlue, fromAlice)));

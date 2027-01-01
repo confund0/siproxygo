@@ -124,8 +124,6 @@
     <string name="delete_bookmark">Slett bokmerke</string>
     <string name="joining_conference">Tar del i gruppesludring…</string>
     <string name="leave">Forlat</string>
-    <string name="contact_added_you">Kontakt la deg til i sin liste</string>
-    <string name="add_back">Gjengjeld tjenesten</string>
     <string name="contact_has_read_up_to_this_point">%s har lest hit</string>
     <string name="contacts_have_read_up_to_this_point">%s har lest hit</string>
     <string name="publish">Publiser</string>
@@ -218,15 +216,6 @@
     <string name="pref_chat_states_summary">Lar dine kontakter få nyss om at du skriver til dem</string>
     <string name="show_location">Vis plasseringsdata</string>
     <string name="location">Plasseringsdata</string>
-    <string name="pref_remove_trusted_certificates_title">Fjern sertifikater</string>
-    <string name="pref_remove_trusted_certificates_summary">Slett sertifikater som er godkjent manuelt</string>
-    <string name="toast_no_trusted_certs">Ingen manuelt godkjente sertifikater</string>
-    <string name="dialog_manage_certs_title">Fjern sertifikater</string>
-    <string name="dialog_manage_certs_positivebutton">Slett innhold i merket område</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d sertifikat slettet</item>
-        <item quantity="other">%d sertifikater slettet</item>
-    </plurals>
     <string name="pref_quick_action">Hurtighandling</string>
     <string name="choose_quick_action">Velg hurtighendelse</string>
     <string name="send_private_message">Send privat melding</string>
@@ -286,7 +275,6 @@
     <string name="type_web">Nettleser</string>
     <string name="type_console">Konsoll</string>
     <string name="me">Meg</string>
-    <string name="contact_asks_for_presence_subscription">Kontakt ber om tilstedeværelsesabonnement</string>
     <string name="allow">Tillat</string>
     <string name="no_permission_to_access_x">Ingen tilgang til %s</string>
     <string name="remote_server_not_found">Fjerntjener ble ikke funnet</string>
@@ -325,7 +313,6 @@
     <string name="create_dialog_group_chat_name">Gruppesludringsnavn</string>
     <string name="rtp_state_declined_or_busy">Opptatt</string>
     <string name="action_archive_chat">Lagre samtalen</string>
-    <string name="action_account">Håndter bruker</string>
     <string name="channel_details">Informasjon om kanalen</string>
     <string name="title_activity_share_with">Del med…</string>
     <string name="title_activity_choose_contacts">Velg kontakter</string>

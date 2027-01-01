@@ -378,6 +378,9 @@ public class RoomCallsTest {
                 MucOptions.Error.MEMBERS_ONLY,
                 RoomHandler.joinError(stanza("registration-required")));
         assertEquals(MucOptions.Error.BANNED, RoomHandler.joinError(stanza("forbidden")));
+        assertEquals(
+                MucOptions.Error.SERVER_NOT_FOUND,
+                RoomHandler.joinError(stanza("remote-server-not-found")));
         assertEquals(MucOptions.Error.UNKNOWN, RoomHandler.joinError(stanza("item-not-found")));
     }
 

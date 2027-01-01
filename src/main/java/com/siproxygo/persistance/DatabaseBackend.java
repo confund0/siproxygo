@@ -26,6 +26,7 @@ import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.IndividualMessage;
 import com.siproxygo.entities.Message;
 import com.siproxygo.entities.PresenceTemplate;
+import com.siproxygo.entities.RoomInvite;
 import com.siproxygo.services.ShortcutService;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.utils.CryptoHelper;
@@ -64,7 +65,7 @@ import org.jxmpp.stringprep.XmppStringprepException;
 public class DatabaseBackend extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "history";
-    private static final int DATABASE_VERSION = 56;
+    private static final int DATABASE_VERSION = 58;
 
     private static boolean requiresMessageIndexRebuild = false;
     private static DatabaseBackend instance = null;
@@ -128,6 +129,41 @@ public class DatabaseBackend extends SQLiteOpenHelper {
                     + ","
                     + PresenceTemplate.STATUS
                     + ") ON CONFLICT REPLACE);";
+
+    private static final String CREATE_INVITES_STATEMENT =
+            "CREATE TABLE "
+                    + RoomInvite.TABLENAME
+                    + "("
+                    + RoomInvite.UUID
+                    + " TEXT PRIMARY KEY, "
+                    + RoomInvite.KIND
+                    + " TEXT NOT NULL DEFAULT '"
+                    + RoomInvite.KIND_ROOM
+                    + "', "
+                    + RoomInvite.ACCOUNT
+                    + " TEXT, "
+                    + RoomInvite.ROOM
+                    + " TEXT, "
+                    + RoomInvite.INVITER
+                    + " TEXT, "
+                    + RoomInvite.REASON
+                    + " TEXT, "
+                    + RoomInvite.PASSWORD
+                    + " TEXT, "
+                    + RoomInvite.DIRECT
+                    + " NUMBER, "
+                    + RoomInvite.RECEIVED
+                    + " NUMBER, "
+                    + RoomInvite.STATE
+                    + " TEXT, "
+                    + RoomInvite.CHANGED
+                    + " NUMBER, FOREIGN KEY("
+                    + RoomInvite.ACCOUNT
+                    + ") REFERENCES "
+                    + Account.TABLENAME
+                    + "("
+                    + Account.UUID
+                    + ") ON DELETE CASCADE);";
 
     private static final String CREATE_CAPS_CACHE_TABLE =
             "CREATE TABLE caps_cache (caps TEXT, caps2 TEXT, disco_info TEXT, UNIQUE (caps), UNIQUE"
@@ -365,6 +401,7 @@ public class DatabaseBackend extends SQLiteOpenHelper {
         db.execSQL(CREATE_CAPS_CACHE_TABLE);
         db.execSQL(CREATE_CAPS_CACHE_INDEX_CAPS);
         db.execSQL(CREATE_CAPS_CACHE_INDEX_CAPS2);
+        db.execSQL(CREATE_INVITES_STATEMENT);
     }
 
     @Override
@@ -827,6 +864,19 @@ public class DatabaseBackend extends SQLiteOpenHelper {
                                 + " NUMBER DEFAULT 0");
             }
         }
+        if (oldVersion < 57 && newVersion >= 57) {
+            db.execSQL(CREATE_INVITES_STATEMENT);
+        }
+        if (oldVersion == 57 && newVersion >= 58) {
+            db.execSQL(
+                    "ALTER TABLE "
+                            + RoomInvite.TABLENAME
+                            + " ADD COLUMN "
+                            + RoomInvite.KIND
+                            + " TEXT NOT NULL DEFAULT '"
+                            + RoomInvite.KIND_ROOM
+                            + "'");
+        }
     }
 
     private void canonicalizeJids(SQLiteDatabase db) {
@@ -999,6 +1049,111 @@ public class DatabaseBackend extends SQLiteOpenHelper {
         return templates;
     }
 
+    public void insertInvite(final RoomInvite invite) {
+        getWritableDatabase().insert(RoomInvite.TABLENAME, null, invite.getContentValues());
+    }
+
+    public void updateInvite(final RoomInvite invite) {
+        final String[] args = {invite.getUuid()};
+        getWritableDatabase()
+                .update(
+                        RoomInvite.TABLENAME,
+                        invite.getContentValues(),
+                        RoomInvite.UUID + "=?",
+                        args);
+    }
+
+    public List<RoomInvite> getInvites(final Account account) {
+        final List<RoomInvite> invites = new ArrayList<>();
+        final String[] args = {account.getUuid()};
+        try (final Cursor cursor =
+                getReadableDatabase()
+                        .query(
+                                RoomInvite.TABLENAME,
+                                null,
+                                RoomInvite.ACCOUNT + "=?",
+                                args,
+                                null,
+                                null,
+                                RoomInvite.RECEIVED + " desc")) {
+            while (cursor.moveToNext()) {
+                invites.add(RoomInvite.fromCursor(cursor));
+            }
+        }
+        return invites;
+    }
+
+    public RoomInvite findInvite(final String uuid) {
+        final String[] args = {uuid};
+        try (final Cursor cursor =
+                getReadableDatabase()
+                        .query(
+                                RoomInvite.TABLENAME,
+                                null,
+                                RoomInvite.UUID + "=?",
+                                args,
+                                null,
+                                null,
+                                null)) {
+            return cursor.moveToFirst() ? RoomInvite.fromCursor(cursor) : null;
+        }
+    }
+
+    public RoomInvite findOpenInvite(final Account account, final Jid room, final Jid inviter) {
+        final String[] args = {account.getUuid(), room.toString(), RoomInvite.STATE_OPEN};
+        try (final Cursor cursor =
+                getReadableDatabase()
+                        .query(
+                                RoomInvite.TABLENAME,
+                                null,
+                                RoomInvite.ACCOUNT
+                                        + "=? and "
+                                        + RoomInvite.ROOM
+                                        + "=? and "
+                                        + RoomInvite.STATE
+                                        + "=?",
+                                args,
+                                null,
+                                null,
+                                null)) {
+            while (cursor.moveToNext()) {
+                final RoomInvite invite = RoomInvite.fromCursor(cursor);
+                if (invite.getInviter().asBareJid().equals(inviter.asBareJid())) {
+                    return invite;
+                }
+            }
+            return null;
+        }
+    }
+
+    public RoomInvite findOpenContactInvite(final Account account, final Jid from) {
+        final String[] args = {
+            account.getUuid(),
+            RoomInvite.KIND_CONTACT,
+            RoomInvite.STATE_OPEN,
+            from.asBareJid().toString()
+        };
+        try (final Cursor cursor =
+                getReadableDatabase()
+                        .query(
+                                RoomInvite.TABLENAME,
+                                null,
+                                RoomInvite.ACCOUNT
+                                        + "=? and "
+                                        + RoomInvite.KIND
+                                        + "=? and "
+                                        + RoomInvite.STATE
+                                        + "=? and "
+                                        + RoomInvite.INVITER
+                                        + "=?",
+                                args,
+                                null,
+                                null,
+                                null)) {
+            return cursor.moveToFirst() ? RoomInvite.fromCursor(cursor) : null;
+        }
+    }
+
     public CopyOnWriteArrayList<Conversation> getConversations(int status) {
         CopyOnWriteArrayList<Conversation> list = new CopyOnWriteArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -1047,22 +1202,29 @@ public class DatabaseBackend extends SQLiteOpenHelper {
                             Message.TIME_SENT + " DESC",
                             String.valueOf(limit));
         } else {
+            final int tied = conversation.countMessagesAt(timestamp);
             String[] selectionArgs = {conversation.getUuid(), Long.toString(timestamp)};
             cursor =
                     db.query(
                             Message.TABLENAME,
                             null,
-                            Message.CONVERSATION + "=? and " + Message.TIME_SENT + "<?",
+                            Message.CONVERSATION + "=? and " + Message.TIME_SENT + "<=?",
                             selectionArgs,
                             null,
                             null,
                             Message.TIME_SENT + " DESC",
-                            String.valueOf(limit));
+                            String.valueOf(limit + tied));
         }
         CursorUtils.upgradeCursorWindowSize(cursor);
         while (cursor.moveToNext()) {
             try {
-                list.add(0, Message.fromCursor(context, cursor, conversation));
+                final Message message = Message.fromCursor(context, cursor, conversation);
+                if (timestamp != -1
+                        && message.getTimeSent() == timestamp
+                        && conversation.findMessageWithUuid(message.getUuid()) != null) {
+                    continue;
+                }
+                list.add(0, message);
             } catch (final Exception e) {
                 Log.e(Config.LOGTAG, "unable to restore message", e);
             }

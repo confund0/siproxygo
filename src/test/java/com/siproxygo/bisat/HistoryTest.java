@@ -292,4 +292,34 @@ public class HistoryTest {
         rig.online();
         assertEquals(List.of(query("bob@example.org", false, "s1")), scroll(bob()));
     }
+
+    @Test
+    public void dbPageKeepsRowsThatTieTheOldestLoaded() throws Exception {
+        final Conversation conversation =
+                rig.service.findOrCreateConversation(rig.account, BOB, false, false);
+        final Message older = stored(conversation, "older", 1000L);
+        final Message tie = stored(conversation, "tie", 2000L);
+        final Message loaded = stored(conversation, "loaded", 2000L);
+        conversation.add(loaded);
+        assertEquals(List.of(older.getUuid(), tie.getUuid()), page(conversation, 50));
+        assertEquals(List.of(tie.getUuid()), page(conversation, 1));
+    }
+
+    private List<String> page(final Conversation conversation, final int limit) {
+        final List<String> uuids = new ArrayList<>();
+        for (final Message m :
+                rig.service.databaseBackend.getMessages(conversation, limit, 2000L)) {
+            uuids.add(m.getUuid());
+        }
+        return uuids;
+    }
+
+    private Message stored(final Conversation conversation, final String body, final long time) {
+        final Message message =
+                new Message(
+                        conversation, body, Message.ENCRYPTION_NONE, Message.STATUS_RECEIVED);
+        message.setTime(time);
+        rig.service.databaseBackend.createMessage(message);
+        return message;
+    }
 }

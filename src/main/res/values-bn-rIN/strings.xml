@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">সেটিংস</string>
     <string name="action_accounts">অ্যকাউন্টগুলো নিয়ন্ত্রণ করা যাক</string>
-    <string name="action_account">অ্যকাউন্টটি নিয়ন্ত্রণ করা যাক</string>
     <string name="action_contact_details">বিশদ বিবরণ</string>
     <string name="action_muc_details">গ্রুপ চ্যাটের বিশদ বিবরণ</string>
     <string name="channel_details">চ্যনেলের বিশদ বিবরণ</string>

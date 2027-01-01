@@ -5,7 +5,6 @@ import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.Message;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.xmpp.Jid;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 final class RetractionHandler {
@@ -19,11 +18,8 @@ final class RetractionHandler {
     }
 
     void handle(final String kind, final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", kind, "account", jid());
+        final JSONObject event = EventPipe.parse(kind, json, jid());
+        if (event == null) {
             return;
         }
         final String target = event.optString("target");

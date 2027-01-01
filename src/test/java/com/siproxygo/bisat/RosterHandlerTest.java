@@ -24,6 +24,7 @@ public class RosterHandlerTest {
     private static final Jid CAROL = Jid.of("carol@example.org");
 
     private Rig rig;
+    private XmppConnectionService.OnRosterUpdate rosterListener;
 
     @Before
     public void setUp() throws Exception {
@@ -69,8 +70,8 @@ public class RosterHandlerTest {
     @Test
     public void rosterFiresRosterUi() throws Exception {
         final int[] fired = new int[1];
-        final XmppConnectionService.OnRosterUpdate listener = () -> fired[0]++;
-        rig.service.setOnRosterUpdateListener(listener);
+        rosterListener = () -> fired[0]++;
+        rig.service.setOnRosterUpdateListener(rosterListener);
         rig.emit(
                 "roster",
                 "{\"items\":[{\"jid\":\"bob@example.org\",\"name\":\"\",\"groups\":[],"
@@ -88,6 +89,36 @@ public class RosterHandlerTest {
         rig.emit("roster", "{\"items\":[]}");
         assertFalse(roster().getContact(BOB).getOption(Contact.Options.IN_ROSTER));
         Rig.waitFor(() -> saved(BOB) == null);
+    }
+
+    @Test
+    public void rosterBadJidItemSkippedGoodItemsApply() throws Exception {
+        rig.emit(
+                "roster",
+                "{\"items\":[{\"jid\":\"bob@example.org\",\"name\":\"Bob\",\"groups\":[],"
+                        + "\"subscription\":\"to\",\"ask\":false},"
+                        + "{\"jid\":\"not a jid@@\",\"name\":\"Bad\",\"groups\":[],"
+                        + "\"subscription\":\"to\",\"ask\":false}]}");
+        final var bob = roster().getContact(BOB);
+        assertTrue(bob.getOption(Contact.Options.IN_ROSTER));
+        assertTrue(Rig.log().contains("event=glue_roster_item_bad"));
+    }
+
+    @Test
+    public void rosterChangedBadJidLeavesRosterUnchanged() throws Exception {
+        rig.emit(
+                "rosterChanged",
+                "{\"item\":{\"jid\":\"bob@example.org\",\"name\":\"Bobby\",\"groups\":[],"
+                        + "\"subscription\":\"to\",\"ask\":true},\"removed\":false}");
+        final var bob = roster().getContact(BOB);
+        assertTrue(bob.getOption(Contact.Options.ASKING));
+        rig.emit(
+                "rosterChanged",
+                "{\"item\":{\"jid\":\"not a jid@@\",\"name\":\"Bad\",\"groups\":[],"
+                        + "\"subscription\":\"none\",\"ask\":false},\"removed\":true}");
+        assertTrue(bob.getOption(Contact.Options.IN_ROSTER));
+        assertTrue(bob.getOption(Contact.Options.ASKING));
+        assertTrue(Rig.log().contains("event=glue_roster_item_bad"));
     }
 
     @Test

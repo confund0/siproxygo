@@ -391,7 +391,12 @@ public final class MucDetailsContextMenuHelper {
                 new FutureCallback<>() {
                     @Override
                     public void onSuccess(Void result) {
-                        Log.d(Config.LOGTAG, "affiliation change success");
+                        final var moderation =
+                                account.getXmppConnection().getManager(ModerationManager.class);
+                        for (final var message : messages) {
+                            moderation.moderate(message);
+                        }
+                        activity.refreshUi();
                     }
 
                     @Override
@@ -405,9 +410,6 @@ public final class MucDetailsContextMenuHelper {
                     }
                 },
                 ContextCompat.getMainExecutor(activity));
-        for (final var message : messages) {
-            account.getXmppConnection().getManager(ModerationManager.class).moderate(message);
-        }
     }
 
     private static void startConversation(final User user, final XmppActivity activity) {

@@ -5,7 +5,6 @@ import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.Message;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.xmpp.XmppConnection;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class MessageHandler {
@@ -27,11 +26,8 @@ public final class MessageHandler {
     }
 
     public void handle(final String kind, final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", kind, "account", jid());
+        final JSONObject event = EventPipe.parse(kind, json, jid());
+        if (event == null) {
             return;
         }
         final String id = event.optString("id");

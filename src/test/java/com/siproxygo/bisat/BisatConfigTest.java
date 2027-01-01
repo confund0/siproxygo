@@ -34,6 +34,7 @@ public class BisatConfigTest {
         assertTrue(
                 config.getString("storePath")
                         .endsWith("/bisat/" + rig.account.getUuid() + ".db"));
+        assertEquals(100, config.getInt("firstCatchUp"));
     }
 
     @Test

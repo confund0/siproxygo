@@ -464,6 +464,12 @@ public class Conversation extends AbstractEntity
         }
     }
 
+    public int countMessagesAt(final long time) {
+        synchronized (this.messages) {
+            return (int) this.messages.stream().filter(m -> m.getTimeSent() == time).count();
+        }
+    }
+
     public void setLastClearHistory(final long time, final String reference) {
         this.attributes.lastClearHistory = new MamReference(time, reference);
     }

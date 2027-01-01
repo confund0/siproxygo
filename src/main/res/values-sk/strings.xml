@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Nastavenia</string>
     <string name="action_accounts">Nastavenie účtov</string>
-    <string name="action_account">Nastaviť účet</string>
     <string name="action_contact_details">Detaily kontaktu</string>
     <string name="action_muc_details">Detaily skupinového rozhovoru</string>
     <string name="channel_details">Detaily kanála</string>
@@ -170,8 +169,6 @@
     <string name="could_not_destroy_channel">Nemohol som vymazať kanál</string>
     <string name="joining_conference">Pripájam skupinový rozhovor...</string>
     <string name="leave">Odísť</string>
-    <string name="contact_added_you">Kontakt pridaný do zoznamu</string>
-    <string name="add_back">Znova pridať</string>
     <string name="contact_has_read_up_to_this_point">%s dočítal až potiaľ</string>
     <string name="contacts_have_read_up_to_this_point">%sdočítal potiaľto</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s+%2$dostatní dočítali potiaľto</string>
@@ -279,17 +276,6 @@
     <string name="pref_chat_states_summary">Dajte svojim kontaktom vedieť že im práve píšete správu.</string>
     <string name="show_location">Zobraziť polohu</string>
     <string name="location">Poloha</string>
-    <string name="pref_remove_trusted_certificates_title">Odstrániť certifikáty</string>
-    <string name="pref_remove_trusted_certificates_summary">Vymazať ručne schválené certifikáty</string>
-    <string name="toast_no_trusted_certs">Žiadne ručne schválené certifikáty</string>
-    <string name="dialog_manage_certs_title">Odstrániť certifikáty</string>
-    <string name="dialog_manage_certs_positivebutton">Vymazať výber</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d certifikátu vymazaných</item>
-        <item quantity="few">%d certifikátu vymazaných</item>
-        <item quantity="many">%d certifikátov vymazaných</item>
-        <item quantity="other">%d certifikátov vymazaných</item>
-    </plurals>
     <string name="pref_quick_action">Rýchla akcia</string>
     <string name="choose_quick_action">Vybrať rýchlu voľbu</string>
     <string name="send_private_message">Poslať súkromnú správu</string>

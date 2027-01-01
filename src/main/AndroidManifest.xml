@@ -266,6 +266,9 @@
             android:name=".ui.BlocklistActivity"
             android:label="@string/title_activity_block_list" />
         <activity
+            android:name=".ui.InvitesActivity"
+            android:label="@string/invites" />
+        <activity
             android:name=".ui.ChooseAccountForProfilePictureActivity"
             android:enabled="false"
             android:exported="true"

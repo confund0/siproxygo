@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Ayarlar</string>
     <string name="action_accounts">Hesapları yönet</string>
-    <string name="action_account">Hesabı yönet</string>
     <string name="action_contact_details">Kişi bilgileri</string>
     <string name="action_muc_details">Küme konuşması ayrıntıları</string>
     <string name="channel_details">Kanal ayrıntıları</string>
@@ -184,8 +183,6 @@
     <string name="could_not_destroy_channel">Kanal yokedilemedi</string>
     <string name="joining_conference">Grup konuşmasına bağlanılıyor…</string>
     <string name="leave">Ayrıl</string>
-    <string name="contact_added_you">Kişi sizi listesine ekledi</string>
-    <string name="add_back">Siz de ekleyin</string>
     <string name="contact_has_read_up_to_this_point">%s buraya kadar okudu</string>
     <string name="contacts_have_read_up_to_this_point">%sburaya kadar okudu</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s+%2$dkişi buraya kadar okudu</string>
@@ -317,15 +314,6 @@
     <string name="location">Yer</string>
     <string name="title_undo_swipe_out_group_chat">Özel grup konuşmasından ayrıldı</string>
     <string name="title_undo_swipe_out_channel">Ortak kanaldan ayrıldı</string>
-    <string name="pref_remove_trusted_certificates_title">Sertifikaları kaldır</string>
-    <string name="pref_remove_trusted_certificates_summary">Bizzat onaylanmış sertifikaları sil</string>
-    <string name="toast_no_trusted_certs">Bizzat onaylanmış sertifika yok</string>
-    <string name="dialog_manage_certs_title">Sertifikaları kaldır</string>
-    <string name="dialog_manage_certs_positivebutton">Seçilenleri sil</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d sertifika silindi</item>
-        <item quantity="other">%d sertifika silindi</item>
-    </plurals>
     <string name="pref_quick_action">Kısayol</string>
     <string name="choose_quick_action">Kısayolu seç</string>
     <string name="search_contacts">Kişilerde ara</string>
@@ -414,7 +402,6 @@
     <string name="type_console">Konsol</string>
     <string name="missing_internet_permission">İnternet izni gereklidir</string>
     <string name="me">Ben</string>
-    <string name="contact_asks_for_presence_subscription">Kişi sizi eklemek istiyor</string>
     <string name="allow">İzin ver</string>
     <string name="no_permission_to_access_x">%s e erişim hakkınız yok</string>
     <string name="remote_server_not_found">Uzak sunucu bulunamadı</string>
@@ -486,11 +473,6 @@
     <string name="copy_to_clipboard">Kopyala</string>
     <string name="message_copied_to_clipboard">İleti panoya kopyalandı</string>
     <string name="message">İleti</string>
-    <string name="mtm_accept_cert">Bilinmeyen sertifikayı kabul et?</string>
-    <string name="mtm_trust_anchor">Sunucu sertifikası bilinen bir Sertifika Yetkilisi tarafından imzalanmamış.</string>
-    <string name="mtm_connect_anyway">Yine de bağlanmak istiyor musunuz?</string>
-    <string name="mtm_cert_details">Sertifika detayları:</string>
-    <string name="once">Bir kez</string>
     <string name="qr_code_scanner_needs_access_to_camera">QR kod tarayıcısın kameraya erişmesi gerek</string>
     <string name="pref_scroll_to_bottom">En alta in</string>
     <string name="pref_scroll_to_bottom_summary">İleti gönderdikten sonra alta in</string>
@@ -568,7 +550,6 @@
     <string name="yes">Evet</string>
     <string name="no">Hayır</string>
     <string name="too_many_attempts">Çok fazla girişim</string>
-    <string name="reject_request">Talebi reddet</string>
     <string name="install_orbot">Orbot\'u yükle</string>
     <string name="start_orbot">Orbot\'u başlat</string>
     <string name="no_market_app_installed">Herhangi bir mağaza uygulaması yüklenmedi.</string>
@@ -725,11 +706,6 @@
     <string name="appearance">Görünüm</string>
     <string name="pref_allow_screenshots">Ekran görüntüsü almaya izin ver</string>
     <string name="pref_category_e2ee">Uçtan uca şifreleme</string>
-    <string name="pref_title_trust_system_ca_store">Sertifika yetkilileri</string>
-    <string name="pref_title_trust_system_ca_store_summary">Sistemin CA sertifikalarına güven</string>
-    <string name="detect_mim">Kanal bağlamayı zorunlu kıl</string>
-    <string name="detect_mim_summary">Kanal bağlama bazı aradaki makine saldırılarını tespit edebilir</string>
-    <string name="pref_category_server_connection">Sunucu bağlantısı</string>
     <string name="pref_category_operating_system">İşletim Sistemi</string>
     <string name="pref_keyboard_options">Klavye</string>
     <string name="pref_category_application">Uygulama</string>
@@ -814,8 +790,6 @@
     <string name="moderation_explained">Bu mesaj, sizin ve bu genel kanalın tüm katılımcıları için silinecektir.</string>
     <string name="do_not_show_this_warning_again">Bu uyarıyı bir daha gösterme.</string>
     <string name="last_seen">en son görüldüğü zaman %s</string>
-    <string name="strong_transport_security">Güçlü ulaşım güvenliği</string>
-    <string name="require_tls_v1_3">Tüm bağlantılar için TLS (Transport Layer Security) Protokolü Sürüm 1.3 gerektirir</string>
     <string name="empty_conversations_list_hint">Yeni bir sohbet başlattığınızda, burada listelendiğini göreceksiniz</string>
     <string name="start_group_chat">Grup sohbeti başlat</string>
     <string name="search_in_chats">Sohbetlerde ara</string>

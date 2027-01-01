@@ -41,7 +41,7 @@ public class Room implements AvatarService.Avatar, Comparable<Room> {
         this.name = name;
         this.description = description;
         this.language = language;
-        this.numberOfUsers = numberOfUsers == null ? 0 : numberOfUsers;
+        this.numberOfUsers = numberOfUsers == null ? -1 : numberOfUsers;
         this.membersOnly = membersOnly;
     }
 

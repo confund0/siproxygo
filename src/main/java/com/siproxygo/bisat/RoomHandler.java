@@ -20,9 +20,11 @@ import com.siproxygo.android.xmpp.model.muc.Item;
 import com.siproxygo.android.xmpp.model.stanza.Presence;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -43,11 +45,8 @@ public final class RoomHandler {
     }
 
     public void handle(final String kind, final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", kind, "account", jid());
+        final JSONObject event = EventPipe.parse(kind, json, jid());
+        if (event == null) {
             return;
         }
         final Jid room = EventPipe.jidOrNull(event.optString("room"));
@@ -97,7 +96,11 @@ public final class RoomHandler {
                 .getManager(MultiUserChatManager.class)
                 .handleInvite(
                         new MultiUserChatManager.Invite(
-                                room, from, Strings.emptyToNull(event.optString("password"))));
+                                room,
+                                from,
+                                Strings.emptyToNull(event.optString("reason")),
+                                Strings.emptyToNull(event.optString("password")),
+                                event.optBoolean("direct")));
     }
 
     private void stanzaId(final Conversation conversation, final JSONObject event) {
@@ -130,9 +133,7 @@ public final class RoomHandler {
         discoInfo(conversation, event.optJSONObject("info"));
         self(conversation, mucOptions, self);
         service.updateConversationUi();
-        final String room = conversation.getAddress().asBareJid().toString();
-        connection.call(
-                "Occupants", glue -> glue.occupants(room), result -> occupants(conversation, result));
+        users(conversation, mucOptions, event.optJSONArray("occupants"));
     }
 
     public void joinResult(final Conversation conversation, final String value) {
@@ -257,6 +258,7 @@ public final class RoomHandler {
             case "registration-required" -> MucOptions.Error.MEMBERS_ONLY;
             case "resource-constraint" -> MucOptions.Error.RESOURCE_CONSTRAINT;
             case "remote-server-timeout" -> MucOptions.Error.REMOTE_SERVER_TIMEOUT;
+            case "remote-server-not-found" -> MucOptions.Error.SERVER_NOT_FOUND;
             case "gone" -> MucOptions.Error.DESTROYED;
             default -> MucOptions.Error.UNKNOWN;
         };
@@ -324,35 +326,40 @@ public final class RoomHandler {
                 Collections.emptySet());
     }
 
-    private void occupants(final Conversation conversation, final ResultHandler.Result result) {
-        if (!result.ok()) {
-            BisatLog.d("glue_room_occupants", "account", jid(), "error", result.error());
-            return;
-        }
-        final JSONArray occupants;
-        try {
-            occupants = new JSONArray(result.value());
-        } catch (final JSONException e) {
-            BisatLog.w("glue_result_bad", "op", "Occupants", "account", jid());
-            return;
-        }
-        final MucOptions mucOptions = conversation.getMucOptions();
+    private void users(
+            final Conversation conversation,
+            final MucOptions mucOptions,
+            final JSONArray occupants) {
         final int count = mucOptions.getUserCount();
-        for (int i = 0; i < occupants.length(); i++) {
+        final List<MucOptions.User> present = new ArrayList<>();
+        final Set<Jid> nicks = new HashSet<>();
+        for (int i = 0; occupants != null && i < occupants.length(); i++) {
             final JSONObject occupant = occupants.optJSONObject(i);
             if (occupant == null || occupant.optBoolean("self")) {
                 continue;
             }
             final var user = user(conversation, mucOptions, occupant);
             if (user != null) {
-                final var previousMembers = mucOptions.getMembers();
-                mucOptions.updateUser(user, null);
-                connection
-                        .getManager(MultiUserChatManager.class)
-                        .fetchDeviceIdsIfNeeded(previousMembers, user);
+                present.add(user);
+                nicks.add(user.getFullJid());
             }
         }
-        if (count != mucOptions.getUserCount()) {
+        boolean left = false;
+        for (final var gone : mucOptions.getUsers()) {
+            if (gone.getFullJid() != null && !nicks.contains(gone.getFullJid())) {
+                mucOptions.updateUser(gone, Presence.Type.UNAVAILABLE);
+                service.getAvatarService().clear(gone);
+                left = true;
+            }
+        }
+        for (final var user : present) {
+            final var previousMembers = mucOptions.getMembers();
+            mucOptions.updateUser(user, null);
+            connection
+                    .getManager(MultiUserChatManager.class)
+                    .fetchDeviceIdsIfNeeded(previousMembers, user);
+        }
+        if (left || count != mucOptions.getUserCount()) {
             service.getAvatarService().clear(mucOptions);
             service.updateConversationUi();
         } else {

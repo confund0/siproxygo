@@ -13,7 +13,6 @@
     <string name="presence_online">Uqqin</string>
     <string name="presence_dnd">Ur yestuffi ara</string>
     <string name="action_settings">Iɣewwaṛen</string>
-    <string name="action_account">Sefrek amiḍan</string>
     <string name="action_accounts">Sefrek imiḍan</string>
     <string name="action_contact_details">Talqayt unermis</string>
     <string name="action_add_account">Rnu amiḍan</string>
@@ -123,7 +122,6 @@
     <string name="yesterday">Iḍelli</string>
     <string name="message">Izen</string>
     <string name="open_website">Ldi asmel web</string>
-    <string name="once">Tikkelt</string>
     <string name="draft">Arewway:</string>
     <string name="share">Bḍu</string>
     <string name="gif">GIF</string>
@@ -181,7 +179,6 @@
     <string name="rtp_state_incoming_call">Asiwel i ikcem-d</string>
     <string name="more_options">Ugar n yiɣewwaṛen</string>
     <string name="pref_automatic_download">Azdam awurman</string>
-    <string name="pref_category_server_connection">Tuqqna ɣer uqeddac</string>
     <string name="pref_title_security">Taɣellist</string>
     <string name="pref_category_sending">Tuzna</string>
     <string name="pref_keyboard_options">Anasiw</string>
@@ -329,15 +326,6 @@
     <string name="title_undo_swipe_out_chat">Yettwaɣbaṛ usqerdec</string>
     <string name="title_undo_swipe_out_group_chat">Eǧǧ agraw n usqerdec uslig</string>
     <string name="title_undo_swipe_out_channel">Eǧǧ abadu azayez</string>
-    <string name="pref_remove_trusted_certificates_title">Kkes iselkinen</string>
-    <string name="pref_remove_trusted_certificates_summary">Kkes iselkinen yettwaqeblen s ufus</string>
-    <string name="toast_no_trusted_certs">Ulac iselkinen yettwaqeblen s ufus</string>
-    <string name="dialog_manage_certs_title">Kkes iselkinen</string>
-    <string name="dialog_manage_certs_positivebutton">Kkes tafrayt</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d n uselkin yettwakkes</item>
-        <item quantity="other">%d n iselkinen ttwakksen</item>
-    </plurals>
     <string name="choose_quick_action">Fren tigawt taruradt</string>
     <string name="search_group_chats">Nadi deg idiwenniyen n ugraw</string>
     <string name="send_private_message">Azen izen uslig</string>
@@ -371,7 +359,6 @@
     <string name="cancel_transmission">Sefsex asiweḍ</string>
     <string name="file_transmission_failed">ulamek beṭṭu n ufaylu</string>
     <string name="too_many_attempts">Ddeqs n uɛraḍ</string>
-    <string name="reject_request">Agi asuter</string>
     <string name="no_market_app_installed">Ulac asnas n wulzuz yettwasbedden.</string>
     <string name="group_chat_will_make_your_jabber_id_public">Abadu-agi ad yerr tansa-k·m XMPP tazayezt</string>
     <string name="video_original">Aneṣli (ur yettwakussem ara)</string>

@@ -241,6 +241,11 @@ public final class BisatClient implements GoGlue, mobile.Listener {
     }
 
     @Override
+    public String removeOwnDevice() {
+        return client.removeOwnDevice();
+    }
+
+    @Override
     public String joinRoom(final String room, final String nick, final String optionsJson) {
         return client.joinRoom(room, nick, optionsJson);
     }
@@ -288,6 +293,16 @@ public final class BisatClient implements GoGlue, mobile.Listener {
     }
 
     @Override
+    public String declineInvite(final String room, final String inviter, final String reason) {
+        return client.declineInvite(room, inviter, reason);
+    }
+
+    @Override
+    public String dismissInvite(final String room) {
+        return client.dismissInvite(room);
+    }
+
+    @Override
     public String setRole(
             final String room, final String nick, final String role, final String reason) {
         return client.setRole(room, nick, role, reason);
@@ -326,11 +341,6 @@ public final class BisatClient implements GoGlue, mobile.Listener {
     @Override
     public String sendRoomEncrypted(final String room, final String body, final String optionsJson) {
         return client.sendRoomEncrypted(room, body, optionsJson);
-    }
-
-    @Override
-    public String occupants(final String room) {
-        return client.occupants(room);
     }
 
     @Override

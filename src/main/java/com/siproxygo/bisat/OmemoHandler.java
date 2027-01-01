@@ -55,11 +55,8 @@ public final class OmemoHandler {
     }
 
     public void handle(final String kind, final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", kind, "account", jid());
+        final JSONObject event = EventPipe.parse(kind, json, jid());
+        if (event == null) {
             return;
         }
         final Jid address = EventPipe.jidOrNull(event.optString("jid"));
@@ -218,6 +215,10 @@ public final class OmemoHandler {
 
     public void clearOtherDevices(final Consumer<ResultHandler.Result> onResult) {
         connection.call("ClearOtherDevices", glue -> glue.clearOtherDevices(), onResult);
+    }
+
+    public void removeOwnDevice(final Consumer<ResultHandler.Result> onResult) {
+        connection.call("RemoveOwnDevice", glue -> glue.removeOwnDevice(), onResult);
     }
 
     public boolean known(final Jid jid) {

@@ -186,6 +186,23 @@ public class BookmarkTest {
     }
 
     @Test
+    public void fullJidRoomDroppedFromFetch() throws Exception {
+        fetched("[{\"room\":\"x@y/res\",\"autojoin\":false}]");
+        assertEquals(null, bookmarks().getBookmark(Jid.of("x@y")));
+        assertEquals(0, bookmarks().getBookmarks().size());
+    }
+
+    @Test
+    public void fullJidRoomDroppedFromPush() throws Exception {
+        final var bad = new JSONObject();
+        bad.put("room", "x@y/res");
+        bad.put("autojoin", false);
+        pushed(bad, false, false);
+        assertEquals(null, bookmarks().getBookmark(Jid.of("x@y")));
+        assertEquals(0, bookmarks().getBookmarks().size());
+    }
+
+    @Test
     public void allBookmarksEventArchivesEveryOne() throws Exception {
         fetched(
                 "[{\"room\":\""

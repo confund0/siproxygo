@@ -13,6 +13,7 @@ import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.Message;
 import com.siproxygo.entities.Transferable;
 import com.siproxygo.services.CountingNotificationService;
+import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.utils.MessageUtils;
 import com.siproxygo.xmpp.Jid;
 import java.io.File;
@@ -37,6 +38,7 @@ public class DownloadHandlerTest {
 
     private Rig rig;
     private CountingNotificationService alerts;
+    private XmppConnectionService.OnShowErrorToast toastListener;
 
     @Before
     public void setUp() throws Exception {
@@ -84,7 +86,8 @@ public class DownloadHandlerTest {
 
     private List<Integer> toasts() {
         final List<Integer> toasts = new CopyOnWriteArrayList<>();
-        rig.service.setOnShowErrorToastListener(toasts::add);
+        toastListener = toasts::add;
+        rig.service.setOnShowErrorToastListener(toastListener);
         return toasts;
     }
 

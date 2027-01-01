@@ -163,6 +163,11 @@ public class XmppConnectionService extends Service {
 
     public static final String ACTION_REPLY_TO_CONVERSATION = "reply_to_conversations";
     public static final String ACTION_MARK_AS_READ = "mark_as_read";
+    public static final String ACTION_JOIN_INVITE = "join_invite";
+    public static final String ACTION_REJECT_INVITE = "reject_invite";
+    public static final String ACTION_BLOCK_INVITE = "block_invite";
+    public static final String ACTION_ALLOW_INVITE = "allow_invite";
+    public static final String ACTION_DENY_INVITE = "deny_invite";
     public static final String ACTION_SNOOZE = "snooze";
     public static final String ACTION_CLEAR_MESSAGE_NOTIFICATION = "clear_message_notification";
     public static final String ACTION_CLEAR_MISSED_CALL_NOTIFICATION =
@@ -555,6 +560,41 @@ public class XmppConnectionService extends Service {
                                         + c.getName());
                     }
                 });
+                break;
+            case ACTION_JOIN_INVITE:
+            case ACTION_REJECT_INVITE:
+            case ACTION_BLOCK_INVITE:
+            case ACTION_ALLOW_INVITE:
+            case ACTION_DENY_INVITE:
+                {
+                    final String accountUuid =
+                            intent == null ? null : intent.getStringExtra("account");
+                    final String inviteUuid =
+                            intent == null ? null : intent.getStringExtra("invite");
+                    final Account inviteAccount =
+                            accountUuid == null ? null : findAccountByUuid(accountUuid);
+                    if (inviteAccount == null
+                            || inviteUuid == null
+                            || inviteAccount.getXmppConnection() == null) {
+                        BisatLog.d(
+                                "invite_action_unknown",
+                                "action",
+                                action,
+                                "account",
+                                accountUuid,
+                                "invite",
+                                inviteUuid);
+                        break;
+                    }
+                    final var connection = inviteAccount.getXmppConnection();
+                    if (ACTION_ALLOW_INVITE.equals(action) || ACTION_DENY_INVITE.equals(action)) {
+                        connection.getManager(PresenceManager.class).inviteAction(inviteUuid, action);
+                    } else {
+                        connection
+                                .getManager(MultiUserChatManager.class)
+                                .inviteAction(inviteUuid, action);
+                    }
+                }
                 break;
             case ACTION_SNOOZE:
                 mNotificationExecutor.execute(() -> {
@@ -1651,7 +1691,7 @@ public class XmppConnectionService extends Service {
             Log.d(Config.LOGTAG, "start merging phone contacts with roster");
             for (final Account account : accounts) {
                 final var remaining =
-                        new ArrayList<>(
+                        new HashSet<>(
                                 account.getRoster().getWithSystemAccounts(JabberIdContact.class));
                 for (final JabberIdContact jidContact : contacts.values()) {
                     final Contact contact = account.getRoster().getContact(jidContact.getJid());
@@ -2181,9 +2221,6 @@ public class XmppConnectionService extends Service {
     public void deleteAccount(final Account account) {
         final boolean connected = account.getStatus() == Account.State.ONLINE;
         synchronized (this.conversations) {
-            if (connected) {
-                account.getAxolotlService().deleteOmemoIdentity();
-            }
             for (final Conversation conversation : conversations) {
                 if (conversation.getAccount() == account) {
                     if (conversation.getMode() == Conversation.MODE_MULTI) {
@@ -2197,15 +2234,31 @@ public class XmppConnectionService extends Service {
                     mNotificationService.clear(conversation);
                 }
             }
-            account.getXmppConnection()
-                    .post(() -> {
+            final var connection = account.getXmppConnection();
+            final Runnable stop =
+                    () -> {
                         if (connected) {
                             logout(account);
                         } else {
-                            account.getXmppConnection().disconnect();
+                            connection.disconnect();
                         }
-                        deleteBisatStore(account);
-                    });
+                        connection.post(() -> deleteBisatStore(account));
+                    };
+            if (connected) {
+                account.getAxolotlService()
+                        .removeOwnDevice(
+                                result -> {
+                                    BisatLog.d(
+                                            "own_device_remove",
+                                            "account",
+                                            account.getJid().asBareJid(),
+                                            "result",
+                                            result.ok() ? "ok" : result.error().code());
+                                    stop.run();
+                                });
+            } else {
+                connection.post(stop);
+            }
             mDatabaseWriterExecutor.execute(() -> {
                 if (databaseBackend.deleteAccount(account)) {
                     Log.d(Config.LOGTAG, "deleted account from database");
@@ -3136,12 +3189,7 @@ public class XmppConnectionService extends Service {
     }
 
     public void updateMemorizingTrustManager() {
-        final MemorizingTrustManager trustManager;
-        if (appSettings.isTrustSystemCAStore()) {
-            trustManager = new MemorizingTrustManager(getApplicationContext());
-        } else {
-            trustManager = new MemorizingTrustManager(getApplicationContext(), null);
-        }
+        final MemorizingTrustManager trustManager = new MemorizingTrustManager(getApplicationContext());
         setMemorizingTrustManager(trustManager);
     }
 

@@ -2,12 +2,10 @@ package com.siproxygo.bisat;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
-import androidx.preference.PreferenceManager;
 import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.Message;
 import com.siproxygo.entities.MucOptions;
@@ -31,20 +29,24 @@ import org.robolectric.annotation.ConscryptMode;
 public class RoomHandlerTest {
 
     private static final Jid ROOM = Jid.of("room@conference.example.org");
-    private static final String SELF =
-            "\"occupant\":{\"nick\":\"alice\",\"jid\":\"alice@example.org/SiproxyGo.abcd\","
+    private static final String SELF_ROW =
+            "{\"nick\":\"alice\",\"jid\":\"alice@example.org/SiproxyGo.abcd\","
                     + "\"affiliation\":\"member\",\"role\":\"participant\",\"show\":\"\","
                     + "\"status\":\"\",\"self\":true,\"occupantId\":\"oid-a\"}";
+    private static final String SELF = "\"occupant\":" + SELF_ROW;
     private static final String JOINED =
             "{\"room\":\"room@conference.example.org\",\"nick\":\"alice\",\"codes\":[110],"
                     + "\"rejoin\":false,"
                     + SELF
-                    + "}";
+                    + ",\"occupants\":["
+                    + SELF_ROW
+                    + "]}";
     private static final String FEATURES =
             "\"info\":{\"features\":[\"muc_membersonly\",\"muc_nonanonymous\",\"urn:xmpp:mam:2\","
                     + "\"urn:xmpp:occupant-id:0\"]}";
 
     private Rig rig;
+    private XmppConnectionService.OnConversationUpdate conversationListener;
     private Conversation conversation;
     private final int[] uiFired = new int[1];
 
@@ -53,8 +55,8 @@ public class RoomHandlerTest {
         rig = new Rig("alice@example.org/SiproxyGo.abcd");
         rig.online();
         conversation = rig.service.findOrCreateConversation(rig.account, ROOM, true, false);
-        final XmppConnectionService.OnConversationUpdate listener = () -> uiFired[0]++;
-        rig.service.setOnConversationListChangedListener(listener);
+        conversationListener = () -> uiFired[0]++;
+        rig.service.setOnConversationListChangedListener(conversationListener);
     }
 
     private MucOptions muc() {
@@ -74,7 +76,7 @@ public class RoomHandlerTest {
                 JOINED.replace(
                         "\"rejoin\":false",
                         "\"rejoin\":" + rejoin + (features.isEmpty() ? "" : "," + features)));
-        assertEquals(List.of("occupants room@conference.example.org"), rig.callsAfter(from));
+        assertEquals(List.of(), rig.callsAfter(from));
     }
 
     private void assertFeatures(final boolean on) {
@@ -314,23 +316,27 @@ public class RoomHandlerTest {
                 + ",\"occupantId\":\"\"}";
     }
 
-    @Test
-    public void occupantsAfterRoomJoinedFillUsers() throws Exception {
-        final int from = rig.glue().calls.size();
-        rig.emit("roomJoined", JOINED);
-        assertEquals(List.of("occupants room@conference.example.org"), rig.callsAfter(from));
-        uiFired[0] = 0;
+    private void joinedWithOccupants(final boolean rejoin, final String... rows)
+            throws InterruptedException {
+        final StringBuilder occupants = new StringBuilder(SELF_ROW);
+        for (final String row : rows) {
+            occupants.append(',').append(row);
+        }
         rig.emit(
-                "result",
-                "{\"id\":\"req-"
-                        + from
-                        + "\",\"op\":\"Occupants\",\"value\":["
-                        + occupantRow("alice", "alice@example.org", "participant", "member", true)
-                        + ","
-                        + occupantRow("bob", "bob@example.org", "moderator", "owner", false)
-                        + ","
-                        + occupantRow("carol", "", "visitor", "none", false)
-                        + "]}");
+                "roomJoined",
+                JOINED.replace("\"rejoin\":false", "\"rejoin\":" + rejoin)
+                        .replace("\"occupants\":[" + SELF_ROW, "\"occupants\":[" + occupants));
+    }
+
+    @Test
+    public void occupantsOfRoomJoinedFillUsers() throws Exception {
+        final int from = rig.glue().calls.size();
+        uiFired[0] = 0;
+        joinedWithOccupants(
+                false,
+                occupantRow("bob", "bob@example.org", "moderator", "owner", false),
+                occupantRow("carol", "", "visitor", "none", false));
+        assertEquals(List.of(), rig.callsAfter(from));
         final var bob = muc().getUser(Jid.of("room@conference.example.org/bob"));
         assertEquals(Jid.of("bob@example.org"), bob.getRealJid());
         assertEquals(Role.MODERATOR, bob.getRole());
@@ -344,16 +350,19 @@ public class RoomHandlerTest {
     }
 
     @Test
-    public void occupantsErrorChangesNothing() throws Exception {
-        final int from = rig.glue().calls.size();
-        rig.emit("roomJoined", JOINED);
-        rig.emit(
-                "result",
-                "{\"id\":\"req-"
-                        + from
-                        + "\",\"op\":\"Occupants\",\"error\":{\"code\":\"notJoined\",\"text\":\"not joined\"}}");
-        assertEquals(0, muc().getUserCount());
-        assertTrue(muc().online());
+    public void rejoinDropsUserMissingFromOccupants() throws Exception {
+        joinedWithOccupants(
+                false,
+                occupantRow("bob", "bob@example.org", "moderator", "owner", false),
+                occupantRow("carol", "", "visitor", "none", false));
+        assertEquals(2, muc().getUserCount());
+        uiFired[0] = 0;
+        joinedWithOccupants(
+                true, occupantRow("bob", "bob@example.org", "moderator", "owner", false));
+        assertNull(muc().getUser(Jid.of("room@conference.example.org/carol")));
+        assertEquals(Role.MODERATOR, muc().getUser(Jid.of("room@conference.example.org/bob")).getRole());
+        assertEquals(1, muc().getUserCount());
+        assertTrue(uiFired[0] > 0);
     }
 
     @Test
@@ -1025,62 +1034,5 @@ public class RoomHandlerTest {
         rig.emit("displayed", roomDisplayed("bob", "s99", "bob@example.org"));
         assertTrue(row(sent.getUuid()).getReadByMarkers().isEmpty());
         assertTrue(Rig.log().contains("kind=displayed id=s99"));
-    }
-
-    private static final Jid INVITED = Jid.of("party@conference.example.org");
-
-    private static String invite(final String from) {
-        return "{\"room\":\"party@conference.example.org\",\"from\":\""
-                + from
-                + "\",\"password\":\"pw\",\"direct\":true,\"continue\":false}";
-    }
-
-    private void assertInviteIgnored(final int from) {
-        assertNull(rig.service.find(rig.account, INVITED));
-        assertNull(rig.service.databaseBackend.findConversation(rig.account, INVITED));
-        assertTrue(rig.callsAfter(from).stream().noneMatch(c -> c.startsWith("joinRoom ")));
-    }
-
-    @Test
-    public void roomInviteFromContactJoinsWithPassword() throws Exception {
-        rig.emit(
-                "roster",
-                "{\"items\":[{\"jid\":\"bob@example.org\",\"name\":\"Bob\",\"groups\":[],"
-                        + "\"subscription\":\"both\",\"ask\":false}]}");
-        final int from = rig.glue().calls.size();
-        rig.emit("roomInvite", invite("bob@example.org/pc"));
-        final Conversation invited = rig.service.find(rig.account, INVITED);
-        assertNotNull(invited);
-        assertEquals(Conversation.MODE_MULTI, invited.getMode());
-        assertEquals("pw", invited.getMucOptions().getPassword());
-        assertEquals(
-                "pw",
-                rig.service
-                        .databaseBackend
-                        .findConversation(rig.account, INVITED)
-                        .getMucOptions()
-                        .getPassword());
-        assertTrue(
-                rig.callsAfter(from).stream()
-                        .anyMatch(c -> c.startsWith("joinRoom party@conference.example.org ")));
-    }
-
-    @Test
-    public void roomInviteFromStrangerWithSettingOffIsIgnored() throws Exception {
-        PreferenceManager.getDefaultSharedPreferences(rig.app)
-                .edit()
-                .putBoolean("accept_invites_from_strangers", false)
-                .commit();
-        final int from = rig.glue().calls.size();
-        rig.emit("roomInvite", invite("mallory@example.org/pc"));
-        assertInviteIgnored(from);
-    }
-
-    @Test
-    public void roomInviteFromBlockedJidIsIgnored() throws Exception {
-        rig.emit("blocklist", "{\"jids\":[\"mallory@example.org\"]}");
-        final int from = rig.glue().calls.size();
-        rig.emit("roomInvite", invite("mallory@example.org"));
-        assertInviteIgnored(from);
     }
 }

@@ -111,20 +111,32 @@ public class JingleRtpConnection extends AbstractJingleConnection
 
     @Override
     public synchronized void notifyRebound() {
+        connectivityLost(true);
+    }
+
+    public synchronized void glueStopped() {
+        connectivityLost(false);
+    }
+
+    private void connectivityLost(final boolean endCall) {
         if (isTerminated()) {
             return;
         }
         webRTCWrapper.close();
-        if (isResponder() && isInState(State.PROPOSED, State.SESSION_INITIALIZED)) {
+        if (isResponder() && isInState(State.PROPOSED)) {
             xmppConnectionService.getNotificationService().cancelIncomingCallNotification();
         }
-        if (isInState(
+        if (!isInState(
                 State.SESSION_INITIALIZED,
                 State.SESSION_INITIALIZED_PRE_APPROVED,
                 State.SESSION_ACCEPTED)) {
+            transitionOrThrow(State.TERMINATED_CONNECTIVITY_ERROR);
+            finish();
+        } else if (endCall) {
             sendSessionTerminate(new Reason.ConnectivityError());
         } else {
             transitionOrThrow(State.TERMINATED_CONNECTIVITY_ERROR);
+            writeLogMessage(State.TERMINATED_CONNECTIVITY_ERROR);
             finish();
         }
     }
@@ -494,11 +506,6 @@ public class JingleRtpConnection extends AbstractJingleConnection
         final State target =
                 reason.isEmpty() ? State.TERMINATED_APPLICATION_FAILURE : reasonToState(reason);
         transitionOrThrow(target);
-        if (previous == State.SESSION_INITIALIZED && isResponder()) {
-            message.markUnread();
-            xmppConnectionService.getNotificationService().cancelIncomingCallNotification();
-            xmppConnectionService.getNotificationService().pushMissedCallNow(message);
-        }
         writeLogMessage(target);
         finish();
     }
@@ -553,9 +560,9 @@ public class JingleRtpConnection extends AbstractJingleConnection
             case PROPOSED -> {
                 message.markUnread();
                 rejectCallFromProposed();
+                xmppConnectionService.getNotificationService().pushMissedCallNow(message);
             }
         }
-        xmppConnectionService.getNotificationService().pushMissedCallNow(message);
     }
 
     private void cancelRingingTimeout() {
@@ -884,13 +891,12 @@ public class JingleRtpConnection extends AbstractJingleConnection
                     id.account.getJid().asBareJid()
                             + ": failed call integration in state proposed");
             rejectCallFromProposed();
-        } else if (state == State.SESSION_INITIALIZED) {
-            Log.e(Config.LOGTAG, id.account.getJid().asBareJid() + ": failed call integration");
-            this.webRTCWrapper.close();
-            sendSessionTerminate(new Reason.FailedApplication(), "CallIntegration failed");
         } else {
-            throw new IllegalStateException(
-                    String.format("Can not fail integration in state %s", state));
+            Log.w(
+                    Config.LOGTAG,
+                    id.account.getJid().asBareJid()
+                            + ": ignoring call integration failure in state "
+                            + state);
         }
     }
 
@@ -1189,7 +1195,7 @@ public class JingleRtpConnection extends AbstractJingleConnection
                             + " terminated");
             return;
         }
-        if (!isInState(State.PROPOSED, State.SESSION_INITIALIZED)) {
+        if (!isInState(State.PROPOSED)) {
             Log.d(Config.LOGTAG, "CallIntegration requested incoming call UI in state " + state);
             return;
         }
@@ -1199,7 +1205,7 @@ public class JingleRtpConnection extends AbstractJingleConnection
     @Override
     public void onCallIntegrationDisconnect() {
         Log.d(Config.LOGTAG, "a phone call has just been started. killing jingle rtp connections");
-        if (Arrays.asList(State.PROPOSED, State.SESSION_INITIALIZED).contains(this.state)) {
+        if (this.state == State.PROPOSED) {
             rejectCall();
         } else {
             endCall();
@@ -1264,8 +1270,7 @@ public class JingleRtpConnection extends AbstractJingleConnection
     private void updateOngoingCallNotification() {
         final State state = this.state;
         if (STATES_SHOWING_ONGOING_CALL.contains(state)) {
-            if (Arrays.asList(State.PROPOSED, State.SESSION_INITIALIZED).contains(state)
-                    && isResponder()) {
+            if (state == State.PROPOSED && isResponder()) {
                 Log.d(Config.LOGTAG, "do not set ongoing call during incoming call notification");
                 xmppConnectionService.removeOngoingCall();
                 return;

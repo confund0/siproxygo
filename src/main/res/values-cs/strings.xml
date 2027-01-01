@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Nastavení</string>
     <string name="action_accounts">Nastavení účtů</string>
-    <string name="action_account">Nastavení účtu</string>
     <string name="action_contact_details">Detaily kontaktu</string>
     <string name="action_muc_details">Detaily skupinového chatu</string>
     <string name="channel_details">Detaily kanálu</string>
@@ -180,8 +179,6 @@
     <string name="could_not_destroy_channel">Nebylo možné zrušit kanál</string>
     <string name="joining_conference">Připojuji se ke skupinovému chatu…</string>
     <string name="leave">Odejít</string>
-    <string name="contact_added_you">Kontakt přidán do seznamu</string>
-    <string name="add_back">Opět přidat</string>
     <string name="contact_has_read_up_to_this_point">%s dočetl(a) až sem</string>
     <string name="contacts_have_read_up_to_this_point">%s dočetli až sem</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s +%2$d ostatní(ch) dočetli až sem</string>
@@ -309,17 +306,6 @@
     <string name="location">Pozice</string>
     <string name="title_undo_swipe_out_group_chat">Opustil(a) soukromý skupinový chat</string>
     <string name="title_undo_swipe_out_channel">Opustil(a) veřejný kanál</string>
-    <string name="pref_remove_trusted_certificates_title">Odstranit certifikáty</string>
-    <string name="pref_remove_trusted_certificates_summary">Smazat ručně povolené certifikáty</string>
-    <string name="toast_no_trusted_certs">Žádné ručně povolené certifikáty</string>
-    <string name="dialog_manage_certs_title">Odstranit certifikáty</string>
-    <string name="dialog_manage_certs_positivebutton">Smazat výběr</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d certifikát smazán</item>
-        <item quantity="few">%d certifikáty smazány</item>
-        <item quantity="many">%d certifikátů smazáno</item>
-        <item quantity="other">%d certifikátů smazáno</item>
-    </plurals>
     <string name="pref_quick_action">Rychlá akce</string>
     <string name="choose_quick_action">Vybrat rychlou akci</string>
     <string name="search_contacts">Prohledat kontakty</string>
@@ -408,7 +394,6 @@
     <string name="type_console">Konzole</string>
     <string name="missing_internet_permission">Udělte povolení pro přístup na Internet</string>
     <string name="me">Já</string>
-    <string name="contact_asks_for_presence_subscription">Kontakt žádá informace o změnách stavu</string>
     <string name="allow">Povolit</string>
     <string name="no_permission_to_access_x">Chybí oprávnění přistupovat k %s</string>
     <string name="remote_server_not_found">Vzdálený server nebyl nalezen</string>
@@ -490,11 +475,6 @@
     <string name="copy_to_clipboard">Kopírovat do schránky</string>
     <string name="message_copied_to_clipboard">Zpráva zkopírována do schránky</string>
     <string name="message">Zpráva</string>
-    <string name="mtm_accept_cert">Přijmout neznámý certifikát?</string>
-    <string name="mtm_trust_anchor">Certifikát není podepsaný žádnou známou certifikační autoritou.</string>
-    <string name="mtm_connect_anyway">Chcete se přesto připojit?</string>
-    <string name="mtm_cert_details">Detaily certifikátu:</string>
-    <string name="once">Jednou</string>
     <string name="qr_code_scanner_needs_access_to_camera">Skener kódů QR potřebuje přístup k fotoaparátu</string>
     <string name="pref_scroll_to_bottom">Posunout na konec</string>
     <string name="pref_scroll_to_bottom_summary">Posunout na konec po odeslání zprávy</string>
@@ -569,7 +549,6 @@
     <string name="yes">Ano</string>
     <string name="no">Ne</string>
     <string name="too_many_attempts">Příliš mnoho pokusů</string>
-    <string name="reject_request">Odmítnout žádost</string>
     <string name="install_orbot">Instalovat Orbot</string>
     <string name="start_orbot">Spustit Orbot</string>
     <string name="no_market_app_installed">Není nainstalován žádný správce aplikací.</string>
@@ -718,9 +697,6 @@
     <string name="pref_allow_screenshots">Povolit snímky obrazovky</string>
     <string name="pref_allow_screenshots_summary">Zobrazit obsah aplikace v přepínači aplikací a povolit snímky obrazovky</string>
     <string name="pref_category_e2ee">Koncové šifrování</string>
-    <string name="pref_title_trust_system_ca_store">Certifikační autority</string>
-    <string name="detect_mim">Požadovat channel binding</string>
-    <string name="pref_title_trust_system_ca_store_summary">Důvěřovat systémovým CA certifikátům</string>
     <string name="pref_privacy_summary">Oznámení o psaní, naposledy viděn, dostupnost</string>
     <string name="contact_list_integration_not_available">Propojení se seznamem kontaktů není k dispozici</string>
     <string name="remove_bookmark_and_close">Přejete si odstranit záložku pro %s a archivovat chat?</string>
@@ -731,7 +707,6 @@
     <string name="report_spam">Nahlásit spam</string>
     <string name="pref_title_security">Zabezpečení</string>
     <string name="pref_summary_security">E2E šifrování, slepá důvěra před ověřením, detekce MITM</string>
-    <string name="detect_mim_summary">Channel binding může detekovat některé útoky typu machine-in-the-middle</string>
     <string name="pref_summary_appearance">Téma, barvy, snímky obrazovky, vstup</string>
     <string name="title_activity_share_with">Sdílet s…</string>
     <string name="pref_use_colorful_bubbles">Barevné bubliny chatu</string>
@@ -766,7 +741,6 @@
     <string name="rtp_state_retracted">Odvolaný hovor</string>
     <string name="pref_category_receiving">Přijímané</string>
     <string name="pref_category_sending">Odesílané</string>
-    <string name="pref_category_server_connection">Připojení k serveru</string>
     <string name="could_not_modify_call">Nebylo možné upravit hovor</string>
     <string name="your_avatar_tap_to_select_new_avatar">Váš avatar. Klepnutím vyberte nový avatar z galerie.</string>
     <string name="video_is_disabled_tap_to_enable">Video je vypnuto. Klepněte pro zapnutí.</string>

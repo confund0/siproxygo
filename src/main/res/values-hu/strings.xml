@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Beállítások</string>
     <string name="action_accounts">Fiókok kezelése</string>
-    <string name="action_account">Fiók kezelése</string>
     <string name="action_contact_details">Partner részletei</string>
     <string name="action_muc_details">Csoportos csevegés részletei</string>
     <string name="channel_details">Csatorna részletei</string>
@@ -179,8 +178,6 @@
     <string name="could_not_destroy_channel">Nem sikerült megszüntetni a csatornát</string>
     <string name="joining_conference">Csatlakozás csoportos csevegéshez…</string>
     <string name="leave">Kilépés</string>
-    <string name="contact_added_you">A partner hozzáadta Önt a partnerlistához</string>
-    <string name="add_back">Én is hozzáadom</string>
     <string name="contact_has_read_up_to_this_point">%s elolvasta eddig a pontig</string>
     <string name="contacts_have_read_up_to_this_point">%s elolvasta eddig a pontig</string>
     <string name="everyone_has_read_up_to_this_point">Mindenki elolvasta eddig a pontig</string>
@@ -301,15 +298,6 @@
     <string name="location">Hely</string>
     <string name="title_undo_swipe_out_group_chat">Kilépett a személyes csoportos csevegésből</string>
     <string name="title_undo_swipe_out_channel">Kilépett a nyilvános csatornából</string>
-    <string name="pref_remove_trusted_certificates_title">Tanúsítványok eltávolítása</string>
-    <string name="pref_remove_trusted_certificates_summary">Kézzel jóváhagyott tanúsítványok törlése</string>
-    <string name="toast_no_trusted_certs">Nincsenek kézzel jóváhagyott tanúsítványok</string>
-    <string name="dialog_manage_certs_title">Tanúsítványok eltávolítása</string>
-    <string name="dialog_manage_certs_positivebutton">Kijelölés törlése</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d tanúsítvány törölve</item>
-        <item quantity="other">%d tanúsítvány törölve</item>
-    </plurals>
     <string name="pref_quick_action">Gyors művelet</string>
     <string name="choose_quick_action">Gyors művelet kiválasztása</string>
     <string name="search_contacts">Partnerek keresése</string>
@@ -389,7 +377,6 @@
     <string name="type_console">Konzol</string>
     <string name="missing_internet_permission">Engedélyezze az internet használatát</string>
     <string name="me">Én</string>
-    <string name="contact_asks_for_presence_subscription">A partner jelenlét-feliratkozást kér</string>
     <string name="allow">Engedélyezés</string>
     <string name="no_permission_to_access_x">Nincs jogosultság hozzáférni ehhez: %s</string>
     <string name="remote_server_not_found">A távoli kiszolgáló nem található</string>
@@ -458,11 +445,6 @@
     <string name="copy_to_clipboard">Másolás a vágólapra</string>
     <string name="message_copied_to_clipboard">Üzenet a vágólapra másolva</string>
     <string name="message">Üzenet</string>
-    <string name="mtm_accept_cert">Elfogadja az ismeretlen tanúsítványt?</string>
-    <string name="mtm_trust_anchor">A kiszolgáló tanúsítványa nincs aláírva egy ismert hitelesítésszolgáltató által.</string>
-    <string name="mtm_connect_anyway">Mindenképp szeretne csatlakozni?</string>
-    <string name="mtm_cert_details">Tanúsítvány részletei:</string>
-    <string name="once">Egyszer</string>
     <string name="qr_code_scanner_needs_access_to_camera">A QR-kód olvasónak kamera-hozzáférésre van szüksége</string>
     <string name="pref_scroll_to_bottom">Görgessen az aljára</string>
     <string name="pref_scroll_to_bottom_summary">Görgessen le egy üzenet elküldése után</string>
@@ -534,7 +516,6 @@
     <string name="yes">Igen</string>
     <string name="no">Nem</string>
     <string name="too_many_attempts">Túl sok próbálkozás</string>
-    <string name="reject_request">Kérés elutasítása</string>
     <string name="install_orbot">Orbot telepítése</string>
     <string name="start_orbot">Orbot indítása</string>
     <string name="no_market_app_installed">Nincs bolti alkalmazás telepítve.</string>
@@ -682,11 +663,6 @@
     <string name="pref_light_dark_mode">Világos/sötét mód</string>
     <string name="pref_allow_screenshots">Képernyőképek engedélyezése</string>
     <string name="pref_allow_screenshots_summary">Alkalmazás tartalmának megjelenítése az alkalmazásváltóban és a képernyőképek készítésének engedélyezése</string>
-    <string name="detect_mim">Csatorna összekapcsolás szükséges</string>
-    <string name="pref_title_trust_system_ca_store">Tanúsítványkiadó</string>
-    <string name="pref_title_trust_system_ca_store_summary">Bízzon a rendszer hitelesítésszolgáltatói tanúsítványaiban</string>
-    <string name="detect_mim_summary">A csatorna összekapcsolás képes felismerni néhány machine-in-the-middle támadást</string>
-    <string name="pref_category_server_connection">Szerver kapcsolat</string>
     <string name="pref_category_operating_system">Operációs rendszer</string>
     <plurals name="n_missed_calls_from_m_contacts">
         <item quantity="one">%1$d nem fogadott hívás %2$d partnertől</item>

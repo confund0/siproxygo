@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Preferències</string>
     <string name="action_accounts">Gestiona els comptes</string>
-    <string name="action_account">Administrar compte</string>
     <string name="action_contact_details">Detalls del contacte</string>
     <string name="action_muc_details">Detalls del xat de grup</string>
     <string name="channel_details">Detalls del canal</string>
@@ -176,8 +175,6 @@
     <string name="could_not_destroy_channel">No es va poder destruir el canal</string>
     <string name="joining_conference">S\'està unint al xat de grup…</string>
     <string name="leave">Surt</string>
-    <string name="contact_added_you">S\'ha afegit el contacte a la llista de contactes</string>
-    <string name="add_back">Afegeix de nou</string>
     <string name="contact_has_read_up_to_this_point">%s ha llegit fins aquí</string>
     <string name="contacts_have_read_up_to_this_point">%s han llegit fins aquí</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s +%2$d uns altres han llegit fins a aquest punt</string>
@@ -305,16 +302,6 @@
     <string name="location">Localització</string>
     <string name="title_undo_swipe_out_group_chat">Deixar el xat de grup privat</string>
     <string name="title_undo_swipe_out_channel">Canal públic de l\'esquerra</string>
-    <string name="pref_remove_trusted_certificates_title">Eliminar certificats</string>
-    <string name="pref_remove_trusted_certificates_summary">Esborrar certificats aprovats manualment</string>
-    <string name="toast_no_trusted_certs">No hi ha certificats aprovats manualment</string>
-    <string name="dialog_manage_certs_title">Esborrar certificats</string>
-    <string name="dialog_manage_certs_positivebutton">Esborrar selecció</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d certificat esborrat</item>
-        <item quantity="many">%d certificats esborrats</item>
-        <item quantity="other">%d certificats esborrats</item>
-    </plurals>
     <string name="pref_quick_action">Acció ràpida</string>
     <string name="choose_quick_action">Trieu una acció ràpida</string>
     <string name="search_contacts">Buscar contactes</string>
@@ -395,7 +382,6 @@
     <string name="type_console">Consola</string>
     <string name="missing_internet_permission">Concedir el permís d\'ús d\'Internet</string>
     <string name="me">Jo</string>
-    <string name="contact_asks_for_presence_subscription">El contacte demana la subscripció a la presència</string>
     <string name="allow">Permetre</string>
     <string name="no_permission_to_access_x">No hi ha permís per accedir %s</string>
     <string name="remote_server_not_found">El servidor remot no s\'ha trobat</string>
@@ -470,11 +456,6 @@
     <string name="copy_to_clipboard">Còpia</string>
     <string name="message_copied_to_clipboard">Missatge copiat al portapapers</string>
     <string name="message">Missatge</string>
-    <string name="mtm_accept_cert">Voleu acceptar un certificat desconegut?</string>
-    <string name="mtm_trust_anchor">El certificat del servidor no està signat per una autoritat de certificació coneguda.</string>
-    <string name="mtm_connect_anyway">Voleu connectar de totes maneres?</string>
-    <string name="mtm_cert_details">Detalls del certificat:</string>
-    <string name="once">Un cop</string>
     <string name="qr_code_scanner_needs_access_to_camera">L\'escàner de codi QR necessita accés a la càmera</string>
     <string name="pref_scroll_to_bottom">Desplaça\'t cap a la part inferior</string>
     <string name="pref_scroll_to_bottom_summary">Desplaceu-vos cap avall després d\'enviar un missatge</string>
@@ -548,7 +529,6 @@
     <string name="yes">Si</string>
     <string name="no">No</string>
     <string name="too_many_attempts">Massa intents</string>
-    <string name="reject_request">Rebutjar la sol·licitud</string>
     <string name="install_orbot">Instal·lar Orbot</string>
     <string name="start_orbot">Iniciar Orbot</string>
     <string name="no_market_app_installed">No hi ha cap aplicació de venda instal·lada.</string>
@@ -770,11 +750,6 @@
     <string name="pref_allow_screenshots">Permet les captures de pantalla</string>
     <string name="pref_allow_screenshots_summary">Mostra el contingut de l\'aplicació al selector d\'aplicacions i permet fer captures de pantalla</string>
     <string name="pref_category_e2ee">Xifratge d\'extrem a extrem</string>
-    <string name="pref_title_trust_system_ca_store">Autoritats de certificació</string>
-    <string name="pref_title_trust_system_ca_store_summary">Confia en els certificats de CA del sistema</string>
-    <string name="detect_mim">Requereix vinculació de canal</string>
-    <string name="detect_mim_summary">El lligam de canals pot detectar alguns atacs d\'intermediari</string>
-    <string name="pref_category_server_connection">Connexió al servidor</string>
     <string name="pref_category_operating_system">Sistema operatiu</string>
     <string name="pref_privacy_summary">Notificacions d\'escriptura, Última connexió, Relés P2P</string>
     <string name="pref_keyboard_options">Teclat</string>

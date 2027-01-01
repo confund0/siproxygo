@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.0.4 (2027-01-01)
+
+- Group invites no longer join by themselves. Each invite shows a notification and an
+  entry in the new Invites page (menu), with Join, Reject and Block, and a history of
+  your answers.
+- Contact requests show the same way, with Allow, Deny and Block, instead of a chat
+  with an "Add back" button.
+- A group you join is saved to your account, so it comes back on your other devices
+  and after you add the account again.
+- A new or added-again account shows your recent chats from the server archive.
+- Manage accounts: a "New account" button.
+- Discover channels: your own server's search lists all its rooms. Each row shows the
+  participant count with a person icon and a ticket icon for invite-only rooms. A
+  filter keeps rooms within a participant range.
+- Deleting an account also removes its encryption key from the server.
+- Settings, Security: the TLS and certificate settings are removed for now; they come
+  back in a later version.
+- Fixes for calls (ringing, screen rotation, crashes at the end of a call), group
+  participant lists, scrolling back in history and slow contact loading.
+- Security and privacy fixes. Update recommended.
+- XMPP runs on [siproxygo-lib](https://github.com/confund0/siproxygo-lib) v0.5.0.
+
 ## 0.0.3 (2026-12-30)
 
 - Discover channels searches the public channel directory at search.jabber.network. It

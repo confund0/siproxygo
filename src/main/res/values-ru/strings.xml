@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Настройки</string>
     <string name="action_accounts">Управление аккаунтами</string>
-    <string name="action_account">Управление аккаунтом</string>
     <string name="action_contact_details">Сведения о контакте</string>
     <string name="action_muc_details">Подробности конференции</string>
     <string name="channel_details">Сведения о канале</string>
@@ -191,8 +190,6 @@
     <string name="could_not_destroy_channel">Невозможно уничтожить канал</string>
     <string name="joining_conference">Вход в конференцию…</string>
     <string name="leave">Покинуть</string>
-    <string name="contact_added_you">Собеседник добавил вас в список контактов</string>
-    <string name="add_back">Добавить в ответ</string>
     <string name="contact_has_read_up_to_this_point">%s прочитал(а) досюда</string>
     <string name="contacts_have_read_up_to_this_point">%s прочитали досюда</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s + ещё %2$d прочитали досюда</string>
@@ -324,17 +321,6 @@
     <string name="location">Местоположение</string>
     <string name="title_undo_swipe_out_group_chat">Покинул(а) приватную конференцию</string>
     <string name="title_undo_swipe_out_channel">Покинул(а) публичный канал</string>
-    <string name="pref_remove_trusted_certificates_title">Удалить сертификаты</string>
-    <string name="pref_remove_trusted_certificates_summary">Удалить сертификаты, подтверждённые вручную</string>
-    <string name="toast_no_trusted_certs">Не найдено сертификатов, подтверждённых вручную</string>
-    <string name="dialog_manage_certs_title">Удалить сертификаты</string>
-    <string name="dialog_manage_certs_positivebutton">Удалить отмеченные</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">Удалён %d сертификат</item>
-        <item quantity="few">Удалены %d сертификата</item>
-        <item quantity="many">Удалено %d сертификатов</item>
-        <item quantity="other">Удалено %d сертификатов</item>
-    </plurals>
     <string name="pref_quick_action">Быстрое действие</string>
     <string name="choose_quick_action">Выбрать быстрое действие</string>
     <string name="search_contacts">Поиск контактов</string>
@@ -426,7 +412,6 @@
     <string name="type_console">Консоль</string>
     <string name="missing_internet_permission">Требуется доступ к интернету</string>
     <string name="me">Я</string>
-    <string name="contact_asks_for_presence_subscription">Контакт запрашивает подписку</string>
     <string name="allow">Разрешить</string>
     <string name="no_permission_to_access_x">Нет доступа к %s</string>
     <string name="remote_server_not_found">Удалённый сервер не найден</string>
@@ -508,11 +493,6 @@
     <string name="copy_to_clipboard">Копировать</string>
     <string name="message_copied_to_clipboard">Сообщение скопировано в буфер обмена</string>
     <string name="message">Сообщение</string>
-    <string name="mtm_accept_cert">Принять неизвестный сертификат?</string>
-    <string name="mtm_trust_anchor">Этот сертификат сервера не подписан ни одним из известных центров сертификации.</string>
-    <string name="mtm_connect_anyway">Всё равно подключиться?</string>
-    <string name="mtm_cert_details">Детали сертификата:</string>
-    <string name="once">Один раз</string>
     <string name="qr_code_scanner_needs_access_to_camera">Сканеру QR-кода необходим доступ к камере</string>
     <string name="pref_scroll_to_bottom">Прокручивать вниз</string>
     <string name="pref_scroll_to_bottom_summary">Прокручивать вниз после отправки сообщения</string>
@@ -589,7 +569,6 @@
     <string name="yes">Да</string>
     <string name="no">Нет</string>
     <string name="too_many_attempts">Слишком много попыток</string>
-    <string name="reject_request">Отклонить запрос</string>
     <string name="install_orbot">Установить Orbot</string>
     <string name="start_orbot">Запустить Orbot</string>
     <string name="no_market_app_installed">Не установлен магазин приложений.</string>
@@ -764,7 +743,6 @@
     <string name="pref_light_dark_mode">Светлая/тёмная тема</string>
     <string name="pref_allow_screenshots_summary">Показывать содержимое экрана приложения в переключателе и разрешить делать снимки экрана</string>
     <string name="pref_category_e2ee">Сквозное шифрование</string>
-    <string name="pref_title_trust_system_ca_store">Удостоверяющие центры</string>
     <string name="pref_category_operating_system">Операционная система</string>
     <string name="pref_privacy_summary">Индикация ввода, последняя активность, P2P</string>
     <string name="pref_category_application">Приложение</string>
@@ -775,14 +753,10 @@
     <string name="pref_summary_security">Сквозное шифрование, слепое доверие до подтверждения, обнаружение атаки посредника</string>
     <string name="send_encrypted_message">Зашифрованное сообщение</string>
     <string name="corresponding_chats_closed">Соответствующие беседы архивированы.</string>
-    <string name="pref_title_trust_system_ca_store_summary">Доверять сертификатам системных УЦ</string>
     <string name="pref_accept_invites_from_strangers_summary">Принимать приглашения в конференции от неизвестных</string>
     <string name="unsupported_operation">Операция не поддерживается</string>
     <string name="pref_fullscreen_notification">Полноэкранные уведомления</string>
     <string name="pref_fullscreen_notification_summary">Разрешить приложению показывать экраны входящих звонков при заблокированном экране</string>
-    <string name="detect_mim">Требовать привязку канала</string>
-    <string name="detect_mim_summary">Привязка канала может обнаружить некоторые атаки посредником</string>
-    <string name="pref_category_server_connection">Соединение с сервером</string>
     <string name="pref_accept_invites_from_strangers">Приглашения от неизвестных</string>
     <string name="pref_category_engagement_notifications">Уведомления о взаимодействии</string>
     <string name="call_is_using_earpiece_tap_to_switch_to_speaker">Звонок через наушники. Нажмите для переключения на динамик.</string>
@@ -850,8 +824,6 @@
         <item quantity="many">%1$d участников</item>
         <item quantity="other">%1$d участников</item>
     </plurals>
-    <string name="strong_transport_security">Строгая транспортная безопасность</string>
-    <string name="require_tls_v1_3">Требовать протокол безопасности транспортного уровня (TLS) версии 1.3 для всех соединений</string>
     <string name="empty_conversations_list_hint">После начала новой беседы она появится в этом списке</string>
     <string name="account_status_tls_error_untrusted">Недоверенный сертификат</string>
     <string name="account_status_tls_error_protocol">Слабая транспортная безопасность (нет TLS 1.3)</string>

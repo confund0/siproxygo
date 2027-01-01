@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">設定</string>
     <string name="action_accounts">管理帳戶</string>
-    <string name="action_account">管理帳戶</string>
     <string name="action_contact_details">聯絡人詳細資料</string>
     <string name="action_muc_details">群組聊天詳細資料</string>
     <string name="channel_details">頻道詳細資料</string>
@@ -166,8 +165,6 @@
     <string name="could_not_destroy_channel">無法解散頻道</string>
     <string name="joining_conference">正在加入群組聊天…</string>
     <string name="leave">離開</string>
-    <string name="contact_added_you">聯絡人已新增至你的聯絡人清單</string>
-    <string name="add_back">新增回</string>
     <string name="contact_has_read_up_to_this_point">%s 已讀到這裡</string>
     <string name="contacts_have_read_up_to_this_point">%s 已讀到這裡</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s 和其他 %2$d 已讀到這裡</string>
@@ -291,14 +288,6 @@
     <string name="location">位置</string>
     <string name="title_undo_swipe_out_group_chat">離開私人群組聊天</string>
     <string name="title_undo_swipe_out_channel">離開了公用頻道</string>
-    <string name="pref_remove_trusted_certificates_title">移除憑證</string>
-    <string name="pref_remove_trusted_certificates_summary">刪除手動核准的憑證</string>
-    <string name="toast_no_trusted_certs">沒有手動核准的憑證</string>
-    <string name="dialog_manage_certs_title">移除憑證</string>
-    <string name="dialog_manage_certs_positivebutton">刪除選取項目</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="other">%d 個憑證已刪除</item>
-    </plurals>
     <string name="pref_quick_action">快速動作</string>
     <string name="choose_quick_action">選擇快速動作</string>
     <string name="search_contacts">搜尋聯絡人</string>
@@ -379,7 +368,6 @@
     <string name="type_console">主機</string>
     <string name="missing_internet_permission">授予網際網路存取權</string>
     <string name="me">我</string>
-    <string name="contact_asks_for_presence_subscription">聯絡人要求線上狀態訂閱</string>
     <string name="allow">允許</string>
     <string name="no_permission_to_access_x">沒有 %s 存取權</string>
     <string name="remote_server_not_found">找不到遠端伺服器</string>
@@ -441,11 +429,6 @@
     <string name="copy_to_clipboard">複製到剪貼簿</string>
     <string name="message_copied_to_clipboard">訊息已複製到剪貼簿</string>
     <string name="message">訊息</string>
-    <string name="mtm_accept_cert">接受未知憑證？</string>
-    <string name="mtm_trust_anchor">伺服器憑證是由不明的憑證簽發單位所簽署。</string>
-    <string name="mtm_connect_anyway">你仍然想連線嗎？</string>
-    <string name="mtm_cert_details">憑證詳細資料：</string>
-    <string name="once">僅一次</string>
     <string name="qr_code_scanner_needs_access_to_camera">二維條碼掃描器需要相機權限</string>
     <string name="pref_scroll_to_bottom">捲動至底部</string>
     <string name="pref_scroll_to_bottom_summary">傳送訊息後向下捲動</string>
@@ -519,7 +502,6 @@
     <string name="yes">是</string>
     <string name="no">否</string>
     <string name="too_many_attempts">太多的嘗試</string>
-    <string name="reject_request">拒絕要求</string>
     <string name="install_orbot">安裝 Orbot</string>
     <string name="start_orbot">啟動 Orbot</string>
     <string name="no_market_app_installed">尚未安裝市集應用程式。</string>
@@ -700,11 +682,6 @@
     <string name="pref_title_security">安全性</string>
     <string name="pref_attachments_summary">文件大小、圖片壓縮、影片質量</string>
     <string name="notifications">通知</string>
-    <string name="pref_title_trust_system_ca_store">證書頒發機構</string>
-    <string name="pref_title_trust_system_ca_store_summary">信任系統的 CA 證書</string>
-    <string name="detect_mim">需要通道綁定</string>
-    <string name="detect_mim_summary">通道綁定可以檢測某些中間人攻擊</string>
-    <string name="pref_category_server_connection">伺服器連接</string>
     <string name="pref_category_operating_system">作業系統</string>
     <string name="pref_privacy_summary">輸入通知、最後在線、在線狀態</string>
     <string name="pref_keyboard_options">鍵盤</string>

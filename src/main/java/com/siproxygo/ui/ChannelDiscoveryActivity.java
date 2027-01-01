@@ -21,6 +21,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.siproxygo.AppSettings;
 import com.siproxygo.R;
 import com.siproxygo.databinding.ActivityChannelDiscoveryBinding;
+import com.siproxygo.databinding.DialogChannelParticipantsFilterBinding;
 import com.siproxygo.entities.Account;
 import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.Room;
@@ -232,7 +233,13 @@ public class ChannelDiscoveryActivity extends XmppActivity
             }
         }
         final List<Room> filtered =
-                new ArrayList<>(ChannelFilter.apply(lastResults, scripts, filterServers()));
+                new ArrayList<>(
+                        ChannelFilter.apply(
+                                lastResults,
+                                scripts,
+                                filterServers(),
+                                appSettings.getChannelFilterMinUsers(),
+                                appSettings.getChannelFilterMaxUsers()));
         Collections.sort(filtered);
         adapter.submitList(filtered);
         binding.progressBar.setVisibility(View.GONE);
@@ -276,6 +283,9 @@ public class ChannelDiscoveryActivity extends XmppActivity
             return true;
         } else if (itemId == R.id.action_show_filter) {
             showServerFilterDialog();
+            return true;
+        } else if (itemId == R.id.action_participants_filter) {
+            showParticipantsFilterDialog();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -342,6 +352,49 @@ public class ChannelDiscoveryActivity extends XmppActivity
                         onBackendConnected();
                     }
                 });
+    }
+
+    private void showParticipantsFilterDialog() {
+        final AppSettings appSettings = new AppSettings(this);
+        final DialogChannelParticipantsFilterBinding binding =
+                DataBindingUtil.inflate(
+                        getLayoutInflater(),
+                        R.layout.dialog_channel_participants_filter,
+                        null,
+                        false);
+        final int min = appSettings.getChannelFilterMinUsers();
+        final int max = appSettings.getChannelFilterMaxUsers();
+        if (min > 0) {
+            binding.from.setText(String.valueOf(min));
+        }
+        if (max > 0) {
+            binding.to.setText(String.valueOf(max));
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.channel_filter_participants_title)
+                .setView(binding.getRoot())
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(
+                        R.string.ok,
+                        (dialog, which) -> {
+                            final int from = parseOrZero(binding.from.getText());
+                            final int to = parseOrZero(binding.to.getText());
+                            if (to > 0 && from > to) {
+                                appSettings.setChannelFilterUserRange(to, from);
+                            } else {
+                                appSettings.setChannelFilterUserRange(from, to);
+                            }
+                            applyFilterAndSubmit();
+                        })
+                .show();
+    }
+
+    private static int parseOrZero(final CharSequence text) {
+        try {
+            return text == null || text.length() == 0 ? 0 : Integer.parseInt(text.toString());
+        } catch (final NumberFormatException e) {
+            return 0;
+        }
     }
 
     private String scriptLabel(final Script script) {

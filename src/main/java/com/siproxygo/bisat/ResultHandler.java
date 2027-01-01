@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class ResultHandler {
@@ -13,6 +12,8 @@ public final class ResultHandler {
     public static final GlueError NOT_CONNECTED = new GlueError("notConnected", "not connected");
 
     public static final GlueError STOPPED = new GlueError("stopped", "stopped");
+
+    public static final GlueError FAILED = new GlueError("failed", "failed");
 
     static final GlueError CANCELED = new GlueError("canceled", "canceled");
 
@@ -49,11 +50,8 @@ public final class ResultHandler {
     }
 
     public void handle(final String kind, final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", kind, "account", jid());
+        final JSONObject event = EventPipe.parse(kind, json, jid());
+        if (event == null) {
             return;
         }
         final String id = event.optString("id");

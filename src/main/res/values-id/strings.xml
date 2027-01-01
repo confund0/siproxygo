@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Pengaturan</string>
     <string name="action_accounts">Pengaturan Akun</string>
-    <string name="action_account">Pengaturan akun</string>
     <string name="action_contact_details">Detil Kontak</string>
     <string name="action_muc_details">Detil percakapan grup</string>
     <string name="channel_details">Detil channel </string>
@@ -172,8 +171,6 @@
     <string name="could_not_destroy_channel">Tidak dapat menghapus channel</string>
     <string name="joining_conference">Bergabung ke percakapan grup...</string>
     <string name="leave">Tinggalkan</string>
-    <string name="contact_added_you">Kontak ditambahkan ke daftar anda</string>
-    <string name="add_back">Tambah kembali</string>
     <string name="contact_has_read_up_to_this_point">%s telah membaca hingga disini</string>
     <string name="contacts_have_read_up_to_this_point">%s telah dibaca sampai posisi ini</string>
     <string name="publish">Publikasi</string>
@@ -260,14 +257,6 @@
     <string name="pref_chat_states">Notifikasi ketik pesan</string>
     <string name="show_location">Tampilkan lokasi</string>
     <string name="location">Lokasi</string>
-    <string name="pref_remove_trusted_certificates_title">Hapus sertifikat</string>
-    <string name="pref_remove_trusted_certificates_summary">Hapus sertifikat yang disahkan secara manual</string>
-    <string name="toast_no_trusted_certs">Tidak ada sertifikat yang disahkan secara manual</string>
-    <string name="dialog_manage_certs_title">Hapus sertifikat</string>
-    <string name="dialog_manage_certs_positivebutton">Hapus seleksi</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="other">%d sertifikat dihapus</item>
-    </plurals>
     <string name="pref_quick_action">Aksi Cepat</string>
     <string name="choose_quick_action">Pilih aksi cepat</string>
     <string name="send_private_message">Kirim pesan pribadi</string>
@@ -356,7 +345,6 @@
     <string name="ongoing_calls_channel_name">Telepon keluar</string>
     <string name="back">kembali</string>
     <string name="yes">Ya</string>
-    <string name="reject_request">Tolak permintaan</string>
     <string name="create_dialog_channel_name">Nama Channel</string>
     <string name="xmpp_address">alamat XMPP</string>
     <string name="creating_channel">Buat channel publik...</string>

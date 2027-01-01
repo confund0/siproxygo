@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Configurações</string>
     <string name="action_accounts">Gerenciar contas</string>
-    <string name="action_account">Gerenciar conta</string>
     <string name="action_contact_details">Detalhes do contato</string>
     <string name="action_muc_details">Detalhes do grupo</string>
     <string name="channel_details">Detalhes do canal</string>
@@ -179,8 +178,6 @@
     <string name="could_not_destroy_channel">Não foi possível destruir o canal</string>
     <string name="joining_conference">Entrando no grupo…</string>
     <string name="leave">Sair</string>
-    <string name="contact_added_you">O contato te adicionou à sua lista de contatos</string>
-    <string name="add_back">Adicionar novamente</string>
     <string name="contact_has_read_up_to_this_point">%s leu até aqui</string>
     <string name="contacts_have_read_up_to_this_point">%s leram até aqui</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s e mais %2$d outras pessoas leram até aqui</string>
@@ -309,16 +306,6 @@
     <string name="location">Localização</string>
     <string name="title_undo_swipe_out_group_chat">Saiu do grupo privado</string>
     <string name="title_undo_swipe_out_channel">Saiu do canal público</string>
-    <string name="pref_remove_trusted_certificates_title">Remover certificados</string>
-    <string name="pref_remove_trusted_certificates_summary">Apagar certificados aprovados manualmente</string>
-    <string name="toast_no_trusted_certs">Nenhum certificado aprovado manualmente</string>
-    <string name="dialog_manage_certs_title">Remover certificados</string>
-    <string name="dialog_manage_certs_positivebutton">Apagar seleção</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d certificado apagado</item>
-        <item quantity="many">%d de certificados apagados</item>
-        <item quantity="other">%d certificados apagados</item>
-    </plurals>
     <string name="pref_quick_action">Ação rápida</string>
     <string name="choose_quick_action">Selecionar ação rápida</string>
     <string name="search_contacts">Buscar contatos</string>
@@ -406,7 +393,6 @@
     <string name="type_console">Console</string>
     <string name="missing_internet_permission">Permissão de internet necessária</string>
     <string name="me">Eu</string>
-    <string name="contact_asks_for_presence_subscription">O contato está solicitando poder acompanhar sua presença</string>
     <string name="allow">Permitir</string>
     <string name="no_permission_to_access_x">Sem permissão para acessar %s</string>
     <string name="remote_server_not_found">O servidor remoto não foi encontrado</string>
@@ -484,11 +470,6 @@
     <string name="copy_to_clipboard">Copiar</string>
     <string name="message_copied_to_clipboard">Mensagem copiada pra área de transferência</string>
     <string name="message">Mensagem</string>
-    <string name="mtm_accept_cert">Aceitar certificado desconhecido?</string>
-    <string name="mtm_trust_anchor">O servidor do certificado não foi assinado por uma autoridade certificadora reconhecida.</string>
-    <string name="mtm_connect_anyway">Deseja se conectar mesmo assim?</string>
-    <string name="mtm_cert_details">Detalhes do certificado:</string>
-    <string name="once">Uma vez</string>
     <string name="qr_code_scanner_needs_access_to_camera">O leitor de código QR precisa de acesso à câmera</string>
     <string name="pref_scroll_to_bottom">Rolar para baixo</string>
     <string name="pref_scroll_to_bottom_summary">Rolar até o final após enviar uma mensagem</string>
@@ -565,7 +546,6 @@
     <string name="yes">Sim</string>
     <string name="no">Não</string>
     <string name="too_many_attempts">Muitas tentativas</string>
-    <string name="reject_request">Rejeitar solicitação</string>
     <string name="install_orbot">Instalar Orbot</string>
     <string name="start_orbot">Iniciar Orbot</string>
     <string name="no_market_app_installed">Nenhum app de loja instalado.</string>
@@ -699,7 +679,6 @@
     <string name="pref_summary_security">Criptografia de ponta-a-ponta, confiança cega antes de verificação, detecção de MITM</string>
     <string name="notifications">Notificações</string>
     <string name="pref_attachments_summary">Tamanho do arquivo, compressão de imagem, qualidade de vídeo</string>
-    <string name="pref_title_trust_system_ca_store_summary">Confiar nos certificados de AC do sistema</string>
     <string name="contact_list_integration_not_available">A integração de lista de contatos não está disponível</string>
     <string name="log_in">Entrar</string>
     <string name="pref_light_dark_mode">Modo claro/escuro</string>
@@ -712,11 +691,9 @@
     <string name="pref_category_receiving">Ao receber</string>
     <string name="pref_automatic_download">Descarregar automaticamente</string>
     <string name="appearance">Aparência</string>
-    <string name="pref_category_server_connection">Conexão com o servidor</string>
     <string name="pref_category_operating_system">Sistema operacional</string>
     <string name="delete_from_server">Remover conta do servidor</string>
     <string name="pref_category_e2ee">Criptografia de ponta-a-ponta</string>
-    <string name="pref_title_trust_system_ca_store">Autoridades de certificação</string>
     <string name="hide_notification">Ocultar notificação</string>
     <string name="corresponding_chats_closed">As conversas correspondentes foram arquivadas.</string>
     <string name="rtp_state_contact_offline">O contato não está disponível</string>
@@ -756,8 +733,6 @@
     <string name="flip_camera">Virar câmera</string>
     <string name="pref_notifications_summary">Período de espera, toque, vibração, desconhecidos</string>
     <string name="pref_allow_screenshots_summary">Mostrar o conteúdo do app nos recentes e permitir que a tela seja capturada</string>
-    <string name="detect_mim">Exigir vínculo do canal</string>
-    <string name="detect_mim_summary">A vinculação de canal pode detectar alguns ataques de máquina-no-meio</string>
     <string name="pref_privacy_summary">Indicadores de digitação, visto por último, relays P2P</string>
     <string name="pref_keyboard_options">Teclado</string>
     <string name="pref_category_engagement_notifications">Notificações de engajamento</string>
@@ -814,8 +789,6 @@
         <item quantity="many">%1$d de participantes</item>
         <item quantity="other">%1$d participantes</item>
     </plurals>
-    <string name="strong_transport_security">Segurança forte de transporte</string>
-    <string name="require_tls_v1_3">Tornar o uso do TLS versão 1.3 obrigatório para todas as conexões</string>
     <string name="empty_conversations_list_hint">Uma vez que você iniciar uma conversa nova, você verá ela aqui</string>
     <string name="account_status_tls_error_protocol">Segurança de transporte fraca (sem TLS 1.3)</string>
     <string name="account_status_tls_error_untrusted">Certificado não confiado</string>

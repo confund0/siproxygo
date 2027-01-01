@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Einstellungen</string>
     <string name="action_accounts">Konten verwalten</string>
-    <string name="action_account">Konto verwalten</string>
     <string name="action_contact_details">Kontaktdetails</string>
     <string name="action_muc_details">Gruppenchatdetails</string>
     <string name="channel_details">Channeldetails</string>
@@ -180,8 +179,6 @@
     <string name="could_not_destroy_channel">Channel konnte nicht gelöscht werden</string>
     <string name="joining_conference">Gruppenchat beigetreten…</string>
     <string name="leave">Verlassen</string>
-    <string name="contact_added_you">Kontakt hat dich zur Kontaktliste hinzugefügt</string>
-    <string name="add_back">Auch hinzufügen</string>
     <string name="contact_has_read_up_to_this_point">%s hat bis zu diesem Punkt gelesen</string>
     <string name="contacts_have_read_up_to_this_point">%s haben bis zu diesem Punkt gelesen</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s +%2$d andere haben bis zu diesem Punkt gelesen</string>
@@ -312,15 +309,6 @@
     <string name="location">Standort</string>
     <string name="title_undo_swipe_out_group_chat">Privaten Gruppenchat verlassen</string>
     <string name="title_undo_swipe_out_channel">Öffentlichen Channel verlassen</string>
-    <string name="pref_remove_trusted_certificates_title">Zertifikate löschen</string>
-    <string name="pref_remove_trusted_certificates_summary">Manuell bestätigte Zertifikate löschen</string>
-    <string name="toast_no_trusted_certs">Keine manuell bestätigten Zertifikate</string>
-    <string name="dialog_manage_certs_title">Zertifikate löschen</string>
-    <string name="dialog_manage_certs_positivebutton">Auswahl löschen</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d Zertifikat gelöscht</item>
-        <item quantity="other">%d Zertifikate gelöscht</item>
-    </plurals>
     <string name="pref_quick_action">Schnell-Tasten</string>
     <string name="choose_quick_action">Schnell-Taste auswählen</string>
     <string name="search_contacts">Kontakte durchsuchen</string>
@@ -409,7 +397,6 @@
     <string name="type_console">Kommandozeile</string>
     <string name="missing_internet_permission">Internetberechtigung erforderlich</string>
     <string name="me">Ich</string>
-    <string name="contact_asks_for_presence_subscription">Kontakt möchte Online-Status abonnieren</string>
     <string name="allow">Erlauben</string>
     <string name="no_permission_to_access_x">Keine Berechtigung um auf %s zuzugreifen</string>
     <string name="remote_server_not_found">Remote-Server nicht gefunden</string>
@@ -481,11 +468,6 @@
     <string name="copy_to_clipboard">Kopieren</string>
     <string name="message_copied_to_clipboard">Nachricht in die Zwischenablage kopiert</string>
     <string name="message">Nachricht</string>
-    <string name="mtm_accept_cert">Unbekanntes Zertifikat akzeptieren?</string>
-    <string name="mtm_trust_anchor">Das Serverzertifikat wurde nicht von einer bekannten Zertifizierungsstelle signiert.</string>
-    <string name="mtm_connect_anyway">Möchtest du trotzdem eine Verbindung herstellen?</string>
-    <string name="mtm_cert_details">Zertifikatdetails:</string>
-    <string name="once">Einmalig</string>
     <string name="qr_code_scanner_needs_access_to_camera">Der QR-Codescanner benötigt Zugriff auf die Kamera</string>
     <string name="pref_scroll_to_bottom">Nach unten scrollen</string>
     <string name="pref_scroll_to_bottom_summary">Nach dem Senden einer Nachricht nach unten scrollen</string>
@@ -563,7 +545,6 @@
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
     <string name="too_many_attempts">Zu viele Versuche</string>
-    <string name="reject_request">Anfrage ablehnen</string>
     <string name="install_orbot">Orbot installieren</string>
     <string name="start_orbot">Orbot starten</string>
     <string name="no_market_app_installed">Kein App-Store installiert.</string>
@@ -728,12 +709,7 @@
     <string name="pref_light_dark_mode">Hell/Dunkel-Modus</string>
     <string name="pref_allow_screenshots">Bildschirmfotos zulassen</string>
     <string name="pref_allow_screenshots_summary">Anzeigen von App-Inhalten beim App-Wechsel und Erstellen von Screenshots ermöglichen</string>
-    <string name="pref_title_trust_system_ca_store">Zertifizierungsstellen</string>
     <string name="pref_category_engagement_notifications">Benachrichtigungen über Tätigkeit</string>
-    <string name="pref_title_trust_system_ca_store_summary">CA-Zertifikaten des Systems vertrauen</string>
-    <string name="detect_mim_summary">Kanalbindung kann einige Machine-in-the-Middle-Angriffe erkennen</string>
-    <string name="detect_mim">Kanalbindung erfordern</string>
-    <string name="pref_category_server_connection">Serververbindung</string>
     <string name="pref_privacy_summary">Tipp-Benachrichtigung, Zuletzt genutzt, P2P-Verbindungen</string>
     <string name="pref_category_application">Anwendung</string>
     <string name="pref_category_interaction">Interaktion</string>
@@ -807,8 +783,6 @@
         <item quantity="one">%1$d Teilnehmer</item>
         <item quantity="other">%1$d Teilnehmer</item>
     </plurals>
-    <string name="strong_transport_security">Hohe Transportsicherheit</string>
-    <string name="require_tls_v1_3">Erfordert für alle Verbindungen das TLS-Protokoll (Transport Layer Security) Version 1.3</string>
     <string name="empty_conversations_list_hint">Sobald du eine neue Unterhaltung startest, wird sie hier angezeigt</string>
     <string name="account_status_tls_error_protocol">Schwache Transportsicherheit (kein TLS 1.3)</string>
     <string name="account_status_tls_error_untrusted">Nicht vertrauenswürdiges Zertifikat</string>

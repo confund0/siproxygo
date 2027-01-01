@@ -22,11 +22,8 @@ public final class StateHandler {
     }
 
     public void handle(final String json) {
-        final JSONObject event;
-        try {
-            event = new JSONObject(json);
-        } catch (final JSONException e) {
-            BisatLog.w("glue_event_bad", "kind", "state", "account", jid());
+        final JSONObject event = EventPipe.parse("state", json, jid());
+        if (event == null) {
             return;
         }
         final String state = event.optString("state");

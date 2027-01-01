@@ -81,6 +81,19 @@ public class ResultHandlerTest {
     }
 
     @Test
+    public void throwingCallEndsWithFailed() throws Exception {
+        rig.online();
+        rig.connection.call(
+                "Subscribe",
+                glue -> {
+                    throw new IllegalStateException("boom");
+                },
+                result -> ends.add(result.op() + "|" + end(result)));
+        rig.drain();
+        assertEquals(List.of("Subscribe|failed: failed"), ends);
+    }
+
+    @Test
     public void stoppedGlueEndsOpenCalls() throws Exception {
         rig.online();
         call();

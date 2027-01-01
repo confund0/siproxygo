@@ -88,6 +88,8 @@ public interface GoGlue {
 
     String clearOtherDevices();
 
+    String removeOwnDevice();
+
     String joinRoom(String room, String nick, String optionsJson);
 
     String leaveRoom(String room, String status);
@@ -106,6 +108,10 @@ public interface GoGlue {
 
     String directInvite(String room, String to, String password, String reason);
 
+    String declineInvite(String room, String inviter, String reason);
+
+    String dismissInvite(String room);
+
     String setRole(String room, String nick, String role, String reason);
 
     String requestVoice(String room);
@@ -121,8 +127,6 @@ public interface GoGlue {
     String sendRoomMessage(String room, String body, String optionsJson);
 
     String sendRoomEncrypted(String room, String body, String optionsJson);
-
-    String occupants(String room);
 
     String roomServices();
 

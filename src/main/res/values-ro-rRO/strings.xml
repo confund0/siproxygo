@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Setări</string>
     <string name="action_accounts">Configurează conturile</string>
-    <string name="action_account">Configurează contul</string>
     <string name="action_contact_details">Detalii contact</string>
     <string name="action_muc_details">Detalii discuție de grup</string>
     <string name="channel_details">Detalii canal</string>
@@ -183,8 +182,6 @@
     <string name="could_not_destroy_channel">Nu s-a putut distruge canalul</string>
     <string name="joining_conference">Vă alăturați discuției de grup…</string>
     <string name="leave">Paraseste</string>
-    <string name="contact_added_you">Contactul v-a adăugat în lista de contacte</string>
-    <string name="add_back">Adaugă contact</string>
     <string name="contact_has_read_up_to_this_point">%s a citit până aici</string>
     <string name="contacts_have_read_up_to_this_point">%s au citit până aici</string>
     <string name="contacts_and_n_more_have_read_up_to_this_point">%1$s și încă %2$d au citit până aici</string>
@@ -313,16 +310,6 @@
     <string name="location">Locatie</string>
     <string name="title_undo_swipe_out_group_chat">A părăsit discuția de grup privată</string>
     <string name="title_undo_swipe_out_channel">A părăsit canalul public</string>
-    <string name="pref_remove_trusted_certificates_title">Înlătură certificatele</string>
-    <string name="pref_remove_trusted_certificates_summary">Șterge certificatele aprobate manual</string>
-    <string name="toast_no_trusted_certs">Nici un certificat aprobat manual</string>
-    <string name="dialog_manage_certs_title">Înlătură certificatele</string>
-    <string name="dialog_manage_certs_positivebutton">Șterge selecția</string>
-    <plurals name="toast_delete_certificates">
-        <item quantity="one">%d certificat sters</item>
-        <item quantity="few">%d certificate sterse</item>
-        <item quantity="other">%d certificate șterse</item>
-    </plurals>
     <string name="pref_quick_action">Acțiune rapidă</string>
     <string name="choose_quick_action">Alegeți acțiunea rapidă</string>
     <string name="search_contacts">Caută contacte</string>
@@ -414,7 +401,6 @@
     <string name="type_console">Consola</string>
     <string name="missing_internet_permission">Permisiunea de internet este necesară</string>
     <string name="me">Eu</string>
-    <string name="contact_asks_for_presence_subscription">Contactul cere abonarea la actualizări de prezență</string>
     <string name="allow">Permite</string>
     <string name="no_permission_to_access_x">Nu există permisiunea de a accesa %s</string>
     <string name="remote_server_not_found">Serverul nu a fost găsit</string>
@@ -492,11 +478,6 @@
     <string name="copy_to_clipboard">Copiază</string>
     <string name="message_copied_to_clipboard">Mesaj copiat în clipboard</string>
     <string name="message">Mesaj</string>
-    <string name="mtm_accept_cert">Acceptați certificatul necunoscut?</string>
-    <string name="mtm_trust_anchor">Certificatul serverului nu este semnat de o autoritate de certificare (CA) cunoscută.</string>
-    <string name="mtm_connect_anyway">Doriți să vă conectați oricum?</string>
-    <string name="mtm_cert_details">Detalii certificat:</string>
-    <string name="once">Doar o dată</string>
     <string name="qr_code_scanner_needs_access_to_camera">Scanerul de coduri QR are nevoie de acces la camera foto</string>
     <string name="pref_scroll_to_bottom">Derulează până jos</string>
     <string name="pref_scroll_to_bottom_summary">După trimiterea unui mesaj derulează până jos</string>
@@ -574,7 +555,6 @@
     <string name="yes">Da</string>
     <string name="no">Nu</string>
     <string name="too_many_attempts">Prea multe încercări</string>
-    <string name="reject_request">Refuză cererea</string>
     <string name="install_orbot">Instalare Orbot</string>
     <string name="start_orbot">Pornire Orbot</string>
     <string name="no_market_app_installed">Nici un magazin de aplicații instalat.</string>
@@ -736,11 +716,6 @@
     <string name="pref_automatic_download">Descărcare automată</string>
     <string name="appearance">Aspect</string>
     <string name="pref_allow_screenshots">Permite capturi de ecran</string>
-    <string name="pref_title_trust_system_ca_store">Autoritățile de certificare</string>
-    <string name="pref_title_trust_system_ca_store_summary">Aveți încredere în certificatele CA ale sistemului</string>
-    <string name="detect_mim">Necesită channel binding</string>
-    <string name="detect_mim_summary">Channel binding poate detecta unele atacuri de tip machine-in-the-middle</string>
-    <string name="pref_category_server_connection">Conexiune server</string>
     <string name="pref_category_operating_system">Sistem de operare</string>
     <string name="pref_privacy_summary">Notificări de tastare, Văzut(ă) ultima dată, Relee P2P</string>
     <string name="pref_category_e2ee">Criptare de la un capăt-la-altul (E2E)</string>
@@ -823,8 +798,6 @@
         <item quantity="few">%1$d participanți</item>
         <item quantity="other">%1$d de participanți</item>
     </plurals>
-    <string name="strong_transport_security">Securitate puternică a transportului</string>
-    <string name="require_tls_v1_3">Necesită Transport Layer Security (TLS) Protocol Versiunea 1.3 pentru toate conexiunile</string>
     <string name="empty_conversations_list_hint">Odată ce începeți o discuție nouă, o veți vedea listată aici</string>
     <string name="account_status_tls_error_untrusted">Certificatul nu este de încredere</string>
     <string name="account_status_tls_error_protocol">Securitate slabă a transportului (fără TLS 1.3)</string>

@@ -260,6 +260,11 @@ final class FakeGoGlue implements GoGlue {
     }
 
     @Override
+    public String removeOwnDevice() {
+        return record("removeOwnDevice");
+    }
+
+    @Override
     public String joinRoom(final String room, final String nick, final String optionsJson) {
         return record("joinRoom " + room + " " + nick + " " + optionsJson);
     }
@@ -307,6 +312,16 @@ final class FakeGoGlue implements GoGlue {
     }
 
     @Override
+    public String declineInvite(final String room, final String inviter, final String reason) {
+        return record("declineInvite " + room + " " + inviter + " " + reason);
+    }
+
+    @Override
+    public String dismissInvite(final String room) {
+        return record("dismissInvite " + room);
+    }
+
+    @Override
     public String setRole(
             final String room, final String nick, final String role, final String reason) {
         return record("setRole " + room + " " + nick + " " + role);
@@ -345,11 +360,6 @@ final class FakeGoGlue implements GoGlue {
     @Override
     public String sendRoomEncrypted(final String room, final String body, final String optionsJson) {
         return record("sendRoomEncrypted " + room + " " + body + " " + optionsJson);
-    }
-
-    @Override
-    public String occupants(final String room) {
-        return record("occupants " + room);
     }
 
     @Override

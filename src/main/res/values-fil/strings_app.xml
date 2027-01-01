@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pick_a_server">Piliin ang iyong XMPP provider</string>
-    <string name="use_conversations.im">Gamitin ang conversations.im</string>
     <string name="create_new_account">Gumawa ng bagong account</string>
     <string name="tap_share_button_send_invite">Pindutin ang share button para ipasa ang imbitasyon sa %1$s sa inyong contact.</string>
     <string name="share_invite_with">Ibahagi ang imbitasyon sa…</string>

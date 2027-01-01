@@ -2,7 +2,6 @@
 <resources>
     <string name="action_settings">Postavke</string>
     <string name="action_accounts">Upravljanje računima</string>
-    <string name="action_account">Upravljaj računom</string>
     <string name="action_contact_details">Kontakt podaci</string>
     <string name="action_muc_details">Pojedinosti grupnog razgovora</string>
     <string name="channel_details">Detalji kanala</string>
@@ -137,8 +136,6 @@
     <string name="channel_bare_jid_example">kanal@konferencija.primjer.hr</string>
     <string name="destroy_room">Poništi grupni razgovor</string>
     <string name="leave">Napusti</string>
-    <string name="contact_added_you">Kontakt te je dodao na spisak kontakata</string>
-    <string name="add_back">Dodaj kontaktima</string>
     <string name="error_publish_avatar_server_reject">Server je odbio tvoju objavu</string>
     <string name="error_saving_avatar">Profilna slika se nije spremila</string>
     <string name="connect">Poveži se</string>
