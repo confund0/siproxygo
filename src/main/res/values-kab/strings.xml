@@ -338,7 +338,6 @@
     <string name="not_connected_try_again">Ur teqqineḍ ara. Ɛreḍ tikelt nniḍen ticki</string>
     <string name="check_x_filesize">Selken tiddi n %s</string>
     <string name="check_x_filesize_on_host">Selken tiddi n %1$s ɣef %2$s</string>
-    <string name="message_options">Tinefrunin n yizen</string>
     <string name="quote">Abdar</string>
     <string name="paste_as_quote">Senṭeḍ am ubdar</string>
     <string name="url_copied_to_clipboard">Yettwanɣel URL ɣer tecfawit</string>

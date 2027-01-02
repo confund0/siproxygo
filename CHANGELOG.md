@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.7 (2027-01-02)
+
+- Every menu shows an icon next to each item.
+- Chats, grouped by account: a long tap on an account shows Contacts, Groups and
+  Channels with their numbers. Each opens that list with only this account open.
+- Contacts, Groups and Channels: tap an account to fold or unfold its list.
+- A long tap on a contact's encryption key opens its menu (Copy, Scan).
+- "Share with…" is now "Share…": it opens the Android share sheet.
+- The account pages on Android 16 use the right status bar colors.
+- Security and privacy fixes. Update recommended.
+- XMPP runs on [siproxygo-lib](https://github.com/confund0/siproxygo-lib) v0.7.0.
+
 ## 0.0.6 (2027-01-01)
 
 - Invites page: a new layout with From, To and Received lines. Check shows the group

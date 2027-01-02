@@ -2,12 +2,13 @@ package com.siproxygo.ui;
 
 import android.content.res.ColorStateList;
 import android.os.Build;
-import android.view.ContextMenu;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.Toast;
 import androidx.annotation.ColorRes;
 import androidx.annotation.DrawableRes;
@@ -24,6 +25,7 @@ import com.siproxygo.crypto.axolotl.XmppAxolotlSession;
 import com.siproxygo.databinding.DialogOmemoTrustBinding;
 import com.siproxygo.databinding.ItemDeviceFingerprintBinding;
 import com.siproxygo.entities.Account;
+import com.siproxygo.ui.util.ListRowMenu;
 import com.siproxygo.utils.CryptoHelper;
 import com.siproxygo.utils.UIHelper;
 import java.util.function.Consumer;
@@ -34,26 +36,27 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
 
     protected MiniUri.Xmpp mPendingFingerprintVerificationUri = null;
 
-    @Override
-    public void onCreateContextMenu(
-            ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        super.onCreateContextMenu(menu, v, menuInfo);
-        Object fingerprint = v.getTag(R.id.TAG_FINGERPRINT);
-        Object fingerprintStatus = v.getTag(R.id.TAG_FINGERPRINT_STATUS);
-        if (fingerprint instanceof String
-                && fingerprintStatus instanceof FingerprintStatus status) {
-            getMenuInflater().inflate(R.menu.omemo_key_context, menu);
-            menu.findItem(R.id.verify_scan)
-                    .setVisible(
-                            !(this instanceof TrustKeysActivity)
-                                    && status.isActive()
-                                    && !status.isVerified());
-            this.mSelectedFingerprint = (String) fingerprint;
+    private boolean showKeyRowMenu(final View v) {
+        final Object fingerprint = v.getTag(R.id.TAG_FINGERPRINT);
+        final Object fingerprintStatus = v.getTag(R.id.TAG_FINGERPRINT_STATUS);
+        if (!(fingerprint instanceof String)
+                || !(fingerprintStatus instanceof FingerprintStatus status)) {
+            return false;
         }
+        this.mSelectedFingerprint = (String) fingerprint;
+        final PopupMenu popup = new PopupMenu(this, v);
+        getMenuInflater().inflate(R.menu.omemo_key_context, popup.getMenu());
+        final Menu menu = popup.getMenu();
+        menu.findItem(R.id.verify_scan)
+                .setVisible(
+                        !(this instanceof TrustKeysActivity)
+                                && status.isActive()
+                                && !status.isVerified());
+        popup.setOnMenuItemClickListener(this::onKeyRowItemSelected);
+        return ListRowMenu.show(popup);
     }
 
-    @Override
-    public boolean onContextItemSelected(final MenuItem item) {
+    private boolean onKeyRowItemSelected(final MenuItem item) {
         final var itemId = item.getItemId();
         if (itemId == R.id.copy_omemo_key) {
             copyOmemoFingerprint(mSelectedFingerprint);
@@ -62,7 +65,7 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
             requestPermissionAndScanQrCode();
             return true;
         } else {
-            return super.onContextItemSelected(item);
+            return false;
         }
     }
 
@@ -151,7 +154,6 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
         ItemDeviceFingerprintBinding binding =
                 DataBindingUtil.inflate(
                         getLayoutInflater(), R.layout.item_device_fingerprint, keys, true);
-        registerForContextMenu(binding.getRoot());
         binding.getRoot().setTag(R.id.TAG_FINGERPRINT, fingerprint);
         showTrust(binding, status);
         final int textColor =
@@ -166,6 +168,10 @@ public abstract class OmemoActivity extends QrCodeScanningActivity {
         binding.getRoot().setOnClickListener(open);
         binding.key.setOnClickListener(open);
         binding.keyType.setOnClickListener(open);
+        final View.OnLongClickListener menu = v -> showKeyRowMenu(binding.getRoot());
+        binding.getRoot().setOnLongClickListener(menu);
+        binding.key.setOnLongClickListener(menu);
+        binding.keyType.setOnLongClickListener(menu);
         binding.keyTypeRow.setVisibility(showTag ? View.VISIBLE : View.GONE);
         binding.deviceIdPill.setVisibility(View.GONE);
         binding.keyType.setVisibility(View.GONE);

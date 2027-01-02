@@ -10,16 +10,19 @@
 
     <item
         android:id="@+id/action_test_connection"
+        android:icon="@drawable/ic_lan_24dp"
         android:title="@string/action_test_connection"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/action_easy_invite"
+        android:icon="@drawable/ic_person_add_24dp"
         android:title="@string/server_invite"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/action_delete_account"
+        android:icon="@drawable/ic_delete_24dp"
         android:title="@string/mgmt_account_delete"
         app:showAsAction="never" />
 

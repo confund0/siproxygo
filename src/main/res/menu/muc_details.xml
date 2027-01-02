@@ -39,16 +39,19 @@
 
     <item
         android:id="@+id/action_save_as_bookmark"
+        android:icon="@drawable/ic_star_24dp"
         android:orderInCategory="80"
         android:title="@string/save_as_bookmark"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_destroy_room"
+        android:icon="@drawable/ic_delete_24dp"
         android:orderInCategory="82"
         android:title="@string/destroy_room"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_custom_notifications"
+        android:icon="@drawable/ic_notifications_24dp"
         android:orderInCategory="89"
         android:title="@string/custom_notifications"
         app:showAsAction="never" />

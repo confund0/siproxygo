@@ -11,8 +11,6 @@ import android.os.Bundle;
 import android.text.method.LinkMovementMethod;
 import android.util.Log;
 import android.util.Pair;
-import android.view.ContextMenu;
-import android.view.ContextMenu.ContextMenuInfo;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -20,9 +18,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
-import android.widget.AdapterView.AdapterContextMenuInfo;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -55,6 +53,7 @@ import com.siproxygo.ui.adapter.ListItemAdapter;
 import com.siproxygo.ui.interfaces.OnBackendConnected;
 import com.siproxygo.ui.util.ChatListFilter;
 import com.siproxygo.ui.util.JidDialog;
+import com.siproxygo.ui.util.ListRowMenu;
 import com.siproxygo.ui.util.MenuDoubleTabUtil;
 import com.siproxygo.ui.util.PendingItem;
 import com.siproxygo.ui.util.SoftKeyboardUtils;
@@ -70,10 +69,12 @@ import com.siproxygo.android.model.DynamicTag;
 import com.siproxygo.android.model.ImmutableBookmark;
 import com.siproxygo.android.xmpp.model.stanza.Presence;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class StartConversationActivity extends XmppActivity
         implements XmppConnectionService.OnConversationUpdate,
@@ -84,6 +85,8 @@ public class StartConversationActivity extends XmppActivity
     public static final String EXTRA_INVITE_URI = "com.siproxygo.invite_uri";
 
     public static final String EXTRA_LIST = "com.siproxygo.list";
+
+    public static final String EXTRA_UNFOLD_ACCOUNT = "com.siproxygo.unfold_account";
 
     public static final String LIST_CONTACTS = "contacts";
     public static final String LIST_GROUPS = "groups";
@@ -97,6 +100,7 @@ public class StartConversationActivity extends XmppActivity
     public int contact_context_id;
     private ListPagerAdapter mListPagerAdapter;
     private String mList = LIST_CONTACTS;
+    @Nullable private String mUnfoldAccountUuid;
     private final List<ListItem> contacts = new ArrayList<>();
     private ListItemAdapter mContactsAdapter;
     private final List<ListItem> conferences = new ArrayList<>();
@@ -194,8 +198,15 @@ public class StartConversationActivity extends XmppActivity
     }
 
     private static void launch(Context context, String list) {
+        launch(context, list, null);
+    }
+
+    public static void launch(Context context, String list, @Nullable Account unfoldAccount) {
         final Intent intent = new Intent(context, StartConversationActivity.class);
         intent.putExtra(EXTRA_LIST, list);
+        if (unfoldAccount != null) {
+            intent.putExtra(EXTRA_UNFOLD_ACCOUNT, unfoldAccount.getUuid());
+        }
         context.startActivity(intent);
     }
 
@@ -246,6 +257,7 @@ public class StartConversationActivity extends XmppActivity
         configureActionBar(getSupportActionBar());
 
         this.mList = normalizeList(getIntent().getStringExtra(EXTRA_LIST));
+        this.mUnfoldAccountUuid = getIntent().getStringExtra(EXTRA_UNFOLD_ACCOUNT);
 
         binding.tabLayout.setupWithViewPager(binding.startConversationViewPager);
         binding.startConversationViewPager.addOnPageChangeListener(
@@ -383,6 +395,7 @@ public class StartConversationActivity extends XmppActivity
         super.onNewIntent(intent);
         if (intent.hasExtra(EXTRA_LIST)) {
             this.mList = normalizeList(intent.getStringExtra(EXTRA_LIST));
+            this.mUnfoldAccountUuid = intent.getStringExtra(EXTRA_UNFOLD_ACCOUNT);
             binding.startConversationViewPager.setCurrentItem(
                     LIST_CONTACTS.equals(mList) ? 0 : 1, false);
             updateForList();
@@ -799,11 +812,8 @@ public class StartConversationActivity extends XmppActivity
         for (final Account account : accounts) {
             if (account.isEnabled()) {
                 enabledAccounts.add(account);
-                for (Contact contact : account.getRoster().getContacts()) {
-                    Presence.Availability s = contact.getShownStatus();
-                    if (contact.showInContactList()
-                            && contact.match(needle)
-                            && (showOffline || s.compareTo(Presence.Availability.OFFLINE) < 0)) {
+                for (final Contact contact : contactsOf(account.getRoster().getContacts(), showOffline)) {
+                    if (contact.match(needle)) {
                         this.contacts.add(contact);
                     }
                 }
@@ -812,6 +822,19 @@ public class StartConversationActivity extends XmppActivity
         Collections.sort(this.contacts);
         applyListViewPreferences(mContactsAdapter, enabledAccounts);
         mContactsAdapter.notifyDataSetChanged();
+    }
+
+    public static List<Contact> contactsOf(
+            final List<Contact> rosterContacts, final boolean showOffline) {
+        final List<Contact> result = new ArrayList<>();
+        for (final Contact contact : rosterContacts) {
+            final Presence.Availability s = contact.getShownStatus();
+            if (contact.showInContactList()
+                    && (showOffline || s.compareTo(Presence.Availability.OFFLINE) < 0)) {
+                result.add(contact);
+            }
+        }
+        return result;
     }
 
     protected void filterConferences(final String needle) {
@@ -824,19 +847,16 @@ public class StartConversationActivity extends XmppActivity
         for (final Account account : xmppConnectionService.getAccounts()) {
             if (account.isEnabled()) {
                 enabledAccounts.add(account);
+                final var connection = account.getXmppConnection();
+                if (connection == null) {
+                    continue;
+                }
+                final var bookmarks = connection.getManager(BookmarkManager.class).getBookmarks();
                 for (final Bookmark bookmark :
-                        account.getXmppConnection()
-                                .getManager(BookmarkManager.class)
-                                .getBookmarks()) {
-                    if (!bookmark.match(needle)) {
-                        continue;
+                        bookmarksOf(bookmarks, kindFilter, xmppConnectionService::find)) {
+                    if (bookmark.match(needle)) {
+                        this.conferences.add(bookmark);
                     }
-                    if (kindFilter != null
-                            && !ChatListFilter.matchesBookmark(
-                                    xmppConnectionService.find(bookmark), kindFilter)) {
-                        continue;
-                    }
-                    this.conferences.add(bookmark);
                 }
             }
         }
@@ -845,10 +865,29 @@ public class StartConversationActivity extends XmppActivity
         mConferenceAdapter.notifyDataSetChanged();
     }
 
+    public static List<Bookmark> bookmarksOf(
+            final Collection<Bookmark> bookmarks,
+            @Nullable final String kindFilter,
+            final Function<Bookmark, Conversation> findConversation) {
+        final List<Bookmark> result = new ArrayList<>();
+        for (final Bookmark bookmark : bookmarks) {
+            if (kindFilter != null
+                    && !ChatListFilter.matchesBookmark(
+                            findConversation.apply(bookmark), kindFilter)) {
+                continue;
+            }
+            result.add(bookmark);
+        }
+        return result;
+    }
+
     private void applyListViewPreferences(
             final ListItemAdapter adapter, final List<Account> enabledAccounts) {
         final AppSettings appSettings = new AppSettings(this);
-        adapter.setGroupByAccount(appSettings.isGroupByAccount(), enabledAccounts);
+        final boolean unfoldOneAccount = mUnfoldAccountUuid != null;
+        adapter.setGroupByAccount(
+                unfoldOneAccount || appSettings.isGroupByAccount(), enabledAccounts);
+        adapter.setSoleUnfoldedAccount(unfoldOneAccount ? mUnfoldAccountUuid : null);
         adapter.setShowAccountMark(
                 appSettings.isShowConversationAccountMark(enabledAccounts.size()));
     }
@@ -899,28 +938,32 @@ public class StartConversationActivity extends XmppActivity
         @Override
         public void onViewCreated(@NonNull final View view, final Bundle savedInstanceState) {
             super.onViewCreated(view, savedInstanceState);
-            registerForContextMenu(getListView());
             getListView().setFastScrollEnabled(true);
             getListView().setDivider(null);
             getListView().setDividerHeight(0);
+            getListView()
+                    .setOnItemLongClickListener(
+                            (parent, v, position, id) -> onRowLongClick(v, position));
         }
 
-        @Override
-        public void onCreateContextMenu(
-                @NonNull final ContextMenu menu,
-                @NonNull final View v,
-                final ContextMenuInfo menuInfo) {
-            super.onCreateContextMenu(menu, v, menuInfo);
+        private boolean onRowLongClick(final View v, final int position) {
             final StartConversationActivity activity = (StartConversationActivity) getActivity();
             if (activity == null) {
-                return;
+                return false;
             }
-            final AdapterView.AdapterContextMenuInfo acmi = (AdapterContextMenuInfo) menuInfo;
-            final ListItem row = (ListItem) getListView().getAdapter().getItem(acmi.position);
+            final ListItem row = (ListItem) getListView().getAdapter().getItem(position);
             if (row == null) {
-                return;
+                return false;
             }
-            activity.getMenuInflater().inflate(mResContextMenu, menu);
+            final PopupMenu popup = new PopupMenu(activity, v);
+            activity.getMenuInflater().inflate(mResContextMenu, popup.getMenu());
+            populateRowMenu(activity, popup.getMenu(), row);
+            popup.setOnMenuItemClickListener(item -> onRowMenuItemSelected(activity, item));
+            return ListRowMenu.show(popup);
+        }
+
+        private void populateRowMenu(
+                final StartConversationActivity activity, final Menu menu, final ListItem row) {
             menu.findItem(R.id.context_disco).setVisible(new AppSettings(activity).isDisco());
             if (mResContextMenu == R.menu.conference_context) {
                 final Bookmark bookmark = (Bookmark) row;
@@ -961,12 +1004,8 @@ public class StartConversationActivity extends XmppActivity
             }
         }
 
-        @Override
-        public boolean onContextItemSelected(@NonNull final MenuItem item) {
-            StartConversationActivity activity = (StartConversationActivity) getActivity();
-            if (activity == null) {
-                return true;
-            }
+        private boolean onRowMenuItemSelected(
+                final StartConversationActivity activity, @NonNull final MenuItem item) {
             final int itemId = item.getItemId();
             if (itemId == R.id.context_contact_details) {
                 activity.openDetailsForContact();
@@ -993,7 +1032,7 @@ public class StartConversationActivity extends XmppActivity
                 activity.deleteConference();
                 return true;
             } else {
-                return super.onContextItemSelected(item);
+                return false;
             }
         }
     }

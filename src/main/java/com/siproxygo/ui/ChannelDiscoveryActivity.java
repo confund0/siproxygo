@@ -10,6 +10,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -29,6 +30,7 @@ import com.siproxygo.services.ChannelDiscoveryService;
 import com.siproxygo.ui.adapter.ChannelSearchResultAdapter;
 import com.siproxygo.ui.util.ChannelFilter;
 import com.siproxygo.ui.util.ChannelFilter.Script;
+import com.siproxygo.ui.util.ListRowMenu;
 import com.siproxygo.ui.util.PendingItem;
 import com.siproxygo.ui.util.SoftKeyboardUtils;
 import com.siproxygo.ui.widget.AccountPickerDialog;
@@ -465,11 +467,14 @@ public class ChannelDiscoveryActivity extends XmppActivity
     }
 
     @Override
-    public boolean onContextItemSelected(@NonNull MenuItem item) {
-        final Room room = adapter.getCurrent();
-        if (room == null) {
-            return false;
-        }
+    public void onChannelSearchResultLongClick(final Room room, final View anchor) {
+        final PopupMenu popup = new PopupMenu(this, anchor);
+        getMenuInflater().inflate(R.menu.channel_item_context, popup.getMenu());
+        popup.setOnMenuItemClickListener(item -> onChannelItemMenuSelected(room, item));
+        ListRowMenu.show(popup);
+    }
+
+    private boolean onChannelItemMenuSelected(final Room room, @NonNull final MenuItem item) {
         final int itemId = item.getItemId();
         if (itemId == R.id.share_with) {
             StartConversationActivity.shareAsChannel(this, room.address);

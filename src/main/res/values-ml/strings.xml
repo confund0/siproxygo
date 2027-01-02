@@ -131,7 +131,6 @@
     <string name="conference_kicked">നിങ്ങളെ ഗ്രൂപ്പ് ചാറ്റിൽ നിന്ന് പുറത്താക്കി</string>
     <string name="using_account">%s അക്കൗണ്ട് ഉപയോഗിക്കുന്നു</string>
     <string name="check_x_filesize">%s-ന്റെ വലുപ്പം പരിശോധിക്കൂ</string>
-    <string name="message_options">സന്ദേശ ഓപ്ഷനുകൾ</string>
     <string name="copy_original_url">യഥാർത്ഥ URL പകർത്തുക</string>
     <string name="send_again">വീണ്ടും അയയ്ക്കൂ</string>
     <string name="file_url">ഫയൽ URL</string>

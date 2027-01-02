@@ -34,8 +34,6 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
 import android.util.Log;
-import android.view.ContextMenu;
-import android.view.ContextMenu.ContextMenuInfo;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -49,8 +47,6 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AbsListView;
 import android.widget.AbsListView.OnScrollListener;
-import android.widget.AdapterView;
-import android.widget.AdapterView.AdapterContextMenuInfo;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -123,6 +119,7 @@ import com.siproxygo.ui.util.Attachment;
 import com.siproxygo.ui.util.ConversationMenuConfigurator;
 import com.siproxygo.ui.util.DateSeparator;
 import com.siproxygo.ui.util.EditMessageActionModeCallback;
+import com.siproxygo.ui.util.ListRowMenu;
 import com.siproxygo.ui.util.ListViewUtils;
 import com.siproxygo.ui.util.MenuDoubleTabUtil;
 import com.siproxygo.ui.util.MucDetailsContextMenuHelper;
@@ -641,6 +638,7 @@ public class ConversationFragment extends XmppFragment
                 @Override
                 public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                     menuInflater.inflate(R.menu.fragment_conversation, menu);
+                    ActionBarActivity.showOptionalIcons(menu);
                     final MenuItem menuInviteContact = menu.findItem(R.id.action_invite);
                     final MenuItem menuMute = menu.findItem(R.id.action_mute);
                     final MenuItem menuUnmute = menu.findItem(R.id.action_unmute);
@@ -1478,7 +1476,19 @@ public class ConversationFragment extends XmppFragment
         messageListAdapter.setOnContactPictureLongClicked(this);
         binding.messagesView.setAdapter(messageListAdapter);
 
-        registerForContextMenu(binding.messagesView);
+        binding.messagesView.setOnItemLongClickListener(
+                (parent, view, position, id) -> {
+                    view.dispatchTouchEvent(
+                            MotionEvent.obtain(0, 0, MotionEvent.ACTION_CANCEL, 0f, 0f, 0));
+                    synchronized (this.messageList) {
+                        this.selectedMessage = this.messageList.get(position);
+                        final var popup = new PopupMenu(requireActivity(), view);
+                        populateContextMenu(popup.getMenu());
+                        popup.setOnMenuItemClickListener(this::onMessageContextItemSelected);
+                        ListRowMenu.show(popup);
+                    }
+                    return true;
+                });
 
         this.binding.textInput.setCustomInsertionActionModeCallback(
                 new EditMessageActionModeCallback(this.binding.textInput));
@@ -1539,22 +1549,11 @@ public class ConversationFragment extends XmppFragment
         quoteText(MessageUtils.prepareQuote(message));
     }
 
-    @Override
-    public void onCreateContextMenu(@NonNull ContextMenu menu, View v, ContextMenuInfo menuInfo) {
-        v.dispatchTouchEvent(MotionEvent.obtain(0, 0, MotionEvent.ACTION_CANCEL, 0f, 0f, 0));
-        synchronized (this.messageList) {
-            super.onCreateContextMenu(menu, v, menuInfo);
-            AdapterView.AdapterContextMenuInfo acmi = (AdapterContextMenuInfo) menuInfo;
-            this.selectedMessage = this.messageList.get(acmi.position);
-            populateContextMenu(menu);
-        }
-    }
-
     private static boolean isAckedModerationDisclaimer() {
         return ackModeration.isAfter(Instant.now());
     }
 
-    private void populateContextMenu(final ContextMenu menu) {
+    private void populateContextMenu(final Menu menu) {
         final Message m = this.selectedMessage;
         final Transferable t = m.getTransferable();
         if (m.getType() != Message.TYPE_STATUS && m.getType() != Message.TYPE_RTP_SESSION) {
@@ -1579,7 +1578,6 @@ public class ConversationFragment extends XmppFragment
                     m.getStatus() == Message.STATUS_RECEIVED
                             && t instanceof DownloadHandler.Download;
             requireActivity().getMenuInflater().inflate(R.menu.message_context, menu);
-            menu.setHeaderTitle(R.string.message_options);
             final MenuItem addReaction = menu.findItem(R.id.action_add_reaction);
             final MenuItem reportAndBlock = menu.findItem(R.id.action_report_and_block);
             final MenuItem openWith = menu.findItem(R.id.open_with);
@@ -1764,8 +1762,7 @@ public class ConversationFragment extends XmppFragment
         }
     }
 
-    @Override
-    public boolean onContextItemSelected(MenuItem item) {
+    private boolean onMessageContextItemSelected(MenuItem item) {
         final int itemId = item.getItemId();
         if (itemId == R.id.share_with) {
             ShareUtil.share(requireXmppActivity(), selectedMessage);
@@ -1828,7 +1825,7 @@ public class ConversationFragment extends XmppFragment
             viewEditHistory(selectedMessage);
             return true;
         } else {
-            return super.onContextItemSelected(item);
+            return false;
         }
     }
 
@@ -3177,7 +3174,7 @@ public class ConversationFragment extends XmppFragment
                 return true;
             }
         });
-        popupMenu.show();
+        ListRowMenu.show(popupMenu);
         return true;
     }
 
@@ -4116,7 +4113,7 @@ public class ConversationFragment extends XmppFragment
                 }
             });
         }
-        popupMenu.show();
+        ListRowMenu.show(popupMenu);
     }
 
     @Override

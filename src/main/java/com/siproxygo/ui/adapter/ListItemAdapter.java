@@ -31,9 +31,11 @@ import com.siproxygo.android.model.Bookmark;
 import com.siproxygo.android.model.DynamicTag;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 public class ListItemAdapter extends ArrayAdapter<ListItem> {
 
@@ -48,6 +50,8 @@ public class ListItemAdapter extends ArrayAdapter<ListItem> {
     private boolean showAccountMark = false;
     private List<Account> accounts = Collections.emptyList();
     private List<ChatListRows.Row<Account, ListItem>> rows = Collections.emptyList();
+    private final Set<String> foldedAccountUuids = new HashSet<>();
+    private String soleUnfoldedAccountUuid;
 
     public ListItemAdapter(final XmppActivity activity, final List<ListItem> objects) {
         this(activity, objects, null);
@@ -77,6 +81,40 @@ public class ListItemAdapter extends ArrayAdapter<ListItem> {
         this.showAccountMark = showAccountMark;
     }
 
+    public void setSoleUnfoldedAccount(final String accountUuid) {
+        this.soleUnfoldedAccountUuid = accountUuid;
+    }
+
+    private boolean isUnfolded(final Account account) {
+        return isUnfolded(account, foldedAccountUuids, soleUnfoldedAccountUuid);
+    }
+
+    static boolean isUnfolded(
+            final Account account,
+            final Set<String> foldedAccountUuids,
+            final String soleUnfoldedAccountUuid) {
+        if (soleUnfoldedAccountUuid != null) {
+            return soleUnfoldedAccountUuid.equals(account.getUuid());
+        }
+        return !foldedAccountUuids.contains(account.getUuid());
+    }
+
+    private void toggleFold(final Account account) {
+        if (soleUnfoldedAccountUuid != null) {
+            for (final Account a : accounts) {
+                if (!a.getUuid().equals(soleUnfoldedAccountUuid)) {
+                    foldedAccountUuids.add(a.getUuid());
+                }
+            }
+            soleUnfoldedAccountUuid = null;
+        }
+        final String uuid = account.getUuid();
+        if (!foldedAccountUuids.remove(uuid)) {
+            foldedAccountUuids.add(uuid);
+        }
+        notifyDataSetChanged();
+    }
+
     @Override
     public void notifyDataSetChanged() {
         rebuildRows();
@@ -89,13 +127,11 @@ public class ListItemAdapter extends ArrayAdapter<ListItem> {
         for (int i = 0; i < count; i++) {
             items.add(super.getItem(i));
         }
+        final Set<Account> unfolded =
+                accounts.stream().filter(this::isUnfolded).collect(Collectors.toSet());
         this.rows =
                 ChatListRows.build(
-                        items,
-                        accounts,
-                        ListItemAdapter::accountOf,
-                        groupByAccount,
-                        Set.copyOf(accounts));
+                        items, accounts, ListItemAdapter::accountOf, groupByAccount, unfolded);
     }
 
     private static Account accountOf(final ListItem item) {
@@ -202,6 +238,11 @@ public class ListItemAdapter extends ArrayAdapter<ListItem> {
         }
         viewHolder.address.setText(account.getJid().asBareJid().toString());
         AvatarWorkerTask.loadAvatar(account, viewHolder.avatar, R.dimen.avatar_on_status_message);
+        viewHolder.foldGlyph.setImageResource(
+                isUnfolded(account)
+                        ? R.drawable.ic_expand_more_24dp
+                        : R.drawable.ic_chevron_right_24dp);
+        view.setOnClickListener(v -> toggleFold(account));
         view.setOnLongClickListener(v -> ListRowMenu.showForHeader(activity, v, account));
         return view;
     }
@@ -209,6 +250,7 @@ public class ListItemAdapter extends ArrayAdapter<ListItem> {
     private static class HeaderViewHolder {
         private TextView address;
         private ImageView avatar;
+        private ImageView foldGlyph;
 
         private HeaderViewHolder() {}
 
@@ -216,6 +258,7 @@ public class ListItemAdapter extends ArrayAdapter<ListItem> {
             final HeaderViewHolder viewHolder = new HeaderViewHolder();
             viewHolder.address = view.findViewById(R.id.account_address);
             viewHolder.avatar = view.findViewById(R.id.account_image);
+            viewHolder.foldGlyph = view.findViewById(R.id.account_fold_glyph);
             view.setTag(viewHolder);
             return viewHolder;
         }

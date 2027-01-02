@@ -3,7 +3,6 @@ package com.siproxygo.ui;
 import static com.siproxygo.utils.PermissionUtils.writeGranted;
 
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -20,6 +19,7 @@ import com.siproxygo.entities.Account;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.services.XmppConnectionService.OnAccountUpdate;
 import com.siproxygo.ui.adapter.AccountAdapter;
+import com.siproxygo.ui.util.ListRowMenu;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -92,16 +92,12 @@ public class ManageAccountActivity extends XmppActivity
         popup.getMenu()
                 .add(R.string.mgmt_account_delete)
                 .setIcon(R.drawable.ic_delete_24dp);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            popup.setForceShowIcon(true);
-        }
         popup.setOnMenuItemClickListener(
                 item -> {
                     deleteAccount(account);
                     return true;
                 });
-        popup.show();
-        return true;
+        return ListRowMenu.show(popup);
     }
 
     @Override

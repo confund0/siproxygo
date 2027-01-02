@@ -26,7 +26,7 @@ public class BisatConfigTest {
         final var config = new JSONObject(json(rig));
         assertEquals("alice@example.org/SiproxyGo.abcd", config.getString("jid"));
         assertEquals(Rig.PASSWORD, config.getString("password"));
-        assertEquals("SiproxyGo", config.getString("clientName"));
+        assertEquals("", config.getString("clientName"));
         assertFalse(config.has("deviceLabel"));
         assertEquals("", config.getString("host"));
         assertEquals(0, config.getInt("port"));

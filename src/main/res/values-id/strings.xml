@@ -196,7 +196,6 @@
     <string name="using_account">menggunakan akun %s</string>
     <string name="not_connected_try_again">Anda tidak terhubung. Coba lagi nanti</string>
     <string name="check_x_filesize">Cek %s ukuran</string>
-    <string name="message_options">Opsi pesan</string>
     <string name="quote">Kutipan</string>
     <string name="paste_as_quote">Tempel sebagai kutipan</string>
     <string name="copy_original_url">Salin URL asli</string>

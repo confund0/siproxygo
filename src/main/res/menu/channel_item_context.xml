@@ -2,8 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/share_with"
+        android:icon="@drawable/ic_share_24dp"
         android:title="@string/share_uri_with" />
     <item
         android:id="@+id/open_join_dialog"
+        android:icon="@drawable/ic_join_24dp"
         android:title="@string/open_join_dialog"/>
 </menu>

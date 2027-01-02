@@ -204,7 +204,6 @@
     <string name="not_connected_try_again">您尚未連線，請稍後再試一次</string>
     <string name="check_x_filesize">檢查 %s 大小</string>
     <string name="check_x_filesize_on_host">在 %2$s 上檢查 %1$s 的大小</string>
-    <string name="message_options">訊息選項</string>
     <string name="quote">引用</string>
     <string name="paste_as_quote">作為引用貼上</string>
     <string name="copy_original_url">複製原始 URL</string>

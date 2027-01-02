@@ -1,8 +1,6 @@
 package com.siproxygo.ui.adapter;
 
-import android.app.Activity;
 import android.text.TextUtils;
-import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,13 +14,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.siproxygo.R;
 import com.siproxygo.databinding.ItemChannelDiscoveryBinding;
 import com.siproxygo.entities.Room;
-import com.siproxygo.ui.XmppActivity;
 import com.siproxygo.ui.util.AvatarWorkerTask;
 import com.siproxygo.xmpp.Jid;
 
 import java.util.Locale;
 
-public class ChannelSearchResultAdapter extends ListAdapter<Room, ChannelSearchResultAdapter.ViewHolder> implements View.OnCreateContextMenuListener {
+public class ChannelSearchResultAdapter extends ListAdapter<Room, ChannelSearchResultAdapter.ViewHolder> {
 
     private static final DiffUtil.ItemCallback<Room> DIFF = new DiffUtil.ItemCallback<>() {
         @Override
@@ -36,7 +33,6 @@ public class ChannelSearchResultAdapter extends ListAdapter<Room, ChannelSearchR
         }
     };
     private OnChannelSearchResultSelected listener;
-    private Room current;
 
     public ChannelSearchResultAdapter() {
         super(DIFF);
@@ -79,29 +75,21 @@ public class ChannelSearchResultAdapter extends ListAdapter<Room, ChannelSearchR
         final View root = viewHolder.binding.getRoot();
         root.setTag(searchResult);
         root.setOnClickListener(v -> listener.onChannelSearchResult(searchResult));
-        root.setOnCreateContextMenuListener(this);
+        root.setOnLongClickListener(
+                v -> {
+                    listener.onChannelSearchResultLongClick(searchResult, v);
+                    return true;
+                });
     }
 
     public void setOnChannelSearchResultSelectedListener(OnChannelSearchResultSelected listener) {
         this.listener = listener;
     }
 
-    public Room getCurrent() {
-        return this.current;
-    }
-
-    @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        final Activity activity = XmppActivity.find(v);
-        final Object tag = v.getTag();
-        if (activity != null && tag instanceof Room) {
-            activity.getMenuInflater().inflate(R.menu.channel_item_context, menu);
-            this.current = (Room) tag;
-        }
-    }
-
     public interface OnChannelSearchResultSelected {
         void onChannelSearchResult(Room result);
+
+        void onChannelSearchResultLongClick(Room result, View anchor);
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {

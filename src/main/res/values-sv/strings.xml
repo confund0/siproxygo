@@ -230,7 +230,6 @@
     <string name="not_connected_try_again">Du är inte ansluten. Försök igen senare</string>
     <string name="check_x_filesize">Kontrollera filstorleken för %s</string>
     <string name="check_x_filesize_on_host">Kontrollera filstorlek för %1$s på %2$s</string>
-    <string name="message_options">Meddelandealternativ</string>
     <string name="quote">Citat</string>
     <string name="paste_as_quote">Klistra in som citat</string>
     <string name="copy_original_url">Kopiera den ursprungliga URL:n</string>

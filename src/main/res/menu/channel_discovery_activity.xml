@@ -10,14 +10,17 @@
         app:showAsAction="collapseActionView|always" />
     <item
         android:id="@+id/action_view"
+        android:icon="@drawable/ic_visibility_24dp"
         android:title="@string/action_view"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_show_filter"
+        android:icon="@drawable/ic_filter_24dp"
         android:title="@string/action_show_filter"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_participants_filter"
+        android:icon="@drawable/ic_group_24dp"
         android:title="@string/action_participants_filter"
         app:showAsAction="never" />
 </menu>

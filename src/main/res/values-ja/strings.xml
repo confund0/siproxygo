@@ -221,7 +221,6 @@
     <string name="not_connected_try_again">接続されていません。後でもう一度お試しください</string>
     <string name="check_x_filesize">%s の大きさを確認</string>
     <string name="check_x_filesize_on_host">%2$s で %1$s の大きさを確認</string>
-    <string name="message_options">メッセージオプション</string>
     <string name="quote">引用</string>
     <string name="paste_as_quote">引用として貼り付け</string>
     <string name="copy_original_url">元の URL をコピー</string>

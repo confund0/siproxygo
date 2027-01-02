@@ -226,7 +226,6 @@
     <string name="not_connected_try_again">Bağlı değilsiniz. Daha sonra yeniden deneyin</string>
     <string name="check_x_filesize">%s boyutunu denetle</string>
     <string name="check_x_filesize_on_host">%2$s üzerindeki %1$s boyutunu denetle</string>
-    <string name="message_options">İleti seçenekleri</string>
     <string name="quote">Alıntı</string>
     <string name="paste_as_quote">Alıntı olarak yapıştır</string>
     <string name="copy_original_url">Orijinal URL\'i kopyala</string>

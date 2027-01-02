@@ -214,7 +214,6 @@
     <string name="not_connected_try_again">Et ole yhteydessä. Yritä myöhemmin uudelleen</string>
     <string name="check_x_filesize">Tarkista %s:n koko</string>
     <string name="check_x_filesize_on_host">Tarkista %1$s:n koko palvelimella %2$s</string>
-    <string name="message_options">Toiminnot</string>
     <string name="quote">Lainaa</string>
     <string name="paste_as_quote">Liitä lainauksena</string>
     <string name="copy_original_url">Kopio alkuperäinen URL</string>

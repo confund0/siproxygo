@@ -2,7 +2,6 @@ package com.siproxygo.ui.util;
 
 import android.app.Activity;
 import android.util.Log;
-import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -37,16 +36,6 @@ import java.util.Collections;
 import java.util.Set;
 
 public final class MucDetailsContextMenuHelper {
-
-    public static void onCreateContextMenu(ContextMenu menu, View v) {
-        final XmppActivity activity = XmppActivity.find(v);
-        final Object tag = v.getTag();
-        if (tag instanceof User user && activity != null) {
-            activity.getMenuInflater().inflate(R.menu.muc_details_context, menu);
-            menu.setHeaderTitle(user.getDisplayName());
-            MucDetailsContextMenuHelper.configureMucDetailsContextMenu(activity, menu, user);
-        }
-    }
 
     public static void configureMucDetailsContextMenu(
             final Activity activity, final Menu menu, final User user) {

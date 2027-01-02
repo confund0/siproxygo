@@ -37,13 +37,12 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
-import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.EditText;
+import android.widget.PopupMenu;
 import androidx.annotation.NonNull;
 import androidx.databinding.DataBindingUtil;
 import com.google.android.material.color.MaterialColors;
@@ -58,6 +57,7 @@ import com.siproxygo.ui.adapter.MessageAdapter;
 import com.siproxygo.ui.interfaces.OnSearchResultsAvailable;
 import com.siproxygo.ui.util.ChangeWatcher;
 import com.siproxygo.ui.util.DateSeparator;
+import com.siproxygo.ui.util.ListRowMenu;
 import com.siproxygo.ui.util.ListViewUtils;
 import com.siproxygo.ui.util.PendingItem;
 import com.siproxygo.ui.util.ShareUtil;
@@ -110,7 +110,25 @@ public class SearchActivity extends XmppActivity
         this.messageListAdapter = new MessageAdapter(this, this.messages, uuid == null);
         this.messageListAdapter.setOnContactPictureClicked(this);
         this.binding.searchResults.setAdapter(messageListAdapter);
-        registerForContextMenu(this.binding.searchResults);
+        this.binding.searchResults.setOnItemLongClickListener(
+                (parent, view, position, id) -> {
+                    view.dispatchTouchEvent(
+                            MotionEvent.obtain(0, 0, MotionEvent.ACTION_CANCEL, 0f, 0f, 0));
+                    final Message message = this.messages.get(position);
+                    this.selectedMessageReference = new WeakReference<>(message);
+                    final PopupMenu popup = new PopupMenu(this, view);
+                    getMenuInflater().inflate(R.menu.search_result_context, popup.getMenu());
+                    final Menu menu = popup.getMenu();
+                    final MenuItem copy = menu.findItem(R.id.copy_message);
+                    final MenuItem quote = menu.findItem(R.id.quote_message);
+                    if (message.isGeoUri()) {
+                        copy.setVisible(false);
+                        quote.setVisible(false);
+                    }
+                    popup.setOnMenuItemClickListener(this::onSearchResultItemSelected);
+                    ListRowMenu.show(popup);
+                    return true;
+                });
     }
 
     @Override
@@ -143,23 +161,6 @@ public class SearchActivity extends XmppActivity
     }
 
     @Override
-    public void onCreateContextMenu(
-            final ContextMenu menu, final View v, ContextMenu.ContextMenuInfo menuInfo) {
-        v.dispatchTouchEvent(MotionEvent.obtain(0, 0, MotionEvent.ACTION_CANCEL, 0f, 0f, 0));
-        AdapterView.AdapterContextMenuInfo acmi = (AdapterView.AdapterContextMenuInfo) menuInfo;
-        final Message message = this.messages.get(acmi.position);
-        this.selectedMessageReference = new WeakReference<>(message);
-        getMenuInflater().inflate(R.menu.search_result_context, menu);
-        final MenuItem copy = menu.findItem(R.id.copy_message);
-        final MenuItem quote = menu.findItem(R.id.quote_message);
-        if (message.isGeoUri()) {
-            copy.setVisible(false);
-            quote.setVisible(false);
-        }
-        super.onCreateContextMenu(menu, v, menuInfo);
-    }
-
-    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
             hideSoftKeyboard(this);
@@ -167,11 +168,10 @@ public class SearchActivity extends XmppActivity
         return super.onOptionsItemSelected(item);
     }
 
-    @Override
-    public boolean onContextItemSelected(@NonNull final MenuItem item) {
+    private boolean onSearchResultItemSelected(@NonNull final MenuItem item) {
         final Message message = selectedMessageReference.get();
         if (message == null) {
-            return super.onContextItemSelected(item);
+            return false;
         }
         final int itemId = item.getItemId();
         if (itemId == R.id.open_conversation) {
@@ -187,7 +187,7 @@ public class SearchActivity extends XmppActivity
             quote(message);
             return true;
         } else {
-            return super.onContextItemSelected(item);
+            return false;
         }
     }
 

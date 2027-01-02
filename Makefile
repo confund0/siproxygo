@@ -12,7 +12,7 @@
 # LIB_DIR may point at an existing checkout of siproxygo-lib at LIB_TAG; else it is cloned.
 
 LIB_REPO ?= https://github.com/confund0/siproxygo-lib.git
-LIB_TAG  ?= v0.6.0
+LIB_TAG  ?= v0.7.0
 LIB_DIR  ?= build/siproxygo-lib
 
 GOBIN := $(abspath build/gobin)

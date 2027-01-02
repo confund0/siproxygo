@@ -219,7 +219,6 @@
     <string name="not_connected_try_again">Ниси повезан/а. Покушај поново касније</string>
     <string name="check_x_filesize">Провери величину %s</string>
     <string name="check_x_filesize_on_host">Провери величину %1$s на %2$s</string>
-    <string name="message_options">Подешавања порука</string>
     <string name="quote">Цитирај</string>
     <string name="paste_as_quote">Налепи као цитат</string>
     <string name="copy_original_url">Копирај оригинални линк</string>

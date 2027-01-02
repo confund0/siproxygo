@@ -3,10 +3,11 @@ package com.siproxygo.ui.adapter;
 import android.app.PendingIntent;
 import android.content.IntentSender;
 import android.content.res.ColorStateList;
-import android.view.ContextMenu;
 import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.ColorInt;
@@ -30,6 +31,7 @@ import com.siproxygo.entities.MucOptions;
 import com.siproxygo.services.XmppConnectionService;
 import com.siproxygo.ui.XmppActivity;
 import com.siproxygo.ui.util.AvatarWorkerTask;
+import com.siproxygo.ui.util.ListRowMenu;
 import com.siproxygo.ui.util.MucDetailsContextMenuHelper;
 import com.siproxygo.utils.Compatibility;
 import com.siproxygo.utils.XEP0392Helper;
@@ -40,8 +42,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import org.openintents.openpgp.util.OpenPgpUtils;
 
-public class UserAdapter extends ListAdapter<MucOptions.User, UserAdapter.ViewHolder>
-        implements View.OnCreateContextMenuListener {
+public class UserAdapter extends ListAdapter<MucOptions.User, UserAdapter.ViewHolder> {
 
     static final DiffUtil.ItemCallback<MucOptions.User> DIFF =
             new DiffUtil.ItemCallback<>() {
@@ -67,7 +68,6 @@ public class UserAdapter extends ListAdapter<MucOptions.User, UserAdapter.ViewHo
                     return a.equals(b);
                 }
             };
-    private MucOptions.User selectedUser = null;
     private Runnable onSelfClicked;
 
     public UserAdapter() {
@@ -101,7 +101,6 @@ public class UserAdapter extends ListAdapter<MucOptions.User, UserAdapter.ViewHo
                     onSelfClicked.run();
                 }
             });
-            root.setOnCreateContextMenuListener(null);
             root.setOnLongClickListener(null);
         } else {
             root.setOnClickListener(v -> {
@@ -120,10 +119,18 @@ public class UserAdapter extends ListAdapter<MucOptions.User, UserAdapter.ViewHo
                 }
                 activity.highlightInMuc(user.getConversation(), user.resource());
             });
-            root.setOnCreateContextMenuListener(this);
             root.setOnLongClickListener(v -> {
-                selectedUser = user;
-                return false;
+                final XmppActivity activity = XmppActivity.find(v);
+                if (activity == null) {
+                    return false;
+                }
+                final PopupMenu popupMenu = new PopupMenu(activity, v);
+                popupMenu.inflate(R.menu.muc_details_context);
+                final Menu menu = popupMenu.getMenu();
+                MucDetailsContextMenuHelper.configureMucDetailsContextMenu(activity, menu, user);
+                popupMenu.setOnMenuItemClickListener(item ->
+                        MucDetailsContextMenuHelper.onContextItemSelected(item, user, activity));
+                return ListRowMenu.show(popupMenu);
             });
         }
         root.setTag(user);
@@ -349,16 +356,6 @@ public class UserAdapter extends ListAdapter<MucOptions.User, UserAdapter.ViewHo
         final int harmonizedColor =
                 MaterialColors.harmonizeWithPrimary(textView.getContext(), color);
         textView.setBackgroundTintList(ColorStateList.valueOf(harmonizedColor));
-    }
-
-    public MucOptions.User getSelectedUser() {
-        return selectedUser;
-    }
-
-    @Override
-    public void onCreateContextMenu(
-            ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        MucDetailsContextMenuHelper.onCreateContextMenu(menu, v);
     }
 
     public static final class ViewHolder extends RecyclerView.ViewHolder {

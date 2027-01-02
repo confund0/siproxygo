@@ -215,7 +215,6 @@
     <string name="not_connected_try_again">Nincs kapcsolódva. Próbálja meg később újra</string>
     <string name="check_x_filesize"> %s méretének ellenőrzése</string>
     <string name="check_x_filesize_on_host">%1$s méretének ellenőrzése itt: %2$s</string>
-    <string name="message_options">Üzenet beállításai</string>
     <string name="quote">Idézet</string>
     <string name="paste_as_quote">Beillesztés idézetként</string>
     <string name="copy_original_url">Eredeti URL másolása</string>

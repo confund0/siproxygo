@@ -222,7 +222,6 @@
     <string name="not_connected_try_again">Ви поза мережею. Спробуйте ще раз пізніше</string>
     <string name="check_x_filesize">Перевірити %s розмір</string>
     <string name="check_x_filesize_on_host">Перевірити %1$s розмір на %2$s</string>
-    <string name="message_options">Налаштування повідомлення</string>
     <string name="quote">Цитувати</string>
     <string name="paste_as_quote">Вставити як цитату</string>
     <string name="copy_original_url">Копіювати оригінальний URL</string>

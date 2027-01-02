@@ -3,14 +3,18 @@
 
     <item
         android:id="@+id/context_copy_address"
+        android:icon="@drawable/ic_content_copy_24dp"
         android:title="@string/copy_address"/>
     <item
         android:id="@+id/context_disco"
+        android:icon="@drawable/ic_manage_search_24dp"
         android:title="@string/disco"/>
     <item
         android:id="@+id/context_delete_conference"
+        android:icon="@drawable/ic_delete_24dp"
         android:title="@string/delete_bookmark"/>
     <item
         android:id="@+id/context_share_uri"
+        android:icon="@drawable/ic_share_24dp"
         android:title="@string/share_uri_with"/>
 </menu>

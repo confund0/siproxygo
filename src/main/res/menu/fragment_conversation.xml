@@ -34,34 +34,41 @@
             <group android:checkableBehavior="single">
                 <item
                     android:id="@+id/encryption_choice_none"
+                    android:icon="@drawable/ic_lock_open_outline_24dp"
                     android:title="@string/encryption_choice_unencrypted" />
                 <item
                     android:id="@+id/encryption_choice_axolotl"
+                    android:icon="@drawable/ic_lock_24dp"
                     android:title="@string/encryption_choice_omemo" />
                 <item
                     android:id="@+id/encryption_choice_pgp"
+                    android:icon="@drawable/ic_key_24dp"
                     android:title="@string/encryption_choice_pgp" />
             </group>
         </menu>
     </item>
     <item
         android:id="@+id/action_invite"
+        android:icon="@drawable/ic_person_add_24dp"
         android:orderInCategory="45"
         android:title="@string/invite_contact"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_search"
+        android:icon="@drawable/ic_search_24dp"
         android:orderInCategory="48"
         android:title="@string/search_messages"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_request_voice"
+        android:icon="@drawable/ic_mic_24dp"
         android:orderInCategory="49"
         android:title="@string/request_voice"
         android:visible="false"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_room_notifications"
+        android:icon="@drawable/ic_notifications_24dp"
         android:orderInCategory="50"
         android:title="@string/notifications"
         app:showAsAction="never" />
@@ -71,26 +78,31 @@
         <menu>
             <item
                 android:id="@+id/action_mute"
+                android:icon="@drawable/ic_notifications_off_24dp"
                 android:orderInCategory="71"
                 android:title="@string/disable_notifications"
                 app:showAsAction="never" />
             <item
                 android:id="@+id/action_unmute"
+                android:icon="@drawable/ic_notifications_24dp"
                 android:orderInCategory="72"
                 android:title="@string/enable_notifications"
                 app:showAsAction="never" />
             <item
                 android:id="@+id/action_toggle_pinned"
+                android:icon="@drawable/ic_star_24dp"
                 android:orderInCategory="73"
                 android:title="@string/add_to_favorites"
                 app:showAsAction="never" />
             <item
                 android:id="@+id/action_clear_history"
+                android:icon="@drawable/ic_auto_delete_24dp"
                 android:orderInCategory="74"
                 android:title="@string/action_clear_history"
                 app:showAsAction="never" />
             <item
                 android:id="@+id/action_archive"
+                android:icon="@drawable/ic_archive_24dp"
                 android:orderInCategory="75"
                 android:title="@string/action_archive_chat"
                 app:showAsAction="never" />

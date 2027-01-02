@@ -117,7 +117,6 @@
     <string name="enter_password">Upiši lozinku</string>
     <string name="conference_members_only">Ovaj grupni razgovor je samo za članove</string>
     <string name="conference_kicked">Izbačen/a si iz grupnog razgovora</string>
-    <string name="message_options">Postavke poruke</string>
     <string name="quote">Citat</string>
     <string name="url_copied_to_clipboard">Kopirano u međuspremnik</string>
     <string name="uri_copied_to_clipboard">Poveznica kopirana u međuspremnik</string>

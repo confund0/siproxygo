@@ -219,7 +219,6 @@
     <string name="not_connected_try_again">Bạn chưa kết nối mạng. Xin thử lại sau</string>
     <string name="check_x_filesize">Kiểm tra kích cỡ %s</string>
     <string name="check_x_filesize_on_host">Kiểm tra %1$s kích cỡ trên %2$s</string>
-    <string name="message_options">Tuỳ chọn tin nhắn</string>
     <string name="quote">Trích dẫn</string>
     <string name="paste_as_quote">Dán làm trích dẫn</string>
     <string name="copy_original_url">Sao chép URL gốc</string>

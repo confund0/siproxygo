@@ -78,10 +78,6 @@ public class RoomParticipantsFragment extends Fragment {
         bannedFetchedFor = null;
     }
 
-    public UserAdapter getUserAdapter() {
-        return userAdapter;
-    }
-
     void refresh(final Conversation conversation) {
         if (conversation == null) {
             return;

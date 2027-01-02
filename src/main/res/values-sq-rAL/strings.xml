@@ -175,7 +175,6 @@
     <string name="not_connected_try_again">S’jeni i lidhur. Riprovoni më vonë</string>
     <string name="check_x_filesize">Kontrolloni madhësi %s</string>
     <string name="check_x_filesize_on_host">Kontrolloni madhësinë e %1$s në %2$s</string>
-    <string name="message_options">Mundësi mesazhi</string>
     <string name="paste_as_quote">Ngjite si citim</string>
     <string name="copy_original_url">Kopjoji URL-në origjinale</string>
     <string name="send_again">Ridërgoje</string>

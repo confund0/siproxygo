@@ -18,11 +18,13 @@
         android:id="@+id/action_hide_offline"
         android:checkable="true"
         android:checked="false"
+        android:icon="@drawable/ic_person_24dp"
         android:orderInCategory="85"
         android:title="@string/hide_offline"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_view"
+        android:icon="@drawable/ic_visibility_24dp"
         android:orderInCategory="95"
         android:title="@string/action_view"
         app:showAsAction="never">
@@ -30,14 +32,17 @@
             <group android:checkableBehavior="single">
                 <item
                     android:id="@+id/view_classic"
+                    android:icon="@drawable/ic_format_align_left_24dp"
                     android:title="@string/view_classic" />
                 <item
                     android:id="@+id/view_group_by_account"
+                    android:icon="@drawable/ic_category_24dp"
                     android:title="@string/view_group_by_account" />
             </group>
             <item
                 android:id="@+id/view_show_account"
                 android:checkable="true"
+                android:icon="@drawable/ic_account_circle_24dp"
                 android:title="@string/view_show_account" />
         </menu>
     </item>

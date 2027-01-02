@@ -206,7 +206,6 @@
     <string name="not_connected_try_again">Nie ste pripojený. Skúste to neskôr</string>
     <string name="check_x_filesize">Overiť %s veľkosť</string>
     <string name="check_x_filesize_on_host">Skontrolujte %1$sveľkosť na %2$s</string>
-    <string name="message_options">Možnosti správy</string>
     <string name="quote">Citovať</string>
     <string name="paste_as_quote">Vložiť ako citát</string>
     <string name="copy_original_url">Skopírovať originálny URL</string>

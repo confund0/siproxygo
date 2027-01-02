@@ -118,7 +118,6 @@
     <string name="using_account">משתמש בחשבון: %s</string>
     <string name="not_connected_try_again">אינך מחובר. נסה שוב אחר כך</string>
     <string name="check_x_filesize">בדוק גודל %s</string>
-    <string name="message_options">הגדרות הודעה</string>
     <string name="copy_original_url">העתק קישור</string>
     <string name="send_again">שלח שוב</string>
     <string name="file_url">קישור קובץ</string>

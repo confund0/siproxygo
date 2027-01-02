@@ -132,7 +132,6 @@
     <string name="snooze">خموشاندن</string>
     <string name="contacts_are_typing">%s دارند تایپ می‌کنند…</string>
     <string name="sending_x_file">%s فرستاده می‌شود</string>
-    <string name="message_options">گزینه‌های پیام</string>
     <string name="account_status_temporary_auth_failure">شکست موقتی برای تأیید هویت</string>
     <string name="remove_contact_text">آیا می‌خواهید %s را از فهرست مخاطبان خود پاک کنید؟ گفتگوها با این مخاطب پاک نخواهند شد.</string>
     <string name="error_security_exception">برنامه‌ای که با آن این عکس را هم‌رسانی کرده‌اید اجازهٔ کافی نمی‌دهد.</string>

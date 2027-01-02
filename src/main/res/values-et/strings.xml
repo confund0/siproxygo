@@ -349,7 +349,6 @@
     <string name="conference_resource_constraint">Ressursside piirangud</string>
     <string name="check_x_filesize">Kontrolli %s faili suurust</string>
     <string name="check_x_filesize_on_host">Kontrolli %1$s faili suurust serveris %2$s</string>
-    <string name="message_options">Sõnumi valikud</string>
     <string name="quote">Tsiteeri</string>
     <string name="paste_as_quote">Aseta tsitaadina</string>
     <string name="copy_original_url">Kopeeri algne URL</string>

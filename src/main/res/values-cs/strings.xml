@@ -221,7 +221,6 @@
     <string name="not_connected_try_again">Bez připojení. Zkus znovu později</string>
     <string name="check_x_filesize">Ověřit %s velikost</string>
     <string name="check_x_filesize_on_host">Kontrola %1$s velikosti na %2$s</string>
-    <string name="message_options">Možnosti zpráv</string>
     <string name="quote">Citovat</string>
     <string name="paste_as_quote">Vložit jako citaci</string>
     <string name="copy_original_url">Kopírovat originální URL</string>

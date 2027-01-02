@@ -77,7 +77,7 @@ public final class BisatConfig {
                     .put("storePath", store.getAbsolutePath())
                     .put("firstCatchUp", 100)
                     .put("storeKey", account.getBisatStoreKey())
-                    .put("clientName", BuildConfig.APP_NAME)
+                    .put("clientName", "")
                     .put("debug", BisatLog.debug())
                     .put("stanzaTracePath", stanzaTracePath)
                     .put("proxy", proxy)

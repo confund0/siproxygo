@@ -222,7 +222,6 @@
     <string name="not_connected_try_again">Non está conectada. Inténteo máis tarde</string>
     <string name="check_x_filesize">Comprobando o tamaño de %s</string>
     <string name="check_x_filesize_on_host">Comprobar o tamaño de %1$s en %2$s</string>
-    <string name="message_options">Opcións da mensaxe</string>
     <string name="quote">Cita</string>
     <string name="paste_as_quote">Pegar como cita</string>
     <string name="copy_original_url">Copiar URL orixinal</string>

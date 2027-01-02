@@ -3,16 +3,19 @@
 
     <item
         android:id="@+id/action_renew_certificate"
+        android:icon="@drawable/ic_autorenew_24dp"
         android:title="@string/action_renew_certificate"
         android:visible="false"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/action_delete_account"
+        android:icon="@drawable/ic_delete_24dp"
         android:title="@string/mgmt_account_delete" />
 
     <item
         android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings_24dp"
         android:orderInCategory="100"
         android:title="@string/action_settings"
         app:showAsAction="never" />

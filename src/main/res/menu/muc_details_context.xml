@@ -3,36 +3,44 @@
     <item
         android:id="@+id/access_role"
         android:title="@string/access_role"
+        android:icon="@drawable/ic_verified_user_24dp"
         android:visible="false" />
     <item
         android:id="@+id/kick_ban"
         android:title="@string/kick_ban"
+        android:icon="@drawable/ic_do_not_disturb_on_24dp"
         android:visible="false">
         <menu>
             <item
                 android:id="@+id/kick"
                 android:title="@string/kick"
+                android:icon="@drawable/ic_logout_24dp"
                 android:visible="false" />
             <item
                 android:id="@+id/ban"
                 android:title="@string/ban"
+                android:icon="@drawable/ic_do_not_disturb_on_24dp"
                 android:visible="false" />
         </menu>
     </item>
     <item
         android:id="@+id/send_private_message"
         android:title="@string/send_private_message"
+        android:icon="@drawable/ic_chat_24dp"
         android:visible="false" />
     <item
         android:id="@+id/start_conversation"
         android:title="@string/open_chat"
+        android:icon="@drawable/ic_forum_24dp"
         android:visible="false" />
     <item
         android:id="@+id/action_contact_details"
         android:title="@string/show_contact"
+        android:icon="@drawable/ic_info_24dp"
         android:visible="false" />
     <item
         android:id="@+id/invite"
         android:title="@string/invite_again"
+        android:icon="@drawable/ic_person_add_24dp"
         android:visible="false" />
 </menu>

@@ -62,7 +62,7 @@
     <string name="blocked">Blocked</string>
     <string name="remove_bookmark">Would you like to remove the bookmark for %s?</string>
     <string name="remove_bookmark_and_close">Would you like to remove the bookmark for %s and archive the chat?</string>
-    <string name="share_with">Share with…</string>
+    <string name="share_with">Share…</string>
     <string name="invite_contact">Invite contact</string>
     <string name="start_group_chat">Start group chat</string>
     <string name="invite">Invite</string>
@@ -346,7 +346,6 @@
     <string name="not_connected_try_again">You are not connected. Try again later</string>
     <string name="check_x_filesize">Check %s size</string>
     <string name="check_x_filesize_on_host">Check %1$s size on %2$s</string>
-    <string name="message_options">Message options</string>
     <string name="quote">Quote</string>
     <string name="reply_privately">Reply privately</string>
     <string name="paste_as_quote">Paste as quote</string>
@@ -362,6 +361,9 @@
     <string name="web_address">web address</string>
     <string name="scan_qr_code">Scan QR Code</string>
     <string name="show_qr_code">Show QR Code</string>
+    <string name="menu_contacts_count">Contacts (%d)</string>
+    <string name="menu_groups_count">Groups (%d)</string>
+    <string name="menu_channels_count">Channels (%d)</string>
     <string name="show_block_list">Show block list</string>
     <string name="account_details">Account details</string>
     <string name="details">Details</string>

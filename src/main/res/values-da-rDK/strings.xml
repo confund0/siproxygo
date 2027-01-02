@@ -218,7 +218,6 @@
     <string name="not_connected_try_again">Du er ikke forbundet. Prøv igen senere</string>
     <string name="check_x_filesize">Tjek %s størrelse</string>
     <string name="check_x_filesize_on_host">Tjek %1$s størrelse på %2$s</string>
-    <string name="message_options">Beskedvalg</string>
     <string name="quote">Citat</string>
     <string name="paste_as_quote">Indsæt som citat</string>
     <string name="copy_original_url">Kopier original URL</string>

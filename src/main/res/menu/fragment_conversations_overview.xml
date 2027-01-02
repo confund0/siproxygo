@@ -23,6 +23,7 @@
 
     <item
         android:id="@+id/action_show_filter"
+        android:icon="@drawable/ic_filter_24dp"
         android:orderInCategory="20"
         android:title="@string/action_show_filter"
         app:showAsAction="never">
@@ -30,15 +31,19 @@
             <group android:checkableBehavior="single">
                 <item
                     android:id="@+id/show_filter_all"
+                    android:icon="@drawable/ic_forum_24dp"
                     android:title="@string/show_filter_all" />
                 <item
                     android:id="@+id/show_filter_chats"
+                    android:icon="@drawable/ic_person_24dp"
                     android:title="@string/drawer_chats" />
                 <item
                     android:id="@+id/show_filter_groups"
+                    android:icon="@drawable/ic_group_24dp"
                     android:title="@string/show_filter_groups" />
                 <item
                     android:id="@+id/show_filter_channels"
+                    android:icon="@drawable/ic_tag_24dp"
                     android:title="@string/show_filter_channels" />
             </group>
         </menu>
@@ -46,6 +51,7 @@
 
     <item
         android:id="@+id/action_view"
+        android:icon="@drawable/ic_visibility_24dp"
         android:orderInCategory="21"
         android:title="@string/action_view"
         app:showAsAction="never">
@@ -53,18 +59,22 @@
             <group android:checkableBehavior="single">
                 <item
                     android:id="@+id/view_classic"
+                    android:icon="@drawable/ic_format_align_left_24dp"
                     android:title="@string/view_classic" />
                 <item
                     android:id="@+id/view_group_by_account"
+                    android:icon="@drawable/ic_category_24dp"
                     android:title="@string/view_group_by_account" />
             </group>
             <item
                 android:id="@+id/view_show_last_message"
                 android:checkable="true"
+                android:icon="@drawable/ic_chat_24dp"
                 android:title="@string/view_show_last_message" />
             <item
                 android:id="@+id/view_show_account"
                 android:checkable="true"
+                android:icon="@drawable/ic_account_circle_24dp"
                 android:title="@string/view_show_account" />
         </menu>
     </item>

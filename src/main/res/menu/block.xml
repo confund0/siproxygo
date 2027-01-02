@@ -2,8 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/block_domain"
+        android:icon="@drawable/ic_public_24dp"
         android:title="@string/block_entire_domain" />
     <item
         android:id="@+id/block_contact"
+        android:icon="@drawable/ic_do_not_disturb_on_24dp"
         android:title="@string/block_stranger" />
 </menu>

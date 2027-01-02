@@ -15,7 +15,7 @@ import org.robolectric.annotation.ConscryptMode;
 @ConscryptMode(ConscryptMode.Mode.OFF)
 public class EventPipeTest {
 
-    private static final String[] KINDS = {
+    static final String[] KINDS = {
         "state",
         "roster",
         "rosterChanged",

@@ -116,6 +116,7 @@ public class MediaGalleryFragment extends Fragment implements OnMediaLoaded {
                 @Override
                 public boolean onCreateActionMode(final ActionMode mode, final Menu menu) {
                     mode.getMenuInflater().inflate(R.menu.media_browser_action_mode, menu);
+                    ActionBarActivity.showOptionalIcons(menu);
                     actionMode = mode;
                     return true;
                 }

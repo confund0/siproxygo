@@ -216,7 +216,6 @@
     <string name="not_connected_try_again">Δεν είστε συνδεμένοι. Δοκιμάστε ξανά αργότερα</string>
     <string name="check_x_filesize">Ελέγξτε το μέγεθος του %s</string>
     <string name="check_x_filesize_on_host">Ελέγξτε το μέγεθος του %1$s στο %2$s</string>
-    <string name="message_options">Επιλογές μηνυμάτων</string>
     <string name="quote">Παράθεση</string>
     <string name="paste_as_quote">Επικόλληση ως παράθεση</string>
     <string name="copy_original_url">Αντιγραφή αρχικής διεύθυνσης URL</string>

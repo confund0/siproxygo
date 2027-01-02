@@ -39,12 +39,10 @@ import com.siproxygo.databinding.ActivityMucDetailsBinding;
 import com.siproxygo.entities.Conversation;
 import com.siproxygo.entities.Conversational;
 import com.siproxygo.entities.MucOptions;
-import com.siproxygo.entities.MucOptions.User;
 import com.siproxygo.services.XmppConnectionService.OnConversationUpdate;
 import com.siproxygo.services.XmppConnectionService.OnMucRosterUpdate;
 import com.siproxygo.ui.util.TabTitles;
 import com.siproxygo.ui.util.MenuDoubleTabUtil;
-import com.siproxygo.ui.util.MucDetailsContextMenuHelper;
 import com.siproxygo.ui.util.SoftKeyboardUtils;
 import com.siproxygo.xmpp.manager.BookmarkManager;
 import com.siproxygo.xmpp.manager.MultiUserChatManager;
@@ -334,21 +332,6 @@ public class ConferenceDetailsActivity extends XmppActivity
                         .getShortcutService()
                         .getShortcutInfo(conversation.getMucOptions());
         configureCustomNotification(shortcut);
-    }
-
-    @Override
-    public boolean onContextItemSelected(@NonNull final MenuItem item) {
-        final RoomParticipantsFragment participants = participantsFragment();
-        final User user =
-                participants == null ? null : participants.getUserAdapter().getSelectedUser();
-        if (user == null) {
-            Toast.makeText(this, R.string.unable_to_perform_this_action, Toast.LENGTH_SHORT).show();
-            return true;
-        }
-        if (!MucDetailsContextMenuHelper.onContextItemSelected(item, user, this)) {
-            return super.onContextItemSelected(item);
-        }
-        return true;
     }
 
     @Override

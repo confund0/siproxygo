@@ -243,7 +243,6 @@
     <string name="not_connected_try_again">ເຈົ້າບໍ່ໄດ້ເຊື່ອມຕໍ່. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ</string>
     <string name="check_x_filesize">ກວດສອບຂະໜາດຂອງ %s</string>
     <string name="check_x_filesize_on_host">ກວດສອບຂະໜາດຂອງ %1$s ໃນ %2$s</string>
-    <string name="message_options">ຕົວເລືອກຂໍ້ຄວາມ</string>
     <string name="quote">ອ້າງອີງ</string>
     <string name="paste_as_quote">ວາງເປັນການອ້າງອີງ</string>
     <string name="copy_original_url">ຄັດລອກ URL ຕົ້ນສະບັບ</string>

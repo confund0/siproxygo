@@ -234,7 +234,6 @@
     <string name="not_connected_try_again">Вы не подключены. Попробуйте позже.</string>
     <string name="check_x_filesize">Проверить размер (%s)</string>
     <string name="check_x_filesize_on_host">Проверить размер на %2$s (%1$s)</string>
-    <string name="message_options">Параметры сообщения</string>
     <string name="quote">Цитировать</string>
     <string name="paste_as_quote">Вставить как цитату</string>
     <string name="copy_original_url">Копировать адрес ссылки</string>

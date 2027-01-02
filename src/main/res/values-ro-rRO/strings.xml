@@ -223,7 +223,6 @@
     <string name="not_connected_try_again">Nu sunteți conectat(ă). Încercați din nou mai târziu</string>
     <string name="check_x_filesize">Verifică mărimea %s</string>
     <string name="check_x_filesize_on_host">Verifică mărime %1$s pe %2$s</string>
-    <string name="message_options">Opțiuni mesaje</string>
     <string name="quote">Citează</string>
     <string name="paste_as_quote">Lipește citat</string>
     <string name="copy_original_url">Copiază adresa originală</string>

@@ -467,7 +467,6 @@
     <string name="not_connected_try_again">Vi ne estas konektita. Provu denove poste</string>
     <string name="check_x_filesize">Kontroli grandon de %s</string>
     <string name="check_x_filesize_on_host">Kontroli grandon de %1$s sur %2$s</string>
-    <string name="message_options">Agordoj de mesaĝoj</string>
     <string name="quote">Citi</string>
     <string name="paste_as_quote">Alglui kiel citaĵo</string>
     <string name="copy_original_url">Kopii originalan retadreson</string>

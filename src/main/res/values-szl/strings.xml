@@ -233,7 +233,6 @@
     <string name="not_connected_try_again">Brak połōnczynio. Sprōbuj zaś niyskorzij</string>
     <string name="check_x_filesize">Wybadej srogość %s</string>
     <string name="check_x_filesize_on_host">Wybadej srogość %1$s na %2$s</string>
-    <string name="message_options">Ôpcyje wiadōmości</string>
     <string name="quote">Cytata</string>
     <string name="paste_as_quote">Wraź za cytata</string>
     <string name="copy_original_url">Skopiyruj ôryginalny URL</string>

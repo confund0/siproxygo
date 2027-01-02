@@ -4,15 +4,19 @@
 
     <item
         android:id="@+id/open_conversation"
+        android:icon="@drawable/ic_chat_24dp"
         android:title="@string/view_conversation"/>
 
     <item
         android:id="@+id/share_with"
+        android:icon="@drawable/ic_share_24dp"
         android:title="@string/share_with"/>
     <item
         android:id="@+id/copy_message"
+        android:icon="@drawable/ic_content_copy_24dp"
         android:title="@string/copy_to_clipboard"/>
     <item
         android:id="@+id/quote_message"
+        android:icon="@drawable/ic_reply_24dp"
         android:title="@string/quote"/>
 </menu>
